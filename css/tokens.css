@@ -1,101 +1,36 @@
 /* ==========================================================================
-   DESIGN SYSTEM TOKENS — Abo5 Studio Edition (v4)
-   Art Direction: Monumental Saudi Architectural Cinema × Swiss Horology
-   Contrast Standard: WCAG 2.2 Level AA (Verified Dark & Light Modes)
+   ABO5 TITANIUM KEYNOTE · SPATIAL OS (v5) — DESIGN TOKENS
+   Pitch-Black Obsidian · Grade-5 Brushed Titanium · Cool Sapphire Precision
+   Typography: Readex Pro (AR/EN Geometric Display) + JetBrains Mono
    ========================================================================== */
 
 :root {
-  /* Core Neutral Scale */
-  --neutral-0: #ffffff;
-  --neutral-50: #f4f2ed;
-  --neutral-100: #eae6de;
-  --neutral-200: #dad5cb;
-  --neutral-300: #c1bcc4;
-  --neutral-400: #9398a6;
-  --neutral-500: #707685;
-  --neutral-600: #4c515e;
-  --neutral-700: #2b2f39;
-  --neutral-800: #181b22;
-  --neutral-900: #101217;
-  --neutral-950: #08090c;
+  /* ---- Typography ---- */
+  --font-display: "Readex Pro", "SF Arabic", "SF Pro Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Readex Pro", "SF Arabic", "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Brand & Functional Tokens — Dark Mode (Default: Velvet Cinema) */
-  --cta-bg: #f6f4ef;
-  --cta-bg-hover: #ffffff;
-  --cta-text: #08090c;
-
-  --brand-primary: #e28c5a;
-  --brand-primary-hover: #ee9e6e;
-  --brand-primary-active: #c87544;
-  --brand-primary-subtle: rgba(226, 140, 90, 0.13);
-  --brand-border-accent: rgba(226, 140, 90, 0.36);
-
-  /* Semantic Status Colors (Dark) */
-  --color-success: #4cc38a;
-  --color-success-subtle: rgba(76, 195, 138, 0.14);
-  --color-warning: #e5a94e;
-  --color-warning-subtle: rgba(229, 169, 78, 0.14);
-  --color-error: #ef6f6c;
-  --color-error-subtle: rgba(239, 111, 108, 0.14);
-  --color-info: #6fa6e8;
-  --color-info-subtle: rgba(111, 166, 232, 0.14);
-
-  /* Functional Surfaces & Ink (Dark) */
-  --bg-canvas: #08090c;
-  --bg-surface: #101217;
-  --bg-elevated: #171a21;
-  --bg-inset: #0c0e12;
-  --bg-hover: #1d212b;
-  --text-primary: #f6f4ef;
-  --text-secondary: #a8aeb9;
-  --text-muted: #828897;
-  --text-inverse: #08090c;
-  --border-default: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --pointer-glow: rgba(226, 140, 90, 0.075);
-  --focus-ring: #e28c5a;
-  --disabled-bg: #181b22;
-  --disabled-text: #5b606e;
-  --overlay: rgba(5, 6, 9, 0.8);
-
-  /* Ambient Cinema Elevation */
-  --shadow-xs: 0 2px 10px rgba(0, 0, 0, 0.28);
-  --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 22px 58px rgba(0, 0, 0, 0.54);
-  --shadow-lg: 0 36px 96px rgba(0, 0, 0, 0.72);
-  --grain-opacity: 0.024;
-
-  /* Typography — Sculpted Modern Arabic/Latin + Crisp Monospace (2 Families) */
-  --font-display: "Alexandria", "SF Arabic", "Dubai", "Segoe UI Variable", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
-  --font-sans: "Alexandria", "SF Arabic", "Dubai", "Segoe UI Variable", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Monumental Cinema Typography Scale */
-  --text-hero: clamp(2.65rem, 5.8vw, 5.15rem);
-  --text-display: clamp(2rem, 4vw, 3.6rem);
-  --text-h2: clamp(1.65rem, 2.8vw, 2.6rem);
-  --text-h3: clamp(1.25rem, 1.8vw, 1.65rem);
-  --text-h4: 1.125rem;
-  --text-body-lg: clamp(1rem, 1.25vw, 1.15rem);
-  --text-body-md: 0.96875rem;
+  /* Fluid Apple-Keynote Scale */
+  --text-hero: clamp(2.55rem, 5.6vw, 4.9rem);
+  --text-display: clamp(2rem, 3.8vw, 3.2rem);
+  --text-h2: clamp(1.6rem, 2.7vw, 2.4rem);
+  --text-h3: clamp(1.18rem, 1.55vw, 1.48rem);
+  --text-h4: clamp(1rem, 1.15vw, 1.125rem);
+  --text-body-lg: clamp(1rem, 1.12vw, 1.125rem);
+  --text-body-md: 0.965rem;
   --text-body-sm: 0.875rem;
-  --text-label-lg: 0.9375rem;
-  --text-label-md: 0.875rem;
-  --text-label-sm: 0.8125rem;
+  --text-label-md: 0.85rem;
+  --text-label-sm: 0.78rem;
   --text-caption: 0.75rem;
 
-  /* Calibrated Line Heights */
-  --leading-hero: 1.14;
-  --leading-heading: 1.25;
-  --leading-body: 1.8;
-
-  /* Zero Letter Spacing on Arabic */
-  --tracking-display: 0;
-  --tracking-heading: 0;
+  --leading-hero: 1.08;
+  --leading-heading: 1.2;
+  --leading-body: 1.72;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.012em;
   --tracking-overline: 0;
 
-  /* Spacing System */
+  /* ---- 4px / 8px Spacing System ---- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -110,96 +45,121 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* Ultra-Soft Concentric Geometry */
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  /* ---- Machined Soft Concentric Radii ---- */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
   --radius-xl: 32px;
-  --radius-device: 42px;
+  --radius-device: 40px;
   --radius-full: 9999px;
 
-  /* Component Heights */
-  --h-btn-sm: 38px;
-  --h-btn-md: 46px;
-  --h-btn-lg: 54px;
-  --h-input: 48px;
-  --icon-sm: 18px;
+  /* ---- Layout ---- */
+  --container-max: 1320px;
+  --gutter: clamp(18px, 3.8vw, 52px);
 
-  /* Layout Containers */
-  --container-max: 1340px;
-  --gutter: clamp(18px, 4vw, 52px);
+  /* ---- Motion Tokens ---- */
+  --ease-keynote: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+  --duration-cinema: 760ms;
 
-  /* Silky Cinema Motion */
-  --duration-instant: 90ms;
-  --duration-fast: 180ms;
-  --duration-normal: 300ms;
-  --duration-slow: 460ms;
-  --duration-cinema: 720ms;
-  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+  /* ---- Z-Index Layers ---- */
+  --z-webgl: 0;
+  --z-base: 2;
+  --z-sticky: 18;
+  --z-topbar: 40;
+  --z-dock: 55;
+  --z-backdrop: 70;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
 
-  /* Z-Index */
-  --z-base: 1;
-  --z-header: 40;
-  --z-progress: 50;
-  --z-overlay: 60;
-  --z-drawer: 70;
-  --z-modal: 80;
-  --z-toast: 95;
+  /* ---- DARK MODE DEFAULT: Pitch-Black Obsidian & Brushed Grade-5 Titanium ---- */
+  --bg-canvas: #040507;
+  --bg-surface: #0b0d12;
+  --bg-surface-solid: #0d0f16;
+  --bg-elevated: #12151e;
+  --bg-inset: #06070b;
+  --bg-chrome: #10131c;
+
+  --text-primary: #f5f7fa;
+  --text-secondary: #a4acb9;
+  --text-muted: #7f889a;
+  --text-silver: #cfd6e3;
+
+  --brand-primary: #60a5fa;
+  --brand-primary-hover: #93c5fd;
+  --brand-primary-subtle: rgba(96, 165, 250, 0.12);
+  --brand-border-accent: rgba(96, 165, 250, 0.38);
+
+  --cta-bg: #f5f7fa;
+  --cta-bg-hover: #ffffff;
+  --cta-text: #040507;
+
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-subtle: rgba(255, 255, 255, 0.055);
+  --focus-ring: #60a5fa;
+
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.12);
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  --color-error-bg: rgba(248, 113, 113, 0.13);
+
+  --overlay-scrim: rgba(2, 3, 6, 0.8);
+  --shadow-sm: 0 6px 22px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 18px 54px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 34px 96px rgba(0, 0, 0, 0.74);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --sheen-color: rgba(147, 197, 253, 0.085);
 }
 
-/* English LTR Optical Tracking */
 html[lang="en"] {
-  --leading-hero: 1.04;
-  --leading-heading: 1.15;
-  --leading-body: 1.68;
-  --tracking-display: -0.035em;
-  --tracking-heading: -0.022em;
   --tracking-overline: 0.09em;
 }
 
-/* Light Mode — Warm Gallery Linen & Deep Sienna (WCAG 2.2 AA Verified) */
+/* ---- LIGHT MODE: Apple Gallery Porcelain & Machined Silver ---- */
 html[data-theme="light"] {
-  --cta-bg: #111318;
-  --cta-bg-hover: #252934;
-  --cta-text: #f6f4ef;
-
-  --brand-primary: #9b3d12;
-  --brand-primary-hover: #7f300d;
-  --brand-primary-active: #682509;
-  --brand-primary-subtle: rgba(155, 61, 18, 0.085);
-  --brand-border-accent: rgba(155, 61, 18, 0.28);
-
-  --color-success: #16794f;
-  --color-success-subtle: rgba(22, 121, 79, 0.1);
-  --color-warning: #9c620a;
-  --color-warning-subtle: rgba(156, 98, 10, 0.1);
-  --color-error: #b83333;
-  --color-error-subtle: rgba(184, 51, 51, 0.1);
-  --color-info: #1f5ca3;
-  --color-info-subtle: rgba(31, 92, 163, 0.1);
-
-  --bg-canvas: #f4f2ed;
+  --bg-canvas: #f5f6f9;
   --bg-surface: #ffffff;
-  --bg-elevated: #faf8f4;
-  --bg-inset: #ebe7df;
-  --bg-hover: #f0ece4;
-  --text-primary: #111318;
-  --text-secondary: #434752;
-  --text-muted: #505561;
-  --text-inverse: #f6f4ef;
-  --border-default: rgba(17, 19, 24, 0.085);
-  --border-strong: rgba(17, 19, 24, 0.17);
-  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --pointer-glow: rgba(155, 61, 18, 0.05);
-  --focus-ring: #9b3d12;
-  --disabled-bg: #e5e1d8;
-  --disabled-text: #858994;
-  --overlay: rgba(17, 19, 24, 0.48);
+  --bg-surface-solid: #ffffff;
+  --bg-elevated: #f8f9fc;
+  --bg-inset: #eef0f5;
+  --bg-chrome: #f1f3f8;
 
-  --shadow-xs: 0 2px 10px rgba(17, 19, 24, 0.05);
-  --shadow-sm: 0 12px 32px rgba(17, 19, 24, 0.07);
-  --shadow-md: 0 24px 60px rgba(17, 19, 24, 0.11);
-  --shadow-lg: 0 36px 96px rgba(17, 19, 24, 0.16);
-  --grain-opacity: 0.014;
+  --text-primary: #0a0c10;
+  --text-secondary: #3e4554;
+  --text-muted: #525b6d;
+  --text-silver: #272d38;
+
+  --brand-primary: #0052cc;
+  --brand-primary-hover: #003e9e;
+  --brand-primary-subtle: rgba(0, 82, 204, 0.09);
+  --brand-border-accent: rgba(0, 82, 204, 0.3);
+
+  --cta-bg: #0a0c10;
+  --cta-bg-hover: #1d222d;
+  --cta-text: #ffffff;
+
+  --border-default: rgba(10, 12, 16, 0.1);
+  --border-strong: rgba(10, 12, 16, 0.2);
+  --border-subtle: rgba(10, 12, 16, 0.06);
+  --focus-ring: #0052cc;
+
+  --color-success: #157347;
+  --color-success-bg: rgba(21, 115, 71, 0.1);
+  --color-warning: #9a5b04;
+  --color-error: #b42318;
+  --color-error-bg: rgba(180, 35, 24, 0.09);
+
+  --overlay-scrim: rgba(10, 12, 16, 0.56);
+  --shadow-sm: 0 4px 16px rgba(10, 12, 16, 0.06);
+  --shadow-md: 0 18px 46px rgba(10, 12, 16, 0.09);
+  --shadow-lg: 0 32px 84px rgba(10, 12, 16, 0.15);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --sheen-color: rgba(0, 82, 204, 0.055);
 }

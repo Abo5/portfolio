@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BASE STYLES, SCROLL CHOREOGRAPHY & RTL/LTR FOUNDATION — v4
+   ABO5 TITANIUM KEYNOTE (v5) — BASE, WEBGL CANVAS LAYER & KEYNOTE MOTION
    ========================================================================== */
 
 *,
@@ -13,14 +13,14 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 116px;
+  scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
 }
 
 section[id] {
-  scroll-margin-top: 112px;
+  scroll-margin-top: 84px;
 }
 
 input[type="search"]::-webkit-search-cancel-button {
@@ -42,24 +42,24 @@ body {
   position: relative;
 }
 
-/* 35mm Subtle Film Grain Overlay */
-body::before {
-  content: "";
+/* Persistent Full-Viewport WebGL Liquid-Titanium Stage */
+#webgl-stage {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-webgl);
   pointer-events: none;
-  z-index: 0;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: block;
 }
 
-/* Top Cinema Scroll Progress Hairline */
+/* Top Razor Hairline Progress */
 .scroll-progress {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
   height: 2px;
-  z-index: var(--z-progress);
+  z-index: 65;
   background-color: var(--brand-primary);
   transform: scaleX(0);
   transform-origin: right center;
@@ -82,7 +82,7 @@ footer {
   position: fixed;
   inset-block-start: -100px;
   inset-inline-start: var(--space-4);
-  z-index: 100;
+  z-index: 120;
   background-color: var(--cta-bg);
   color: var(--cta-text);
   font-weight: 600;
@@ -90,7 +90,7 @@ footer {
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: inset-block-start var(--duration-fast) var(--ease-cinema);
+  transition: inset-block-start var(--duration-fast) var(--ease-keynote);
 }
 
 .skip-link:focus {
@@ -104,21 +104,55 @@ footer {
   outline-offset: 3px;
 }
 
-:focus:not(:focus-visible) { outline: none; }
+:focus:not(:focus-visible) {
+  outline: none;
+}
 
 ::selection {
   background-color: var(--brand-primary);
   color: #ffffff;
 }
 
-img, picture, svg { display: block; max-width: 100%; }
-img { height: auto; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: none; }
-a { color: inherit; text-decoration: none; }
-ul, ol { list-style: none; }
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
 
-h1, h2, h3, h4, h5 {
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--text-primary);
@@ -132,13 +166,21 @@ p {
   text-wrap: pretty;
 }
 
-code, pre, .mono {
+code,
+pre,
+.mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-.ltr-inline { direction: ltr; unicode-bidi: isolate; }
-.num-tabular { font-variant-numeric: tabular-nums; }
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
 
 .sr-only {
   position: absolute;
@@ -159,26 +201,34 @@ code, pre, .mono {
   padding-inline: var(--gutter);
 }
 
-.section {
+.act-section {
   padding-block: clamp(var(--space-16), 9vw, var(--space-32));
 }
 
-.section-head {
+.act-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block-end: clamp(var(--space-10), 5vw, var(--space-16));
+  max-width: 780px;
+}
+
+.act-header--split {
+  max-width: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  margin-block-end: clamp(var(--space-10), 5vw, var(--space-16));
+  gap: var(--space-5);
 }
 
 @media (min-width: 900px) {
-  .section-head--split {
+  .act-header--split {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: end;
     gap: var(--space-12);
   }
 }
 
-.section-eyebrow {
+.act-kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -186,55 +236,57 @@ code, pre, .mono {
   font-weight: 600;
   color: var(--brand-primary);
   letter-spacing: var(--tracking-overline);
-  margin-block-end: var(--space-3);
 }
 
-html[lang="en"] .section-eyebrow {
+html[lang="en"] .act-kicker {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   text-transform: uppercase;
 }
 
-.section-eyebrow__line {
-  width: 24px;
+.act-kicker__bar {
+  width: 22px;
   height: 1.5px;
-  border-radius: 99px;
   background-color: var(--brand-primary);
+  border-radius: 99px;
 }
 
-.section-title {
+.act-title {
   font-size: var(--text-h2);
   font-weight: 700;
-  line-height: var(--leading-heading);
-  max-width: 20ch;
+  line-height: 1.16;
 }
 
-.section-lead {
+.act-lead {
   font-size: var(--text-body-lg);
   font-weight: 300;
   color: var(--text-secondary);
-  max-width: 50ch;
-  line-height: var(--leading-body);
+  line-height: 1.75;
 }
 
-html[dir="rtl"] .icon-directional { transform: scaleX(-1); }
-body.is-locked { overflow: hidden; }
+html[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
 
-/* Silky Cinema Reveal (Opt-in via .js-motion so content is always visible if JS disabled) */
-.js-motion .reveal {
+body.is-locked {
+  overflow: hidden;
+}
+
+/* Keynote Scroll-Choreographed Reveal */
+.js-motion .keynote-reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity var(--duration-cinema) var(--ease-cinema), transform var(--duration-cinema) var(--ease-cinema);
+  transform: translateY(24px) scale(0.985);
+  transition: opacity var(--duration-cinema) var(--ease-keynote), transform var(--duration-cinema) var(--ease-keynote);
 }
 
-.js-motion .reveal.is-visible {
+.js-motion .keynote-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js-motion .reveal { opacity: 1 !important; transform: none !important; }
+  .js-motion .keynote-reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

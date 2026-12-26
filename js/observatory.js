@@ -58,26 +58,26 @@ export function createObservatory({ canvas, repos, langColors, getState, onHover
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     return isLight
       ? {
-          ring: "rgba(17, 19, 24, 0.09)",
-          ringActive: "rgba(155, 61, 18, 0.42)",
-          axis: "rgba(17, 19, 24, 0.055)",
+          ring: "rgba(10, 12, 16, 0.09)",
+          ringActive: "rgba(0, 82, 204, 0.48)",
+          axis: "rgba(10, 12, 16, 0.055)",
           nucleusFill: "#FFFFFF",
-          nucleusStroke: "rgba(155, 61, 18, 0.55)",
-          nucleusText: "#111318",
-          accent: "#9B3D12",
-          label: "#434752",
-          ray: "rgba(155, 61, 18, 0.45)"
+          nucleusStroke: "rgba(0, 82, 204, 0.55)",
+          nucleusText: "#0A0C10",
+          accent: "#0052CC",
+          label: "#3F4654",
+          ray: "rgba(0, 82, 204, 0.45)"
         }
       : {
-          ring: "rgba(255, 255, 255, 0.065)",
-          ringActive: "rgba(226, 140, 90, 0.46)",
+          ring: "rgba(255, 255, 255, 0.075)",
+          ringActive: "rgba(96, 165, 250, 0.52)",
           axis: "rgba(255, 255, 255, 0.04)",
-          nucleusFill: "#101217",
-          nucleusStroke: "rgba(226, 140, 90, 0.55)",
-          nucleusText: "#F6F4EF",
-          accent: "#E28C5A",
-          label: "#C6CBD6",
-          ray: "rgba(226, 140, 90, 0.48)"
+          nucleusFill: "#0B0D12",
+          nucleusStroke: "rgba(96, 165, 250, 0.62)",
+          nucleusText: "#F5F7FA",
+          accent: "#60A5FA",
+          label: "#C9D1DF",
+          ray: "rgba(96, 165, 250, 0.52)"
         };
   }
 
@@ -244,6 +244,7 @@ export function createObservatory({ canvas, repos, langColors, getState, onHover
   }
 
   return {
+    resize: () => { resize(); draw(); },
     update: () => draw(),
     destroy: () => {
       if (rafId) cancelAnimationFrame(rafId);

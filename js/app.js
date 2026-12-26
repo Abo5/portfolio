@@ -1,54 +1,107 @@
 /* ==========================================================================
-   ABO5 STUDIO EDITION (v4) — INTERACTIVE CINEMA CONTROLLER
-   Scroll Progress, Cinema Reveals, Pointer Specular Sheen, 21:9 Reel,
-   Playable Systems Bench, SVG Ring Anaa iPhone, HiDPI Canvas Observatory, ⌘K
+   ABO5 TITANIUM KEYNOTE · SPATIAL OS (v5) — INTERACTIVE ENGINE
+   WebGL Liquid-Titanium Stage · 3D Perspective Tilt Showcase · Sticky Scroll
+   Product Gallery · Abo5 OS 5-App Desktop · Abo5 Finder · Floating Dock · ⌘K
    ========================================================================== */
 
 import { PROFILE, LANG_COLORS, FLAGSHIPS, PACKAGES, REPOSITORIES, TIMELINE } from "./data.js";
 import { I18N } from "./i18n.js";
 import { wordifyArabic } from "./wordify.js";
 import { createObservatory } from "./observatory.js";
+import { createLiquidTitaniumStage } from "./webgl-stage.js";
 
 const DOMAIN_ORDER = ["all", "ai", "systems", "mobile", "security", "libraries", "web"];
 const COMPACT_LIMIT = 10;
 
-const REEL_SCENES = [
+const PRODUCTS = [
   {
     id: "traceo",
     repo: "traceo",
-    img: "assets/cinema-traceo.webp",
+    osApp: "traceo",
+    num: "01",
+    img: "assets/v5-traceo.webp",
     url: "https://github.com/Abo5/traceo",
-    code: "SCENE 01 / 04 · TRACEO (TADQEEQ)",
-    ar: { title: "Traceo (TADQEEQ)", tab: "Traceo · ذكاء موثّق", sub: "بوابة التحقق BO-07", desc: "منصة ذكاء اصطناعي تحوّل وثائق المتطلبات إلى حزم اختبارات API قابلة للتدقيق بصفر معرّفات مختلقة ونشر معزول Airgapped." },
-    en: { title: "Traceo (TADQEEQ)", tab: "Traceo · Grounded AI", sub: "BO-07 Grounding Gate", desc: "AI test design & traceability platform turning requirements into executable API test suites with zero fabricated identifiers." }
+    code: "01 / TRACEO · TADQEEQ",
+    specs: ["Next.js", "FastAPI", "Python", "Go", "BO-07 Grounding", "Airgapped Docker"],
+    ar: {
+      name: "Traceo (TADQEEQ)",
+      short: "ذكاء اصطناعي حتمي",
+      desc: "منصة ذكاء اصطناعي تحوّل وثائق المتطلبات إلى حزم اختبارات API قابلة للتدقيق مع بوابة BO-07 التي تمنع اختلاق أي نقطة نهاية."
+    },
+    en: {
+      name: "Traceo (TADQEEQ)",
+      short: "Grounded AI QA",
+      desc: "AI test design & traceability platform turning requirements into executable API test suites enforced by the BO-07 grounding gate."
+    }
   },
   {
     id: "pi",
     repo: "raspberry-pi-monitor",
-    img: "assets/cinema-pi.webp",
+    osApp: "pi",
+    num: "02",
+    img: "assets/v5-hardware.webp",
     url: "https://github.com/Abo5/raspberry-pi-monitor",
-    code: "SCENE 02 / 04 · RASPBERRY PI RUST",
-    ar: { title: "Raspberry Pi Monitor & Tool", tab: "Raspberry Pi · Rust", sub: "تحكّم مشفّر دون سحابة", desc: "خدمة خلفية بلغة Rust (axum/tokio) ووسيط Go عديم المعرفة وتطبيق iPhone للتحكم بسطح المكتب والطرفية بتشفير كامل." },
-    en: { title: "Raspberry Pi Monitor & Tool", tab: "Raspberry Pi · Rust", sub: "Zero-Knowledge RDP", desc: "Rust daemon, zero-knowledge Go WebSocket relay, and Expo/Swift iPhone client for private encrypted telemetry and desktop control." }
+    code: "02 / RASPBERRY PI · RUST + GO",
+    specs: ["Rust (axum/tokio)", "Go WebSocket", "X25519 E2E", "Expo SDK 57", "Swift RDP"],
+    ar: {
+      name: "Raspberry Pi Monitor & Tool",
+      short: "تحكّم مشفّر بـ Rust",
+      desc: "خدمة خلفية بـ Rust ووسيط Go عديم المعرفة وتطبيق iPhone للتحكم الكامل بسطح المكتب والطرفية دون حسابات سحابية."
+    },
+    en: {
+      name: "Raspberry Pi Monitor & Tool",
+      short: "Zero-Knowledge Rust",
+      desc: "Rust axum daemon, zero-knowledge Go WebSocket relay, and Expo/Swift iPhone client for private E2E telemetry and desktop control."
+    }
   },
   {
     id: "anaa",
     repo: "Anaa-app",
-    img: "assets/cinema-mobile.webp",
+    osApp: "anaa",
+    num: "03",
+    img: "assets/v5-anaa.webp",
     url: "https://github.com/Abo5/Anaa-app",
-    code: "SCENE 03 / 04 · ANAA MONOCHROME IOS",
-    ar: { title: "آناء · Anaa", tab: "آناء · iOS أحادي", sub: "129 اختباراً · بلا إنترنت", desc: "تطبيق أذكار ومواقيت صلاة عربي أولاً لنظام iOS، يعمل دون اتصال بالكامل مع امتداد Swift WidgetKit وتدقيق WCAG." },
-    en: { title: "Anaa · آناء", tab: "Anaa · Monochrome iOS", sub: "129 Tests · Offline", desc: "Arabic-first, strictly monochrome offline prayer and adhkar iOS companion with native Swift widgets and JS↔Swift contract tests." }
+    code: "03 / ANAA · MONOCHROME IOS",
+    specs: ["React Native", "TypeScript", "Swift WidgetKit", "Offline-First", "129 Tests"],
+    ar: {
+      name: "آناء · Anaa",
+      short: "تطبيق iOS أحادي",
+      desc: "تطبيق أذكار ومواقيت صلاة عربي أولاً لنظام iOS، يعمل دون اتصال بالكامل مع امتداد Swift WidgetKit و129 اختباراً آلياً."
+    },
+    en: {
+      name: "Anaa · آناء",
+      short: "Monochrome iOS",
+      desc: "Arabic-first strictly monochrome offline prayer & adhkar iOS companion with native Swift widgets and 129 automated tests."
+    }
   },
   {
     id: "odysseus",
     repo: "odysseus-go",
-    img: "assets/cinema-hero.webp",
+    osApp: "odysseus",
+    num: "04",
+    img: "assets/v5-odysseus.webp",
     url: "https://github.com/Abo5/odysseus-go",
-    code: "SCENE 04 / 04 · ODYSSEUS GO WORKSPACE",
-    ar: { title: "Odysseus Go", tab: "Odysseus · Go 1.26", sub: "21 حزمة · MCP + Ollama", desc: "منصة وكيل ذكاء اصطناعي ومساحة عمل شخصية ذاتية الاستضافة بـ Go 1.26 وFiber v2 وOllama وChromaDB ومصادقة TOTP." },
-    en: { title: "Odysseus Go", tab: "Odysseus · Go 1.26", sub: "21 Pkgs · MCP + Ollama", desc: "Self-hosted Go 1.26 autonomous AI workspace integrating Fiber v2, Ollama, ChromaDB vector memory, MCP, SQLite & TOTP 2FA." }
+    code: "04 / ODYSSEUS · GO 1.26 CORE",
+    specs: ["Go 1.26", "Fiber v2", "Ollama LLM", "ChromaDB", "MCP Protocol", "Pure SQLite", "TOTP 2FA"],
+    ar: {
+      name: "Odysseus Go",
+      short: "نواة وكيل بـ Go 1.26",
+      desc: "منصة وكيل ذكاء اصطناعي ومساحة عمل ذاتية الاستضافة بـ 21 حزمة داخلية تدمج Ollama وChromaDB وMCP وSQLite النقي."
+    },
+    en: {
+      name: "Odysseus Go",
+      short: "Go 1.26 AI Core",
+      desc: "Self-hosted Go 1.26 autonomous AI workspace across 21 packages integrating Fiber v2, Ollama, ChromaDB, MCP, SQLite & TOTP."
+    }
   }
+];
+
+const OS_APPS = [
+  { id: "traceo", repo: "traceo", path: "abo5://studio/traceo-bo07", url: "https://github.com/Abo5/traceo", sub: "BO-07 Grounding", ar: "Traceo · بوابة التدقيق", en: "Traceo · BO-07 Gate", icon: `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Z"/><path d="m7.2 10 2 2 3.8-4"/></svg>` },
+  { id: "pi", repo: "raspberry-pi-monitor", path: "abo5://daemon/raspberry-rust", url: "https://github.com/Abo5/raspberry-pi-monitor", sub: "Rust + X25519", ar: "Raspberry Pi · Rust", en: "Raspberry Pi · Rust", icon: `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2.5"/><path d="M8 8h4v4H8z"/></svg>` },
+  { id: "anaa", repo: "Anaa-app", path: "abo5://ios/anaa-simulator", url: "https://github.com/Abo5/Anaa-app", sub: "SwiftKit · 129 Tests", ar: "آناء · محاكي iOS", en: "Anaa · iOS Simulator", icon: `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2.2"/><path d="M9 14.8h2"/></svg>` },
+  { id: "wordify", repo: "arabic-wordify-go", path: "abo5://cli/wordify-mobrecon", url: "https://github.com/Abo5/arabic-wordify-go", sub: "Go Stdlib Tools", ar: "Wordify & Mobrecon", en: "Wordify & Mobrecon", icon: `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 3.5 3L5 13M10.5 13H15"/></svg>` },
+  { id: "odysseus", repo: "odysseus-go", path: "abo5://core/odysseus-go-1.26", url: "https://github.com/Abo5/odysseus-go", sub: "21 Pkgs · MCP", ar: "Odysseus · Go 1.26", en: "Odysseus · Go 1.26", icon: `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2"/><path d="M10 3.5V8M10 12v4.5M3.5 10H8M12 10h4.5"/></svg>` }
 ];
 
 const TRACEO_STEPS = {
@@ -149,8 +202,9 @@ const MOBRECON_OUTPUTS = {
 const state = {
   lang: "ar",
   theme: "dark",
-  reelIdx: 0,
-  bench: "traceo",
+  heroProdIdx: -1, // -1 shows Titanium Monolith premiere hero; 0..3 shows specific product 3D stage
+  stickyProdIdx: 0,
+  osApp: "traceo",
   traceoStep: "gate",
   piMode: "telemetry",
   odysseusMod: "agent",
@@ -158,6 +212,7 @@ const state = {
   tasbeehCount: 11,
   labTab: "wordify",
   mobreconCmd: "doctor",
+  finderView: "list",
   domain: "all",
   languageFilter: "all",
   sort: "newest",
@@ -170,6 +225,7 @@ const state = {
   contactSubmitted: false
 };
 
+let webglStage = null;
 let observatory = null;
 
 const ICONS = {
@@ -214,6 +270,17 @@ function renderSimLines(lines) {
   return lines.map((l) => `<div class="${l.cls}">${escapeHtml(l.text)}</div>`).join("");
 }
 
+function updateRiyadhClock() {
+  const el = $("#ruh-clock");
+  if (!el) return;
+  try {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit", hour12: false });
+    el.textContent = `RUH ${fmt.format(new Date())}`;
+  } catch {
+    el.textContent = "RUH · KSA";
+  }
+}
+
 /* ---- Theme & Language ---- */
 function applyTheme(theme) {
   state.theme = theme;
@@ -225,46 +292,58 @@ function applyTheme(theme) {
     btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
     btn.setAttribute("aria-label", isDark ? t().themeToLight : t().themeToDark);
   }
+  webglStage?.setTheme(theme === "light");
   observatory?.update();
 }
 
-function syncV4Copy() {
+function syncV5Copy() {
   const isAr = state.lang === "ar";
   const set = (id, ar, en) => { const el = $(`#${id}`); if (el) el.textContent = isAr ? ar : en; };
   const handleEl = $("#brand-handle-el");
-  if (handleEl) handleEl.innerHTML = isAr ? `<span class="ltr-inline">@Abo5</span> · الرياض` : `@Abo5 · Riyadh, SA`;
-  set("nav-studio-link", "المختبر الحي", "Live Studio");
-  set("mob-studio-link", "المختبر الحي", "Live Studio");
-  set("foot-studio-link", "المختبر", "Studio");
-  set("cmd-trigger-label", "بحث سريع", "Quick Search");
-  set("v4-kicker", "عبدالله صالح · الرياض — متاح للمشاريع والاستشارات", "Abdullah Saleh · Riyadh — Available for engineering roles");
-  set("v4-h1-bold", "هندسة برمجية", "Software systems");
-  set("v4-h1-light", "بدقة المعمار.", "built to endure.");
-  set("v4-subline", "أبني أنظمة Rust وGo عالية الاعتمادية، منصات ذكاء اصطناعي قابلة للتدقيق، تطبيقات iOS عربية، ومكتبات مفتوحة المصدر.", "Engineering Rust & Go systems, deterministically grounded AI platforms, offline-first Arabic iOS apps, and published open-source packages.");
-  set("v4-scroll-cue", "اسحب للاستكشاف", "Scroll to explore");
-  set("m-stat-1", "مستودعاً على GitHub (55 عاماً مفتوح المصدر)", "GitHub repositories (55 public open-source)");
-  set("m-stat-2", "لغات إنتاجية: Go · Rust · TypeScript · Ruby · Python · Swift", "Production languages: Go · Rust · TypeScript · Ruby · Python · Swift");
-  set("m-stat-3", "مكتبات وحزم منشورة لمجتمعي Go وRubyGems", "Published packages across Go & RubyGems");
-  set("reel-eyebrow", "01 / العرض السينمائي للأعمال", "01 / DIRECTOR'S CUT SHOWREEL");
-  set("reel-heading", "الأعمال المحورية في أربعة مشاهد", "Four flagship systems in widescreen");
-  set("reel-lead", "تنقّل بين أبرز الأنظمة التي هندستها من الصفر، أو افتح التفاصيل المعمارية الكاملة لأي مشهد بنقرة واحدة.", "Step through four end-to-end engineering productions, or open the full technical breakdown for any scene.");
-  set("studio-eyebrow", "02 / المختبر الهندسي الحي", "02 / LIVE ENGINEERING STUDIO");
-  set("studio-heading", "جرّب الأنظمة بنفسك قبل قراءة الشيفرة", "Interact with real systems before reading a line of code");
-  set("studio-lead", "بوابة التحقق الحتمي، خدمة Rust لـ Raspberry Pi، خريطة وحدات Odysseus Go، تطبيق آناء بحلقة تسبيح حية، وتفقيط الأرقام العربية.", "Test Traceo's BO-07 grounding gate, Raspberry Pi Rust daemon telemetry, Odysseus Go packages, playable Anaa iOS, and live Arabic Tafqeet.");
-  set("anaa-sub", "تطبيق iOS أحادي اللون بلا إنترنت", "Strictly monochrome offline iOS companion");
-  set("anaa-t-dhikr", "الأذكار", "Dhikr");
-  set("anaa-t-prayer", "المواقيت", "Prayer");
-  set("anaa-t-widget", "الويدجت", "Widget");
-  set("pkgs-title", "حزم ومكتبات منشورة على Go وRubyGems", "Published Go & RubyGems Packages");
-  set("obs-eyebrow", "03 / مرصد المنظومة الهندسية", "03 / ENGINEERING OBSERVATORY");
-  set("obs-heading", "47 مستودعاً في خريطة مدارية حيّة", "47 public repositories mapped in live orbit");
-  set("obs-lead", "مرّر المؤشر فوق أي نقطة في المدار لاستكشاف المستودع، أو انقر عليها لفتح تفاصيله مباشرة — ويتزامن المرصد لحظياً مع الفهرس أدناه.", "Hover any orbital point to inspect a repository or click to open its full sheet—synced live with the domain filters below.");
-  set("about-eyebrow", "04 / المسار الهندسي", "04 / VERIFIED TRAJECTORY");
-  set("close-eyebrow", "05 / التواصل والعمل المشترك", "05 / COLLABORATE");
-  set("contact-heading", "لنصنع نظاماً يُذكر.", "Let's build something enduring.");
-  set("toggle-brief-label", "أرسل ملخص مشروعك", "Send a Project Brief");
+  if (handleEl) handleEl.innerHTML = isAr ? `<span class="ltr-inline">\u200E@Abo5</span> · الرياض` : `@Abo5 · Riyadh, SA`;
+
+  set("os-status-text", "متاح للمشاريع والاستشارات", "Available for engineering roles");
+  set("cmd-trigger-label", "بحث سريع", "Spotlight");
+  set("v5-badge", "مهندس أنظمة ومنتجات · Go · Rust · AI · iOS", "Systems & Product Engineer · Go · Rust · AI · iOS");
+  set("v5-h1-bold", "أنظمة تُهندَس", "Systems engineered");
+  set("v5-h1-dim", "بمعيار استثنائي.", "at titanium precision.");
+  set("v5-sub", "من أنظمة Rust وGo عالية الاعتمادية ومنصات الذكاء الاصطناعي الحتمية إلى تطبيقات iOS أحادية اللون وأدوات أمن الجوال.", "From Rust & Go systems and deterministically grounded AI platforms to monochrome offline iOS apps and mobile security tooling.");
+  set("v5-cta-primary", "استكشف المنتجات", "Explore Products");
+  set("v5-cta-os", "تشغيل Abo5 OS", "Launch Abo5 OS");
+  set("v5-m1", "مستودعاً على GitHub (55 عاماً)", "GitHub repositories (55 public)");
+  set("v5-m2", "لغات إنتاجية متعددة", "Production languages");
+  set("v5-m3", "حزم Go وRubyGems منشورة", "Published Go & RubyGems");
+  set("stage-launch-lbl", "جرّب في Abo5 OS", "Run in Abo5 OS");
+
+  set("prod-kicker", "01 / معرض المنتجات ثلاثي الأبعاد", "01 / 3D PRODUCT KEYNOTE");
+  set("products-heading", "أربعة أنظمة مبنية من المعمارية حتى المنتج النهائي", "Four systems crafted from architecture to product");
+  set("prod-lead", "مرّر بين الفصول أو اختر أي نظام ليتبدّل المشهد ثلاثي الأبعاد تلقائياً — ويمكنك تشغيل كل منتج فعلياً داخل نافذة Abo5 OS.", "Scroll through chapters or click any system to transition the 3D hardware stage—or launch each live inside Abo5 OS.");
+  set("sticky-launch-txt", "جرّب في Abo5 OS", "Run in Abo5 OS");
+
+  set("os-kicker", "02 / بيئة Abo5 OS التفاعلية", "02 / INTERACTIVE ABO5 OS");
+  set("os-heading", "خمسة تطبيقات وأنظمة حيّة داخل نافذة واحدة", "Five live engineering apps inside one titanium desk");
+  set("os-lead", "بدّل بين التطبيقات في الشريط الجانبي لتجربة بوابة BO-07، خدمة Rust، تطبيق آناء بحلقة التسبيح، تفقيط Wordify، ومعمارية Odysseus Go.", "Switch apps along the OS rail to test Traceo's BO-07 gate, Rust Pi telemetry, Anaa's live Tasbeeh ring, Wordify Tafqeet, and Odysseus Go.");
+
+  set("finder-kicker", "03 / مستكشف المستودعات والحزم", "03 / ABO5 FINDER");
+  set("finder-heading", "47 مستودعاً عاماً و7 حزم منشورة في مستكشف موحّد", "47 public repositories & 7 packages in one Finder");
+  set("finder-lead", "تنقّل بين فهرس المستودعات القابل للبحث، الخريطة المدارية التفاعلية 60fps، والحزم المنشورة على Go وRubyGems.", "Switch cleanly between the searchable repository ledger, 60fps orbital astrolabe, and published Go & RubyGems packages.");
+  set("fv-list", "القائمة (47)", "List (47)");
+  set("fv-orbit", "المرصد المداري", "Orbital View");
+  set("fv-pkgs", "الحزم المنشورة (7)", "Packages (7)");
+
+  set("traj-kicker", "04 / المسار الموثّق (2018 – 2026)", "04 / VERIFIED TRAJECTORY");
+  set("conn-kicker", "05 / تواصل مباشر", "05 / DIRECT CONNECT");
+  set("contact-heading", "لنصنع منتجاً استثنائياً.", "Let's engineer something iconic.");
+  set("toggle-brief-label", "أرسل ملخص مشروعك", "Send Project Brief");
+
+  set("dock-1", "العرض", "Keynote");
+  set("dock-2", "المنتجات", "Products");
+  set("dock-3", "Abo5 OS", "Abo5 OS");
+  set("dock-4", "المستودعات", "Finder");
+  set("dock-5", "تواصل", "Connect");
+
   const cmdInput = $("#cmd-input");
-  if (cmdInput) cmdInput.placeholder = isAr ? "ابحث عن مشروع أو إجراء (مثال: traceo، rust، ثيم)..." : "Jump to a repo or action (e.g. traceo, rust, theme)...";
+  if (cmdInput) cmdInput.placeholder = isAr ? "ابحث عن مشروع أو تطبيق أو إجراء (مثال: traceo، rust، ثيم)..." : "Jump to a repo, OS app, or command (e.g. traceo, rust, theme)...";
 }
 
 function applyLanguage(lang, announce = false) {
@@ -295,11 +374,13 @@ function applyLanguage(lang, announce = false) {
     if (typeof val === "string") el.setAttribute("aria-label", val);
   });
 
-  syncV4Copy();
-  renderReelChapters();
-  updateReelScene(state.reelIdx, false);
-  renderBench();
-  renderAnaaScreen();
+  syncV5Copy();
+  renderHeroSelector();
+  updateHeroProductStage(state.heroProdIdx, false);
+  renderKeynoteChapters();
+  updateStickyProduct(state.stickyProdIdx, false);
+  renderOsRail();
+  renderOsActiveApp();
   renderPackages();
   renderMobreconOut();
   renderArchiveTabs();
@@ -313,87 +394,210 @@ function applyLanguage(lang, announce = false) {
   if (announce) showToast(dict.toasts.langSwitched);
 }
 
-/* ---- 02. 21:9 Director's Cut Showreel ---- */
-function renderReelChapters() {
-  const wrap = $("#reel-chapters");
+/* ---- ACT 01: 3D Tilt Keynote Premiere Stage ---- */
+function renderHeroSelector() {
+  const wrap = $("#stage-3d-selector");
   if (!wrap) return;
-  wrap.innerHTML = REEL_SCENES.map((sc, i) => {
-    const c = sc[state.lang];
+  wrap.innerHTML = PRODUCTS.map((p, i) => `
+    <button type="button" class="stage-pill" data-hero-prod="${i}" aria-pressed="${state.heroProdIdx === i}">
+      <span class="stage-pill__num ltr-inline">${p.num}</span>
+      <span class="stage-pill__name">${escapeHtml(p[state.lang].short)}</span>
+    </button>
+  `).join("");
+}
+
+function updateHeroProductStage(idx, animate = true) {
+  state.heroProdIdx = idx;
+  const img = $("#hero-stage-img");
+  const isAr = state.lang === "ar";
+  $$("[data-hero-prod]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.heroProd) === idx)));
+
+  if (idx < 0) {
+    $("#stage-3d-code").textContent = "KEYNOTE · TITANIUM SERIES";
+    $("#stage-3d-title").textContent = isAr ? "Traceo · Raspberry Pi · آناء · Odysseus" : "Traceo · Raspberry Pi · Anaa · Odysseus";
+    $("#stage-3d-desc").textContent = isAr
+      ? "اختر أي منتج بالأسفل لاستعراض مجسّمه ثلاثي الأبعاد أو تشغيله مباشرة داخل بيئة Abo5 OS."
+      : "Select any flagship below to inspect its 3D hardware stage or launch it live inside Abo5 OS.";
+    $("#stage-3d-launch").dataset.launchOs = "traceo";
+    $("#stage-3d-inspect").dataset.inspectRepo = "traceo";
+    return;
+  }
+
+  const p = PRODUCTS[idx];
+  const copy = p[state.lang];
+  if (img) {
+    const pic = img.closest("picture");
+    const srcEl = pic?.querySelector("source");
+    if (srcEl) srcEl.remove(); // switch cleanly from initial hero srcset to product render
+    if (animate) img.classList.add("is-switching");
+    img.src = p.img;
+    img.alt = copy.name;
+    setTimeout(() => img.classList.remove("is-switching"), 200);
+  }
+  $("#stage-3d-code").textContent = p.code;
+  $("#stage-3d-title").textContent = copy.name;
+  $("#stage-3d-desc").textContent = copy.desc;
+  $("#stage-3d-launch").dataset.launchOs = p.osApp;
+  $("#stage-3d-inspect").dataset.inspectRepo = p.repo;
+}
+
+/* ---- ACT 02: Scroll-Choreographed 3D Keynote Product Gallery ---- */
+function renderKeynoteChapters() {
+  const wrap = $("#keynote-chapters");
+  if (!wrap) return;
+  const isAr = state.lang === "ar";
+  wrap.innerHTML = PRODUCTS.map((p, i) => {
+    const copy = p[state.lang];
     return `
-      <button type="button" class="reel-tab" data-reel-idx="${i}" aria-pressed="${state.reelIdx === i}">
-        <span class="reel-tab__track"><span class="reel-tab__fill"></span></span>
-        <span class="reel-tab__title">${escapeHtml(c.tab)}</span>
-        <span class="reel-tab__sub">${escapeHtml(c.sub)}</span>
-      </button>
+      <article class="k-chapter ${state.stickyProdIdx === i ? "is-active" : ""}" data-chapter-idx="${i}">
+        <div class="k-chapter__head">
+          <span class="k-chapter__idx ltr-inline">${p.code}</span>
+          <a class="meta-tag ltr-inline" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <h3 class="k-chapter__title">${escapeHtml(copy.name)}</h3>
+        <img class="k-chapter__mobile-img" src="${escapeHtml(p.img)}" alt="${escapeHtml(copy.name)}" width="1080" height="607" decoding="async">
+        <p class="k-chapter__desc">${escapeHtml(copy.desc)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <button type="button" class="btn btn--sm btn--primary" data-launch-os="${p.osApp}">${isAr ? "جرّب في Abo5 OS" : "Run in Abo5 OS"}</button>
+          <button type="button" class="btn btn--sm btn--secondary" data-inspect-repo="${p.repo}">${escapeHtml(t().archive.detailsAction)}</button>
+        </div>
+      </article>
     `;
   }).join("");
 }
 
-function updateReelScene(idx, animate = true) {
-  state.reelIdx = (idx + REEL_SCENES.length) % REEL_SCENES.length;
-  const sc = REEL_SCENES[state.reelIdx];
-  const copy = sc[state.lang];
-  const img = $("#reel-img");
-  if (img && img.getAttribute("src") !== sc.img) {
-    if (animate) img.classList.add("is-fading");
-    img.src = sc.img;
-    img.alt = copy.title;
-    setTimeout(() => img.classList.remove("is-fading"), 240);
+function updateStickyProduct(idx, animate = true) {
+  state.stickyProdIdx = idx;
+  const p = PRODUCTS[idx];
+  const copy = p[state.lang];
+  $$(".k-chapter").forEach((el) => el.classList.toggle("is-active", Number(el.dataset.chapterIdx) === idx));
+
+  const img = $("#sticky-prod-img");
+  if (img && img.getAttribute("src") !== p.img) {
+    if (animate) img.classList.add("is-switching");
+    img.src = p.img;
+    img.alt = copy.name;
+    setTimeout(() => img.classList.remove("is-switching"), 220);
   }
-  $("#reel-timecode").textContent = sc.code;
-  $("#reel-title").textContent = copy.title;
-  $("#reel-desc").textContent = copy.desc;
-  $("#reel-inspect-btn").dataset.inspectRepo = sc.repo;
-  $("#reel-gh-link").href = sc.url;
-  $$(".reel-tab").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.reelIdx) === state.reelIdx)));
+  $("#sticky-prod-code").textContent = p.code;
+  $("#sticky-prod-title").textContent = copy.name;
+  $("#sticky-launch-os").dataset.launchOs = p.osApp;
+  $("#sticky-inspect-btn").dataset.inspectRepo = p.repo;
+  $("#sticky-prod-specs").innerHTML = p.specs.map((s) => `<span class="spec-pill ltr-inline">${escapeHtml(s)}</span>`).join("");
 }
 
-/* ---- 03. Unified Interactive Systems Bench ---- */
-function renderBench() {
-  const stage = $("#bench-stage");
-  const tagsEl = $("#bench-tags");
-  const inspectBtn = $("#bench-inspect-btn");
-  if (!stage) return;
-  const isAr = state.lang === "ar";
-  $$(".bench-tab").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bench === state.bench)));
+/* ---- ACT 03: ABO5 OS MULTI-APP WORKSPACE ---- */
+function renderOsRail() {
+  const rail = $("#os-rail");
+  if (!rail) return;
+  rail.innerHTML = OS_APPS.map((app) => `
+    <button type="button" class="os-app-btn" data-os-app="${app.id}" aria-pressed="${state.osApp === app.id}">
+      <span class="os-app-icon">${app.icon}</span>
+      <span class="os-app-meta">
+        <span class="os-app-name">${escapeHtml(app[state.lang])}</span>
+        <span class="os-app-sub ltr-inline">${escapeHtml(app.sub)}</span>
+      </span>
+    </button>
+  `).join("");
+}
 
-  if (state.bench === "traceo") {
-    inspectBtn.dataset.inspectRepo = "traceo";
-    stage.innerHTML = `
-      <p style="font-size:0.9rem;margin-bottom:14px">${isAr ? "اضغط على المراحل لرؤية كيف تلتقط بوابة BO-07 الحتمية نقطة نهاية مختلقة قبل التنفيذ:" : "Step through Traceo's pipeline to watch the BO-07 grounding gate catch a fabricated endpoint before execution:"}</p>
-      <div class="sim-subtabs" style="margin-bottom:12px">
-        ${Object.entries(TRACEO_STEPS).map(([k, s]) => `<button type="button" class="sim-tab" data-traceo-step="${k}" aria-pressed="${state.traceoStep === k}">${escapeHtml(s[state.lang])}</button>`).join("")}
+function renderOsActiveApp() {
+  const app = OS_APPS.find((a) => a.id === state.osApp) || OS_APPS[0];
+  const isAr = state.lang === "ar";
+  $$("[data-os-app]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.osApp === state.osApp)));
+
+  $("#os-window-path").textContent = app.path;
+  $("#os-inspect-repo").dataset.inspectRepo = app.repo;
+  $("#os-gh-link").href = app.url;
+
+  const dyn = $("#os-dynamic-stage");
+  const wPane = $("#os-wordify-panel");
+  const tags = $("#os-footer-tags");
+
+  if (state.osApp === "wordify") {
+    dyn.hidden = true;
+    dyn.style.display = "none";
+    wPane.hidden = false;
+    wPane.style.display = "flex";
+    tags.innerHTML = ["Go Stdlib", "Zero Dependencies", "SAR / USD / AED / KWD", "APK/IPA Recon", "Frida CLI"]
+      .map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+    return;
+  }
+
+  wPane.hidden = true;
+  wPane.style.display = "none";
+  dyn.hidden = false;
+  dyn.style.display = "block";
+
+  if (state.osApp === "traceo") {
+    dyn.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p style="font-size:0.92rem">${isAr ? "اختر مرحلة من مسار Traceo لمراقبة كيف تمنع بوابة BO-07 الحتمية أي نقطة نهاية مختلقة قبل التنفيذ:" : "Step through Traceo's pipeline to watch the deterministic BO-07 gate block fabricated endpoints before execution:"}</p>
+        <div class="sim-tabs">
+          ${Object.entries(TRACEO_STEPS).map(([k, s]) => `<button type="button" class="sim-tab" data-traceo-step="${k}" aria-pressed="${state.traceoStep === k}">${escapeHtml(s[state.lang])}</button>`).join("")}
+        </div>
+        <div class="sim-output" id="traceo-sim-out" tabindex="0" role="region" aria-label="Traceo BO-07 output">${renderSimLines(TRACEO_STEPS[state.traceoStep].lines)}</div>
       </div>
-      <div class="sim-output" id="traceo-sim-out" tabindex="0" role="region" aria-label="Traceo BO-07 output">${renderSimLines(TRACEO_STEPS[state.traceoStep].lines)}</div>
     `;
-    tagsEl.innerHTML = ["Next.js", "FastAPI", "Python", "Go", "BO-07 Grounding", "Airgapped Docker"].map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
-  } else if (state.bench === "pi") {
-    inspectBtn.dataset.inspectRepo = "raspberry-pi-monitor";
-    stage.innerHTML = `
-      <p style="font-size:0.9rem;margin-bottom:14px">${isAr ? "استعرض مخرجات خدمة Rust الخلفية ووسيط Go المشفّر طرف-إلى-طرف دون حساب سحابي:" : "Inspect live readouts across the Rust axum daemon, Go zero-knowledge relay, and iOS RDP stream:"}</p>
-      <div class="sim-subtabs" style="margin-bottom:12px">
-        ${Object.entries(PI_MODES).map(([k, m]) => `<button type="button" class="sim-tab ltr-inline" data-pi-mode="${k}" aria-pressed="${state.piMode === k}">${escapeHtml(m.label)}</button>`).join("")}
+    tags.innerHTML = PRODUCTS[0].specs.map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+    return;
+  }
+
+  if (state.osApp === "pi") {
+    dyn.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p style="font-size:0.92rem">${isAr ? "استعرض القراءات الحية لخدمة Rust الخلفية ووسيط Go المشفّر طرف-إلى-طرف (X25519) وبث سطح المكتب على iPhone:" : "Inspect live readouts across the Rust axum daemon, zero-knowledge Go X25519 relay, and 60fps iOS RDP stream:"}</p>
+        <div class="sim-tabs">
+          ${Object.entries(PI_MODES).map(([k, m]) => `<button type="button" class="sim-tab ltr-inline" data-pi-mode="${k}" aria-pressed="${state.piMode === k}">${escapeHtml(m.label)}</button>`).join("")}
+        </div>
+        <div class="sim-output" id="pi-sim-out" tabindex="0" role="region" aria-label="Raspberry Pi telemetry">${renderSimLines(PI_MODES[state.piMode].lines)}</div>
       </div>
-      <div class="sim-output" id="pi-sim-out" tabindex="0" role="region" aria-label="Raspberry Pi telemetry">${renderSimLines(PI_MODES[state.piMode].lines)}</div>
     `;
-    tagsEl.innerHTML = ["Rust (axum/tokio)", "Go WebSocket", "X25519 E2E", "Expo SDK 57", "Swift"].map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
-  } else {
-    inspectBtn.dataset.inspectRepo = "odysseus-go";
-    const active = ODYSSEUS_MODULES.find((m) => m.id === state.odysseusMod) || ODYSSEUS_MODULES[0];
-    stage.innerHTML = `
-      <div class="module-grid" style="margin-bottom:12px">
+    tags.innerHTML = PRODUCTS[1].specs.map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+    return;
+  }
+
+  if (state.osApp === "anaa") {
+    dyn.innerHTML = `
+      <div class="anaa-split">
+        <div class="iphone-sculpture" role="region" aria-label="محاكي تطبيق آناء التفاعلي">
+          <div class="iphone-island" aria-hidden="true"></div>
+          <div class="iphone-screen" id="anaa-screen"></div>
+          <div class="iphone-nav" role="group" aria-label="شاشات آناء">
+            <button type="button" data-anaa-tab="dhikr" aria-pressed="${state.anaaTab === "dhikr"}">${isAr ? "الأذكار" : "Dhikr"}</button>
+            <button type="button" data-anaa-tab="prayer" aria-pressed="${state.anaaTab === "prayer"}">${isAr ? "المواقيت" : "Prayer"}</button>
+            <button type="button" data-anaa-tab="widget" aria-pressed="${state.anaaTab === "widget"}">${isAr ? "الويدجت" : "Widget"}</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="meta-tag meta-tag--accent ltr-inline" style="width:fit-content">129 AUTOMATED TESTS · OFFLINE-FIRST</span>
+          <h3 style="font-size:1.35rem">${isAr ? "آناء — تصميم أحادي اللون صارم لـ iOS" : "Anaa — Strictly Monochrome Offline iOS"}</h3>
+          <p style="font-size:0.92rem;line-height:1.8">${isAr ? "انقر على حلقة التسبيح الحية داخل الآيفون لترى التقدم الحقيقي، أو انتقل لتبويب المواقيت والويدجت لاستعراض اختبارات عقد JS ↔ Swift وامتداد WidgetKit." : "Tap the live SVG Tasbeeh ring inside the monochrome iPhone specimen, or explore offline Riyadh prayer schedules and native Swift WidgetKit contract tests."}</p>
+        </div>
+      </div>
+    `;
+    renderAnaaScreen();
+    tags.innerHTML = PRODUCTS[2].specs.map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+    return;
+  }
+
+  // Odysseus Go 1.26 Architecture Explorer
+  const active = ODYSSEUS_MODULES.find((m) => m.id === state.odysseusMod) || ODYSSEUS_MODULES[0];
+  dyn.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <p style="font-size:0.92rem">${isAr ? "استكشف الوحدات المعمارية الثمانية الأساسية داخل نواة Odysseus Go 1.26 (من أصل 21 حزمة):" : "Explore the 8 core packages inside the self-hosted Odysseus Go 1.26 workspace (21 packages total):"}</p>
+      <div class="module-grid">
         ${ODYSSEUS_MODULES.map((m) => `<button type="button" class="mod-pill" data-odysseus-mod="${m.id}" aria-pressed="${state.odysseusMod === m.id}"><span class="mod-pill__pkg ltr-inline">${m.tag}</span><span class="mod-pill__tag mono ltr-inline">${m.pkg}</span></button>`).join("")}
       </div>
       <div class="sim-output" id="odysseus-mod-detail" tabindex="0" role="region" aria-label="Odysseus module detail" style="direction:${isAr ? "rtl" : "ltr"};text-align:start;font-family:var(--font-sans)">
         <div class="mono ltr-inline" style="font-size:0.78rem;color:var(--brand-primary);margin-bottom:4px">${escapeHtml(active.pkg)} · ${escapeHtml(active.tag)}</div>
         <div style="color:var(--text-secondary);font-size:0.88rem">${escapeHtml(active[state.lang])}</div>
       </div>
-    `;
-    tagsEl.innerHTML = ["Go 1.26", "Fiber v2", "Ollama", "ChromaDB", "MCP", "Pure SQLite", "TOTP 2FA"].map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
-  }
+    </div>
+  `;
+  tags.innerHTML = PRODUCTS[3].specs.map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
 }
 
-/* ---- Playable Monochrome Anaa iPhone with Animated SVG Ring ---- */
 function renderAnaaScreen() {
   const screen = $("#anaa-screen");
   if (!screen) return;
@@ -407,24 +611,24 @@ function renderAnaaScreen() {
         <span class="mono ltr-inline">OFFLINE</span>
       </div>
       <div>
-        <div style="font-size:1.3rem;font-weight:700;color:#f6f4ef">${isAr ? "المغرب" : "Maghrib"}</div>
-        <div class="mono" style="font-size:2.2rem;font-weight:600;color:#f6f4ef;line-height:1.1">05:14</div>
-        <div style="font-size:0.75rem;color:#9ea4b2;margin-top:6px">${isAr ? "العشاء 06:44 · الفجر 05:18" : "Isha 06:44 · Fajr 05:18"}</div>
+        <div style="font-size:1.28rem;font-weight:700;color:#f5f7fa">${isAr ? "المغرب" : "Maghrib"}</div>
+        <div class="mono" style="font-size:2.15rem;font-weight:600;color:#f5f7fa;line-height:1.1">05:14</div>
+        <div style="font-size:0.74rem;color:#9ea4b2;margin-top:6px">${isAr ? "العشاء 06:44 · الفجر 05:18" : "Isha 06:44 · Fajr 05:18"}</div>
       </div>
-      <div style="font-size:0.78rem;color:#a8aeb9;border-top:1px solid #222630;padding-top:10px">«آناءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ»</div>
+      <div style="font-size:0.76rem;color:#a8aeb9;border-top:1px solid #222630;padding-top:10px">«آناءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ»</div>
     `;
     return;
   }
 
   if (state.anaaTab === "widget") {
     screen.innerHTML = `
-      <div class="mono ltr-inline" style="font-size:0.72rem;color:#e28c5a">AnaaWidgets · SwiftKit</div>
-      <div style="padding:14px;border-radius:16px;background:#12141a;border:1px solid #232732;display:flex;flex-direction:column;gap:8px">
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f6f4ef"><span>${isAr ? "الاختبارات الآلية" : "Test Suite"}</span><span class="mono" style="color:#4cc38a">129/129</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f6f4ef"><span>JS ↔ Swift Contract</span><span class="mono" style="color:#4cc38a">PASS</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f6f4ef"><span>WCAG &amp; Arabic Gate</span><span class="mono" style="color:#4cc38a">PASS</span></div>
+      <div class="mono ltr-inline" style="font-size:0.72rem;color:#60a5fa">AnaaWidgets · SwiftKit</div>
+      <div style="padding:14px;border-radius:16px;background:#10131a;border:1px solid #232732;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#f5f7fa"><span>${isAr ? "الاختبارات الآلية" : "Test Suite"}</span><span class="mono" style="color:#4ade80">129/129</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#f5f7fa"><span>JS ↔ Swift Contract</span><span class="mono" style="color:#4ade80">PASS</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#f5f7fa"><span>WCAG &amp; Arabic Gate</span><span class="mono" style="color:#4ade80">PASS</span></div>
       </div>
-      <div style="font-size:0.74rem;color:#9ea4b2">${isAr ? "لقطات App Group مشتركة بلا اتصال شبكي" : "Shared App Group snapshots · Zero network"}</div>
+      <div style="font-size:0.72rem;color:#9ea4b2">${isAr ? "لقطات App Group مشتركة بلا اتصال شبكي" : "Shared App Group snapshots · Zero network"}</div>
     `;
     return;
   }
@@ -437,10 +641,10 @@ function renderAnaaScreen() {
   screen.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:#9ea4b2">
       <span>${isAr ? "الذِكر التفاعلي" : "Interactive Dhikr"}</span>
-      <button type="button" id="tasbeeh-reset" style="font-size:0.74rem;color:#e28c5a;font-weight:600">${isAr ? "تصفير" : "Reset"}</button>
+      <button type="button" id="tasbeeh-reset" style="font-size:0.74rem;color:#60a5fa;font-weight:600">${isAr ? "تصفير" : "Reset"}</button>
     </div>
     <div style="text-align:center">
-      <div style="font-size:1.1rem;font-weight:700;color:#f6f4ef;margin-bottom:10px">${phrase}</div>
+      <div style="font-size:1.05rem;font-weight:700;color:#f5f7fa;margin-bottom:10px">${phrase}</div>
       <div class="tasbeeh-wrap">
         <svg class="tasbeeh-svg" viewBox="0 0 136 136" aria-hidden="true">
           <circle class="tasbeeh-ring-bg" cx="68" cy="68" r="62"></circle>
@@ -453,45 +657,19 @@ function renderAnaaScreen() {
         </button>
       </div>
     </div>
-    <div style="text-align:center;font-size:0.72rem;color:#9ea4b2">${isAr ? "انقر للتسبيح — حلقة تقدم حية من تطبيق آناء" : "Tap ring to count — live Anaa specimen"}</div>
+    <div style="text-align:center;font-size:0.72rem;color:#9ea4b2">${isAr ? "انقر للتسبيح — حلقة تقدم حية من آناء" : "Tap ring to count — live Anaa specimen"}</div>
   `;
 }
 
-/* ---- Wordify, Mobrecon & Packages ---- */
 function renderMobreconOut() {
   const el = $("#mobrecon-out");
   if (el) el.innerHTML = renderSimLines(MOBRECON_OUTPUTS[state.mobreconCmd]);
   const desc = $("#mobrecon-desc");
   if (desc) {
-    desc.textContent =
-      state.lang === "ar"
-        ? "أداة تحليل أمني لتطبيقات APK/IPA بلغة Go الصافية (صفر اعتماديات خارجية) مع أتمتة Frida."
-        : "Zero-dependency pure-Go mobile security toolkit parsing APK/IPA/AXML with Frida automation.";
+    desc.textContent = state.lang === "ar"
+      ? "أداة تحليل أمني لتطبيقات APK/IPA بلغة Go الصافية (صفر اعتماديات خارجية) مع أتمتة Frida."
+      : "Zero-dependency pure-Go mobile security toolkit parsing APK/IPA/AXML with Frida automation.";
   }
-}
-
-function renderPackages() {
-  const list = $("#pkg-ledger");
-  if (!list) return;
-  const dict = t();
-  list.innerHTML = PACKAGES.map((pkg) => {
-    const color = LANG_COLORS[pkg.lang] || "#828897";
-    return `
-      <article class="pkg-item">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <a class="mono ltr-inline" style="font-weight:600;color:var(--text-primary)" href="${escapeHtml(pkg.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pkg.name)}</a>
-            <span class="meta-tag ltr-inline"><span class="lang-dot" style="background-color:${color}"></span>${escapeHtml(pkg.lang)}</span>
-          </div>
-          <p style="font-size:0.84rem;margin-top:3px">${escapeHtml(pkg[state.lang])}</p>
-        </div>
-        <div class="pkg-install">
-          <code tabindex="0" title="${escapeHtml(pkg.install)}">${escapeHtml(pkg.install)}</code>
-          <button type="button" class="btn btn--sm btn--ghost" data-copy="${escapeHtml(pkg.install)}" aria-label="${escapeHtml(dict.oss.copyCmd)}: ${escapeHtml(pkg.install)}">${ICONS.copy}</button>
-        </div>
-      </article>
-    `;
-  }).join("");
 }
 
 function updateWordifyPreview() {
@@ -518,7 +696,45 @@ function updateWordifyPreview() {
   }
 }
 
-/* ---- 04. Observatory + Hairline Repository Archive ---- */
+/* ---- ACT 04: ABO5 FINDER (LIST + 60FPS ORBIT + 7 PACKAGES) ---- */
+function setFinderView(view) {
+  state.finderView = view;
+  $$("[data-finder-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.finderView === view)));
+  $("#finder-view-list").hidden = view !== "list";
+  $("#finder-view-orbit").hidden = view !== "orbit";
+  $("#finder-view-packages").hidden = view !== "packages";
+  $("#finder-domain-bar").hidden = view === "packages";
+  if (view === "orbit") {
+    requestAnimationFrame(() => {
+      observatory?.resize?.();
+    });
+  }
+}
+
+function renderPackages() {
+  const list = $("#pkg-ledger");
+  if (!list) return;
+  const dict = t();
+  list.innerHTML = PACKAGES.map((pkg) => {
+    const color = LANG_COLORS[pkg.lang] || "#828897";
+    return `
+      <article class="pkg-item">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <a class="mono ltr-inline" style="font-weight:600;color:var(--text-primary)" href="${escapeHtml(pkg.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pkg.name)}</a>
+            <span class="meta-tag ltr-inline"><span class="lang-dot" style="background-color:${color}"></span>${escapeHtml(pkg.lang)}</span>
+          </div>
+          <p style="font-size:0.84rem;margin-top:4px">${escapeHtml(pkg[state.lang])}</p>
+        </div>
+        <div class="pkg-install">
+          <code tabindex="0" title="${escapeHtml(pkg.install)}">${escapeHtml(pkg.install)}</code>
+          <button type="button" class="btn btn--sm btn--ghost" data-copy="${escapeHtml(pkg.install)}" aria-label="${escapeHtml(dict.oss.copyCmd)}: ${escapeHtml(pkg.install)}">${ICONS.copy}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
 function updateObservatoryReadout(repo) {
   if (!repo) return;
   const n = $("#obs-repo-name");
@@ -650,14 +866,14 @@ function renderTimeline() {
   if (!el) return;
   el.innerHTML = TIMELINE.map((item) => `
     <article class="timeline-node">
-      <span class="mono num-tabular" style="font-size:0.78rem;color:var(--brand-primary);font-weight:600">${escapeHtml(item.period)}</span>
-      <h3 style="font-size:1.05rem">${escapeHtml(item[state.lang].title)}</h3>
+      <span class="mono num-tabular" style="font-size:0.76rem;color:var(--brand-primary);font-weight:600">${escapeHtml(item.period)}</span>
+      <h3 style="font-size:1.02rem">${escapeHtml(item[state.lang].title)}</h3>
       <p style="font-size:var(--text-body-sm)">${escapeHtml(item[state.lang].desc)}</p>
     </article>
   `).join("");
 }
 
-/* ---- Drawers & Command Palette ---- */
+/* ---- Drawer & ⌘K Spotlight ---- */
 function trapFocus(container, e) {
   if (e.key !== "Tab") return;
   const list = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', container);
@@ -724,46 +940,27 @@ function closeDrawer() {
   state.lastFocusedEl?.focus?.();
 }
 
-function openMobileMenu(triggerEl) {
-  state.lastFocusedEl = triggerEl || document.activeElement;
-  $("#mobile-nav-drawer").classList.add("is-open");
-  $("#mobile-nav-drawer").setAttribute("aria-hidden", "false");
-  $("#mobile-nav-backdrop").classList.add("is-open");
-  document.body.classList.add("is-locked");
-  $("#mobile-menu-open")?.setAttribute("aria-expanded", "true");
-  $("#mobile-menu-close")?.focus();
-}
-
-function closeMobileMenu(restore = true) {
-  const d = $("#mobile-nav-drawer");
-  if (!d?.classList.contains("is-open")) return;
-  d.classList.remove("is-open");
-  d.setAttribute("aria-hidden", "true");
-  $("#mobile-nav-backdrop").classList.remove("is-open");
-  document.body.classList.remove("is-locked");
-  $("#mobile-menu-open")?.setAttribute("aria-expanded", "false");
-  if (restore) state.lastFocusedEl?.focus?.();
-}
-
 function renderCommandItems(query = "") {
   const list = $("#cmd-list");
   if (!list) return;
   const isAr = state.lang === "ar";
   const q = query.trim().toLowerCase();
   const actions = [
+    { type: "os", app: "traceo", title: isAr ? "تشغيل Traceo BO-07 داخل Abo5 OS" : "Launch Traceo BO-07 in Abo5 OS", meta: "Abo5 OS" },
+    { type: "os", app: "anaa", title: isAr ? "تشغيل محاكي آناء iOS" : "Launch Anaa iOS Simulator", meta: "Abo5 OS" },
+    { type: "os", app: "wordify", title: isAr ? "تشغيل محرك التفقيط Wordify" : "Launch Wordify Tafqeet Lab", meta: "Abo5 OS" },
     { type: "action", id: "toggle-theme", title: isAr ? "تبديل الوضع الداكن / الفاتح" : "Toggle Dark / Light Theme", meta: "Theme" },
     { type: "action", id: "toggle-lang", title: isAr ? "التبديل إلى الإنجليزية (EN)" : "Switch to Arabic (AR)", meta: "Language" },
-    { type: "action", id: "copy-email", title: isAr ? "نسخ البريد الإلكتروني المباشر" : "Copy Direct Email", meta: PROFILE.email },
-    { type: "nav", href: "#observatory", title: isAr ? "الانتقال إلى مرصد المستودعات الحي" : "Jump to Live Observatory", meta: "#observatory" }
+    { type: "action", id: "copy-email", title: isAr ? "نسخ البريد المباشر" : "Copy Direct Email", meta: PROFILE.email }
   ];
   const repos = state.repos.map((r) => ({ type: "repo", repo: r.name, title: r.name, meta: `${r.lang} · ${r.pushedAt.slice(0, 7)}`, s: `${r.name} ${r.lang} ${r.ar} ${r.en}`.toLowerCase() }));
-  const matches = [...actions.filter((a) => !q || `${a.title} ${a.meta}`.toLowerCase().includes(q)), ...repos.filter((r) => !q || r.s.includes(q)).slice(0, q ? 12 : 6)];
+  const matches = [...actions.filter((a) => !q || `${a.title} ${a.meta}`.toLowerCase().includes(q)), ...repos.filter((r) => !q || r.s.includes(q)).slice(0, q ? 12 : 5)];
   list.innerHTML = matches.length
     ? matches.map((m) =>
         m.type === "repo"
           ? `<button type="button" class="cmd-item" data-cmd-repo="${escapeHtml(m.repo)}"><span class="mono ltr-inline" style="font-weight:600">${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
-          : m.type === "nav"
-            ? `<button type="button" class="cmd-item" data-cmd-nav="${escapeHtml(m.href)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
+          : m.type === "os"
+            ? `<button type="button" class="cmd-item" data-cmd-os="${escapeHtml(m.app)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
             : `<button type="button" class="cmd-item" data-cmd-action="${escapeHtml(m.id)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
       ).join("")
     : `<div style="padding:20px;text-align:center;color:var(--text-muted)">${isAr ? "لا توجد نتائج" : "No matches"}</div>`;
@@ -858,64 +1055,102 @@ function initContactForm() {
   });
 }
 
-/* ---- Cinema Motion, Pointer Sheen & Scroll Progress ---- */
-function initCinemaPolish() {
+/* ---- 3D Perspective Tilt, Scroll Choreography & Dock Spy ---- */
+function initKeynoteMotion() {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progress = $("#scroll-progress");
-  const header = $("#site-header");
+  const topbar = $("#os-topbar");
+
+  const dockSections = ["premiere", "products", "os", "finder", "connect"].map((id) => $(`#${id}`)).filter(Boolean);
+  const updateDockActive = () => {
+    const mid = window.scrollY + window.innerHeight * 0.42;
+    let activeId = dockSections[0]?.id || "premiere";
+    for (const sec of dockSections) {
+      if (sec.offsetTop <= mid) activeId = sec.id;
+    }
+    $$("[data-dock-target]").forEach((d) => d.classList.toggle("is-active", d.dataset.dockTarget === activeId));
+  };
+
   const onScroll = () => {
     const y = window.scrollY;
-    header?.classList.toggle("is-scrolled", y > 80);
-    if (progress) {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
-    }
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const norm = Math.min(1, y / max);
+    topbar?.classList.toggle("is-scrolled", y > 40);
+    if (progress) progress.style.transform = `scaleX(${norm})`;
+    webglStage?.setScroll(norm);
+    updateDockActive();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Tactile Pointer Specular Light on Studio Panels
-  $$("[data-sheen]").forEach((panel) => {
-    panel.addEventListener("mousemove", (e) => {
-      const r = panel.getBoundingClientRect();
-      panel.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      panel.style.setProperty("--my", `${e.clientY - r.top}px`);
+  // Tactile 3D Perspective Tilt on Premiere Titanium Stage
+  const stage = $("#stage-3d");
+  if (stage && !reduced) {
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rotY = (px - 0.5) * 9;
+      const rotX = (0.5 - py) * 7;
+      stage.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      stage.style.setProperty("--sx", `${(px * 100).toFixed(1)}%`);
+      stage.style.setProperty("--sy", `${(py * 100).toFixed(1)}%`);
     });
-  });
+    stage.addEventListener("pointerleave", () => {
+      stage.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+  }
 
-  // Silky Scroll-Choreographed Cinema Reveals
-  if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    document.documentElement.classList.add("js-motion");
-    const io = new IntersectionObserver(
+  // Scroll-Driven Sticky Keynote Product Switcher & Reveals
+  if ("IntersectionObserver" in window) {
+    const chapterIo = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add("is-visible");
-            io.unobserve(en.target);
+          if (en.isIntersecting && window.innerWidth >= 1024) {
+            const idx = Number(en.target.dataset.chapterIdx);
+            if (!Number.isNaN(idx) && idx !== state.stickyProdIdx) updateStickyProduct(idx, true);
           }
         });
       },
-      { rootMargin: "0px 0px -60px 0px", threshold: 0.05 }
+      { rootMargin: "-38% 0px -44% 0px", threshold: 0.1 }
     );
-    $$(".reveal").forEach((el) => io.observe(el));
+    $$(".k-chapter").forEach((ch) => chapterIo.observe(ch));
+
+    if (!reduced) {
+      document.documentElement.classList.add("js-motion");
+      const revIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-visible");
+              revIo.unobserve(en.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -50px 0px", threshold: 0.05 }
+      );
+      $$(".keynote-reveal").forEach((el) => revIo.observe(el));
+    }
   }
 }
 
-/* ---- Global Events ---- */
+/* ---- Global Event Wiring ---- */
+function launchOsApp(appId) {
+  state.osApp = appId;
+  renderOsActiveApp();
+  $("#os")?.scrollIntoView({ behavior: "smooth" });
+}
+
 function initEvents() {
   $$(".lang-switch__btn").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true); }));
   $("#theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-  $("#mobile-menu-open")?.addEventListener("click", (e) => openMobileMenu(e.currentTarget));
-  $("#mobile-menu-close")?.addEventListener("click", () => closeMobileMenu(true));
-  $("#mobile-nav-backdrop")?.addEventListener("click", () => closeMobileMenu(true));
-  $$(".mobile-nav-drawer__link").forEach((l) => l.addEventListener("click", () => closeMobileMenu(false)));
   $("#drawer-close")?.addEventListener("click", closeDrawer);
   $("#drawer-backdrop")?.addEventListener("click", closeDrawer);
   $("#cmd-open")?.addEventListener("click", (e) => openCmdPalette(e.currentTarget));
+  $("#dock-cmd-btn")?.addEventListener("click", (e) => openCmdPalette(e.currentTarget));
   $("#cmd-close")?.addEventListener("click", () => closeCmdPalette(true));
   $("#cmd-backdrop")?.addEventListener("click", () => closeCmdPalette(true));
   $("#cmd-input")?.addEventListener("input", (e) => renderCommandItems(e.target.value));
-  $("#reel-prev")?.addEventListener("click", () => updateReelScene(state.reelIdx - 1, true));
-  $("#reel-next")?.addEventListener("click", () => updateReelScene(state.reelIdx + 1, true));
 
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -924,27 +1159,35 @@ function initEvents() {
       else openCmdPalette();
       return;
     }
-    if (e.key === "Escape") { closeCmdPalette(true); closeDrawer(); closeMobileMenu(true); return; }
+    if (e.key === "Escape") { closeCmdPalette(true); closeDrawer(); return; }
     if ($("#cmd-modal")?.classList.contains("is-open")) trapFocus($("#cmd-modal"), e);
     else if ($("#detail-drawer")?.classList.contains("is-open")) trapFocus($("#detail-drawer"), e);
-    else if ($("#mobile-nav-drawer")?.classList.contains("is-open")) trapFocus($("#mobile-nav-drawer"), e);
   });
 
   document.addEventListener("click", (e) => {
-    const reelBtn = e.target.closest("[data-reel-idx]");
-    if (reelBtn) { updateReelScene(Number(reelBtn.dataset.reelIdx), true); return; }
+    const heroProd = e.target.closest("[data-hero-prod]");
+    if (heroProd) { updateHeroProductStage(Number(heroProd.dataset.heroProd), true); return; }
 
-    const benchBtn = e.target.closest("[data-bench]");
-    if (benchBtn) { state.bench = benchBtn.dataset.bench; renderBench(); return; }
+    const launchBtn = e.target.closest("[data-launch-os]");
+    if (launchBtn) { launchOsApp(launchBtn.dataset.launchOs); return; }
+
+    const osAppBtn = e.target.closest("[data-os-app]");
+    if (osAppBtn) { state.osApp = osAppBtn.dataset.osApp; renderOsActiveApp(); return; }
+
+    const chapterCard = e.target.closest(".k-chapter");
+    if (chapterCard && !e.target.closest("button, a")) {
+      updateStickyProduct(Number(chapterCard.dataset.chapterIdx), true);
+      return;
+    }
 
     const tStep = e.target.closest("[data-traceo-step]");
-    if (tStep) { state.traceoStep = tStep.dataset.traceoStep; renderBench(); return; }
+    if (tStep) { state.traceoStep = tStep.dataset.traceoStep; renderOsActiveApp(); return; }
 
     const piBtn = e.target.closest("[data-pi-mode]");
-    if (piBtn) { state.piMode = piBtn.dataset.piMode; renderBench(); return; }
+    if (piBtn) { state.piMode = piBtn.dataset.piMode; renderOsActiveApp(); return; }
 
     const odBtn = e.target.closest("[data-odysseus-mod]");
-    if (odBtn) { state.odysseusMod = odBtn.dataset.odysseusMod; renderBench(); return; }
+    if (odBtn) { state.odysseusMod = odBtn.dataset.odysseusMod; renderOsActiveApp(); return; }
 
     const anaaBtn = e.target.closest("[data-anaa-tab]");
     if (anaaBtn) { state.anaaTab = anaaBtn.dataset.anaaTab; renderAnaaScreen(); return; }
@@ -956,9 +1199,9 @@ function initEvents() {
     if (labBtn) {
       state.labTab = labBtn.dataset.lab;
       $$("[data-lab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lab === state.labTab)));
-      const wP = $("#lab-panel-wordify"), mP = $("#lab-panel-mobrecon"), link = $("#lab-repo-link");
-      if (state.labTab === "wordify") { wP.hidden = false; wP.style.display = "flex"; mP.hidden = true; mP.style.display = "none"; link.href = "https://github.com/Abo5/arabic-wordify-go"; }
-      else { wP.hidden = true; wP.style.display = "none"; mP.hidden = false; mP.style.display = "flex"; link.href = "https://github.com/Abo5/mobrecon-go"; }
+      const wP = $("#lab-panel-wordify"), mP = $("#lab-panel-mobrecon");
+      if (state.labTab === "wordify") { wP.hidden = false; wP.style.display = "flex"; mP.hidden = true; mP.style.display = "none"; $("#os-gh-link").href = "https://github.com/Abo5/arabic-wordify-go"; }
+      else { wP.hidden = true; wP.style.display = "none"; mP.hidden = false; mP.style.display = "flex"; $("#os-gh-link").href = "https://github.com/Abo5/mobrecon-go"; }
       return;
     }
 
@@ -970,10 +1213,13 @@ function initEvents() {
       return;
     }
 
+    const fvBtn = e.target.closest("[data-finder-view]");
+    if (fvBtn) { setFinderView(fvBtn.dataset.finderView); return; }
+
     const cmdRepo = e.target.closest("[data-cmd-repo]");
     if (cmdRepo) { closeCmdPalette(false); openDrawer(cmdRepo.dataset.cmdRepo); return; }
-    const cmdNav = e.target.closest("[data-cmd-nav]");
-    if (cmdNav) { closeCmdPalette(false); $(cmdNav.dataset.cmdNav)?.scrollIntoView({ behavior: "smooth" }); return; }
+    const cmdOs = e.target.closest("[data-cmd-os]");
+    if (cmdOs) { closeCmdPalette(false); launchOsApp(cmdOs.dataset.cmdOs); return; }
     const cmdAct = e.target.closest("[data-cmd-action]");
     if (cmdAct) {
       closeCmdPalette(true);
@@ -1035,7 +1281,7 @@ function initEvents() {
   $("#wordify-copy")?.addEventListener("click", (e) => { if (e.currentTarget.dataset.copyValue) copyText(e.currentTarget.dataset.copyValue); });
 
   initContactForm();
-  initCinemaPolish();
+  initKeynoteMotion();
 }
 
 function init() {
@@ -1049,6 +1295,7 @@ function init() {
   } catch {}
   state.theme = savedTheme;
 
+  webglStage = createLiquidTitaniumStage($("#webgl-stage"));
   observatory = createObservatory({
     canvas: $("#observatory-canvas"),
     repos: state.repos,
@@ -1057,6 +1304,9 @@ function init() {
     onHoverRepo: (repo) => updateObservatoryReadout(repo),
     onSelectRepo: (name) => openDrawer(name)
   });
+
+  updateRiyadhClock();
+  setInterval(updateRiyadhClock, 30000);
 
   applyLanguage(savedLang, false);
   initEvents();
