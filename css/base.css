@@ -1,5 +1,6 @@
 /* ==========================================================================
-   ABO5 TITANIUM KEYNOTE (v5) — BASE, WEBGL CANVAS LAYER & KEYNOTE MOTION
+   ABO5 CINEMA STACK (v6) — BASE & STICKY-SAFE SCROLL FOUNDATION
+   Note: Never use overflow: hidden on html/main/ancestors of sticky scenes!
    ========================================================================== */
 
 *,
@@ -13,14 +14,9 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-}
-
-section[id] {
-  scroll-margin-top: 84px;
 }
 
 input[type="search"]::-webkit-search-cancel-button {
@@ -35,14 +31,12 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-canvas);
   min-height: 100dvh;
-  overflow-x: clip;
+  overflow-x: clip; /* Preserves position: sticky natively! */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  position: relative;
 }
 
-/* Persistent Full-Viewport WebGL Liquid-Titanium Stage */
 #webgl-stage {
   position: fixed;
   inset: 0;
@@ -53,7 +47,6 @@ body {
   display: block;
 }
 
-/* Top Razor Hairline Progress */
 .scroll-progress {
   position: fixed;
   inset-block-start: 0;
@@ -64,7 +57,6 @@ body {
   transform: scaleX(0);
   transform-origin: right center;
   pointer-events: none;
-  transition: transform 80ms linear;
 }
 
 html[dir="ltr"] .scroll-progress {
@@ -72,29 +64,28 @@ html[dir="ltr"] .scroll-progress {
 }
 
 main,
-header,
-footer {
+header {
   position: relative;
-  z-index: var(--z-base);
+  z-index: var(--z-stack);
 }
 
 .skip-link {
   position: fixed;
   inset-block-start: -100px;
-  inset-inline-start: var(--space-4);
+  inset-inline-start: 16px;
   z-index: 120;
   background-color: var(--cta-bg);
   color: var(--cta-text);
   font-weight: 600;
-  font-size: var(--text-label-md);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
   text-decoration: none;
-  transition: inset-block-start var(--duration-fast) var(--ease-keynote);
+  transition: inset-block-start var(--duration-fast) var(--ease-cinema);
 }
 
 .skip-link:focus {
-  inset-block-start: var(--space-4);
+  inset-block-start: 16px;
   outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
@@ -151,10 +142,9 @@ ol {
 h1,
 h2,
 h3,
-h4,
-h5 {
+h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-heading);
@@ -166,8 +156,6 @@ p {
   text-wrap: pretty;
 }
 
-code,
-pre,
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -176,10 +164,6 @@ pre,
 .ltr-inline {
   direction: ltr;
   unicode-bidi: isolate;
-}
-
-.num-tabular {
-  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {
@@ -201,69 +185,6 @@ pre,
   padding-inline: var(--gutter);
 }
 
-.act-section {
-  padding-block: clamp(var(--space-16), 9vw, var(--space-32));
-}
-
-.act-header {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-block-end: clamp(var(--space-10), 5vw, var(--space-16));
-  max-width: 780px;
-}
-
-.act-header--split {
-  max-width: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
-@media (min-width: 900px) {
-  .act-header--split {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: end;
-    gap: var(--space-12);
-  }
-}
-
-.act-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--text-label-sm);
-  font-weight: 600;
-  color: var(--brand-primary);
-  letter-spacing: var(--tracking-overline);
-}
-
-html[lang="en"] .act-kicker {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  text-transform: uppercase;
-}
-
-.act-kicker__bar {
-  width: 22px;
-  height: 1.5px;
-  background-color: var(--brand-primary);
-  border-radius: 99px;
-}
-
-.act-title {
-  font-size: var(--text-h2);
-  font-weight: 700;
-  line-height: 1.16;
-}
-
-.act-lead {
-  font-size: var(--text-body-lg);
-  font-weight: 300;
-  color: var(--text-secondary);
-  line-height: 1.75;
-}
-
 html[dir="rtl"] .icon-directional {
   transform: scaleX(-1);
 }
@@ -272,21 +193,8 @@ body.is-locked {
   overflow: hidden;
 }
 
-/* Keynote Scroll-Choreographed Reveal */
-.js-motion .keynote-reveal {
-  opacity: 0;
-  transform: translateY(24px) scale(0.985);
-  transition: opacity var(--duration-cinema) var(--ease-keynote), transform var(--duration-cinema) var(--ease-keynote);
-}
-
-.js-motion .keynote-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js-motion .keynote-reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

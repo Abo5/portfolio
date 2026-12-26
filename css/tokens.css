@@ -1,165 +1,129 @@
 /* ==========================================================================
-   ABO5 TITANIUM KEYNOTE · SPATIAL OS (v5) — DESIGN TOKENS
-   Pitch-Black Obsidian · Grade-5 Brushed Titanium · Cool Sapphire Precision
-   Typography: Readex Pro (AR/EN Geometric Display) + JetBrains Mono
+   ABO5 CINEMA STACK (v6) — QUIET LUXURY DESIGN TOKENS
+   Deep Studio Obsidian · Soft Brushed Titanium · Subtle Ice-Sapphire Cue
    ========================================================================== */
 
 :root {
-  /* ---- Typography ---- */
-  --font-display: "Readex Pro", "SF Arabic", "SF Pro Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-sans: "Readex Pro", "SF Arabic", "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Readex Pro", "SF Arabic", "SF Pro Display", "Segoe UI Variable", system-ui, sans-serif;
+  --font-sans: "Readex Pro", "SF Arabic", "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid Apple-Keynote Scale */
-  --text-hero: clamp(2.55rem, 5.6vw, 4.9rem);
-  --text-display: clamp(2rem, 3.8vw, 3.2rem);
-  --text-h2: clamp(1.6rem, 2.7vw, 2.4rem);
-  --text-h3: clamp(1.18rem, 1.55vw, 1.48rem);
-  --text-h4: clamp(1rem, 1.15vw, 1.125rem);
-  --text-body-lg: clamp(1rem, 1.12vw, 1.125rem);
-  --text-body-md: 0.965rem;
-  --text-body-sm: 0.875rem;
-  --text-label-md: 0.85rem;
-  --text-label-sm: 0.78rem;
-  --text-caption: 0.75rem;
+  /* Monumental Serene Scale */
+  --text-hero: clamp(2.35rem, 4.9vw, 4.35rem);
+  --text-scene: clamp(2rem, 4.1vw, 3.6rem);
+  --text-closing: clamp(2.1rem, 4.4vw, 3.8rem);
+  --text-body-lg: clamp(1.04rem, 1.3vw, 1.24rem);
+  --text-body-md: 0.98rem;
+  --text-body-sm: 0.88rem;
+  --text-caption: 0.78rem;
 
   --leading-hero: 1.08;
-  --leading-heading: 1.2;
-  --leading-body: 1.72;
-  --tracking-display: -0.02em;
-  --tracking-heading: -0.012em;
-  --tracking-overline: 0;
+  --leading-heading: 1.18;
+  --leading-body: 1.8;
+  --tracking-display: -0.022em;
+  --tracking-heading: -0.014em;
 
-  /* ---- 4px / 8px Spacing System ---- */
-  --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-32: 128px;
 
-  /* ---- Machined Soft Concentric Radii ---- */
-  --radius-xs: 10px;
   --radius-sm: 14px;
-  --radius-md: 20px;
-  --radius-lg: 26px;
-  --radius-xl: 32px;
-  --radius-device: 40px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --radius-xl: 36px;
   --radius-full: 9999px;
 
-  /* ---- Layout ---- */
-  --container-max: 1320px;
-  --gutter: clamp(18px, 3.8vw, 52px);
+  --container-max: 1260px;
+  --gutter: clamp(18px, 4vw, 56px);
 
-  /* ---- Motion Tokens ---- */
-  --ease-keynote: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 260ms;
-  --duration-slow: 420ms;
-  --duration-cinema: 760ms;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+  --duration-slow: 460ms;
 
-  /* ---- Z-Index Layers ---- */
   --z-webgl: 0;
-  --z-base: 2;
-  --z-sticky: 18;
-  --z-topbar: 40;
-  --z-dock: 55;
+  --z-stack: 5;
+  --z-header: 50;
+  --z-dots: 45;
   --z-backdrop: 70;
   --z-drawer: 80;
-  --z-modal: 90;
   --z-toast: 100;
 
-  /* ---- DARK MODE DEFAULT: Pitch-Black Obsidian & Brushed Grade-5 Titanium ---- */
+  /* DARK MODE DEFAULT — Serene Obsidian Titanium */
   --bg-canvas: #040507;
-  --bg-surface: #0b0d12;
-  --bg-surface-solid: #0d0f16;
-  --bg-elevated: #12151e;
-  --bg-inset: #06070b;
-  --bg-chrome: #10131c;
+  --bg-card-1: #090b10;
+  --bg-card-2: #0c0f16;
+  --bg-card-3: #080a0e;
+  --bg-card-4: #0b0e15;
+  --bg-closing: #0a0c12;
+  --bg-surface: #0e1118;
+  --bg-inset: #06080c;
 
   --text-primary: #f5f7fa;
-  --text-secondary: #a4acb9;
+  --text-secondary: #a8b0bf;
   --text-muted: #7f889a;
-  --text-silver: #cfd6e3;
+  --giant-num: rgba(255, 255, 255, 0.045);
 
   --brand-primary: #60a5fa;
-  --brand-primary-hover: #93c5fd;
-  --brand-primary-subtle: rgba(96, 165, 250, 0.12);
-  --brand-border-accent: rgba(96, 165, 250, 0.38);
+  --brand-subtle: rgba(96, 165, 250, 0.12);
+  --brand-border: rgba(96, 165, 250, 0.34);
 
   --cta-bg: #f5f7fa;
   --cta-bg-hover: #ffffff;
   --cta-text: #040507;
 
   --border-default: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.17);
-  --border-subtle: rgba(255, 255, 255, 0.055);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --focus-ring: #60a5fa;
+  --overlay-scrim: rgba(2, 3, 6, 0.78);
 
   --color-success: #4ade80;
   --color-success-bg: rgba(74, 222, 128, 0.12);
-  --color-warning: #fbbf24;
   --color-error: #f87171;
   --color-error-bg: rgba(248, 113, 113, 0.13);
 
-  --overlay-scrim: rgba(2, 3, 6, 0.8);
-  --shadow-sm: 0 6px 22px rgba(0, 0, 0, 0.42);
-  --shadow-md: 0 18px 54px rgba(0, 0, 0, 0.58);
-  --shadow-lg: 0 34px 96px rgba(0, 0, 0, 0.74);
-  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --sheen-color: rgba(147, 197, 253, 0.085);
+  --shadow-card: 0 -18px 60px rgba(0, 0, 0, 0.72), 0 28px 80px rgba(0, 0, 0, 0.68);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-html[lang="en"] {
-  --tracking-overline: 0.09em;
-}
-
-/* ---- LIGHT MODE: Apple Gallery Porcelain & Machined Silver ---- */
+/* LIGHT MODE — Pure Gallery Porcelain */
 html[data-theme="light"] {
   --bg-canvas: #f5f6f9;
+  --bg-card-1: #ffffff;
+  --bg-card-2: #f8f9fc;
+  --bg-card-3: #ffffff;
+  --bg-card-4: #f3f5fa;
+  --bg-closing: #ffffff;
   --bg-surface: #ffffff;
-  --bg-surface-solid: #ffffff;
-  --bg-elevated: #f8f9fc;
-  --bg-inset: #eef0f5;
-  --bg-chrome: #f1f3f8;
+  --bg-inset: #eef1f6;
 
   --text-primary: #0a0c10;
-  --text-secondary: #3e4554;
-  --text-muted: #525b6d;
-  --text-silver: #272d38;
+  --text-secondary: #434a59;
+  --text-muted: #565f72;
+  --giant-num: rgba(10, 12, 16, 0.048);
 
   --brand-primary: #0052cc;
-  --brand-primary-hover: #003e9e;
-  --brand-primary-subtle: rgba(0, 82, 204, 0.09);
-  --brand-border-accent: rgba(0, 82, 204, 0.3);
+  --brand-subtle: rgba(0, 82, 204, 0.09);
+  --brand-border: rgba(0, 82, 204, 0.3);
 
   --cta-bg: #0a0c10;
-  --cta-bg-hover: #1d222d;
+  --cta-bg-hover: #1d222e;
   --cta-text: #ffffff;
 
   --border-default: rgba(10, 12, 16, 0.1);
-  --border-strong: rgba(10, 12, 16, 0.2);
-  --border-subtle: rgba(10, 12, 16, 0.06);
+  --border-strong: rgba(10, 12, 16, 0.18);
   --focus-ring: #0052cc;
+  --overlay-scrim: rgba(10, 12, 16, 0.54);
 
   --color-success: #157347;
   --color-success-bg: rgba(21, 115, 71, 0.1);
-  --color-warning: #9a5b04;
   --color-error: #b42318;
   --color-error-bg: rgba(180, 35, 24, 0.09);
 
-  --overlay-scrim: rgba(10, 12, 16, 0.56);
-  --shadow-sm: 0 4px 16px rgba(10, 12, 16, 0.06);
-  --shadow-md: 0 18px 46px rgba(10, 12, 16, 0.09);
-  --shadow-lg: 0 32px 84px rgba(10, 12, 16, 0.15);
-  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --sheen-color: rgba(0, 82, 204, 0.055);
+  --shadow-card: 0 -16px 48px rgba(10, 12, 16, 0.08), 0 24px 64px rgba(10, 12, 16, 0.1);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
