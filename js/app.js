@@ -1,87 +1,81 @@
 /* ==========================================================================
-   PORTFOLIO v3 INTERACTIVE ENGINE — Abo5 (Abdullah Saleh)
-   Showreel Hero, 4 Playable Exhibits, Dual Dev Atelier, ⌘K Palette, Archive
+   ABO5 STUDIO EDITION (v4) — INTERACTIVE CINEMA CONTROLLER
+   Scroll Progress, Cinema Reveals, Pointer Specular Sheen, 21:9 Reel,
+   Playable Systems Bench, SVG Ring Anaa iPhone, HiDPI Canvas Observatory, ⌘K
    ========================================================================== */
 
-import {
-  PROFILE,
-  LANG_COLORS,
-  FLAGSHIPS,
-  PACKAGES,
-  REPOSITORIES,
-  TIMELINE
-} from "./data.js";
+import { PROFILE, LANG_COLORS, FLAGSHIPS, PACKAGES, REPOSITORIES, TIMELINE } from "./data.js";
 import { I18N } from "./i18n.js";
 import { wordifyArabic } from "./wordify.js";
+import { createObservatory } from "./observatory.js";
 
 const DOMAIN_ORDER = ["all", "ai", "systems", "mobile", "security", "libraries", "web"];
 const COMPACT_LIMIT = 10;
 
-const REEL_CHAPTERS = [
-  {
-    id: "overview",
-    num: "01",
-    img: "assets/cinema-hero.webp",
-    code: "RIYADH · 24.71°N · 134 REPOS",
-    ar: { name: "النظرة الشاملة", sub: "الرياض · هندسة شاملة", eyebrow: "مهندس برمجيات متكامل · أنظمة وذكاء اصطناعي" },
-    en: { name: "Overview", sub: "Riyadh · Polyglot Systems", eyebrow: "Polyglot Software Engineer · Systems, AI & Security" }
-  },
+const REEL_SCENES = [
   {
     id: "traceo",
-    num: "02",
+    repo: "traceo",
     img: "assets/cinema-traceo.webp",
-    code: "TRACEO · BO-07 GROUNDING GATE",
-    ar: { name: "Traceo · ذكاء موثّق", sub: "التحقق الحتمي للاختبارات", eyebrow: "مشروع محوري · «النموذج يقترح، والنظام يتحقق»" },
-    en: { name: "Traceo · Grounded AI", sub: "Deterministic API QA", eyebrow: "Flagship · 'The model proposes, the system verifies'" }
+    url: "https://github.com/Abo5/traceo",
+    code: "SCENE 01 / 04 · TRACEO (TADQEEQ)",
+    ar: { title: "Traceo (TADQEEQ)", tab: "Traceo · ذكاء موثّق", sub: "بوابة التحقق BO-07", desc: "منصة ذكاء اصطناعي تحوّل وثائق المتطلبات إلى حزم اختبارات API قابلة للتدقيق بصفر معرّفات مختلقة ونشر معزول Airgapped." },
+    en: { title: "Traceo (TADQEEQ)", tab: "Traceo · Grounded AI", sub: "BO-07 Grounding Gate", desc: "AI test design & traceability platform turning requirements into executable API test suites with zero fabricated identifiers." }
   },
   {
     id: "pi",
-    num: "03",
+    repo: "raspberry-pi-monitor",
     img: "assets/cinema-pi.webp",
-    code: "RUST AXUM · GO E2E RELAY · IOS",
-    ar: { name: "Raspberry Pi · Rust", sub: "تحكّم مشفّر دون سحابة", eyebrow: "مشروع محوري · خدمة Rust + وسيط Go عديم المعرفة" },
-    en: { name: "Raspberry Pi · Rust", sub: "Zero-Knowledge Remote RDP", eyebrow: "Flagship · Rust Daemon + Zero-Knowledge Go Relay" }
+    url: "https://github.com/Abo5/raspberry-pi-monitor",
+    code: "SCENE 02 / 04 · RASPBERRY PI RUST",
+    ar: { title: "Raspberry Pi Monitor & Tool", tab: "Raspberry Pi · Rust", sub: "تحكّم مشفّر دون سحابة", desc: "خدمة خلفية بلغة Rust (axum/tokio) ووسيط Go عديم المعرفة وتطبيق iPhone للتحكم بسطح المكتب والطرفية بتشفير كامل." },
+    en: { title: "Raspberry Pi Monitor & Tool", tab: "Raspberry Pi · Rust", sub: "Zero-Knowledge RDP", desc: "Rust daemon, zero-knowledge Go WebSocket relay, and Expo/Swift iPhone client for private encrypted telemetry and desktop control." }
   },
   {
     id: "anaa",
-    num: "04",
+    repo: "Anaa-app",
     img: "assets/cinema-mobile.webp",
-    code: "ANAA IOS · 129 TESTS · WCAG PASS",
-    ar: { name: "آناء · iOS أحادي اللون", sub: "أذكار ومواقيت بلا إنترنت", eyebrow: "مشروع محوري · بلا حساب، بلا تتبع، بلا شبكة" },
-    en: { name: "Anaa · Monochrome iOS", sub: "Offline Prayer & Adhkar", eyebrow: "Flagship · Offline-first iOS + Native Swift Widgets" }
+    url: "https://github.com/Abo5/Anaa-app",
+    code: "SCENE 03 / 04 · ANAA MONOCHROME IOS",
+    ar: { title: "آناء · Anaa", tab: "آناء · iOS أحادي", sub: "129 اختباراً · بلا إنترنت", desc: "تطبيق أذكار ومواقيت صلاة عربي أولاً لنظام iOS، يعمل دون اتصال بالكامل مع امتداد Swift WidgetKit وتدقيق WCAG." },
+    en: { title: "Anaa · آناء", tab: "Anaa · Monochrome iOS", sub: "129 Tests · Offline", desc: "Arabic-first, strictly monochrome offline prayer and adhkar iOS companion with native Swift widgets and JS↔Swift contract tests." }
+  },
+  {
+    id: "odysseus",
+    repo: "odysseus-go",
+    img: "assets/cinema-hero.webp",
+    url: "https://github.com/Abo5/odysseus-go",
+    code: "SCENE 04 / 04 · ODYSSEUS GO WORKSPACE",
+    ar: { title: "Odysseus Go", tab: "Odysseus · Go 1.26", sub: "21 حزمة · MCP + Ollama", desc: "منصة وكيل ذكاء اصطناعي ومساحة عمل شخصية ذاتية الاستضافة بـ Go 1.26 وFiber v2 وOllama وChromaDB ومصادقة TOTP." },
+    en: { title: "Odysseus Go", tab: "Odysseus · Go 1.26", sub: "21 Pkgs · MCP + Ollama", desc: "Self-hosted Go 1.26 autonomous AI workspace integrating Fiber v2, Ollama, ChromaDB vector memory, MCP, SQLite & TOTP 2FA." }
   }
 ];
 
 const TRACEO_STEPS = {
   ingest: {
-    ar: "1. استيعاب OpenAPI",
-    en: "1. OpenAPI Ingest",
+    ar: "1. استيعاب OpenAPI", en: "1. OpenAPI Ingest",
     lines: [
       { cls: "sim-accent", text: "$ traceo discover --spec openapi.yaml --har traffic.har" },
       { cls: "sim-dim", text: "[discovery] indexed 18 verified endpoints from OpenAPI 3.1" },
       { cls: "sim-ok", text: "  ✓ POST /v1/auth/token      (schema: AuthRequest → 200 JWT)" },
-      { cls: "sim-ok", text: "  ✓ GET  /v1/orders/{id}     (params: id:uuid, auth: Bearer)" },
-      { cls: "sim-dim", text: "[grounding] canonical endpoint registry locked (SHA-256)" }
+      { cls: "sim-ok", text: "  ✓ GET  /v1/orders/{id}     (params: id:uuid, auth: Bearer)" }
     ]
   },
   gate: {
-    ar: "2. بوابة التحقق BO-07",
-    en: "2. BO-07 Gate",
+    ar: "2. بوابة التحقق BO-07", en: "2. BO-07 Gate",
     lines: [
       { cls: "sim-accent", text: "[BO-07] verifying 2 LLM-proposed test cases against inventory..." },
-      { cls: "sim-ok", text: "  ✓ PASS  TC-104  POST /v1/auth/token   → verified in spec" },
+      { cls: "sim-ok", text: "  ✓ PASS  TC-104  POST /v1/auth/token   → grounded in spec" },
       { cls: "sim-block", text: "  ✕ BLOCK TC-105  GET  /v1/users/ghost  → FABRICATED ENDPOINT" },
       { cls: "sim-dim", text: "[invariant] zero fabricated identifiers enforced before execution" }
     ]
   },
   matrix: {
-    ar: "3. مصفوفة التتبع",
-    en: "3. Traceability",
+    ar: "3. مصفوفة التتبع", en: "3. Traceability",
     lines: [
       { cls: "sim-accent", text: "$ traceo export --format audit-bundle --airgapped" },
-      { cls: "sim-ok", text: "  REQ-AUTH-04  →  TC-104  →  HTTP 200 (42ms)  [EVIDENCE SIGNED]" },
-      { cls: "sim-ok", text: "  REQ-ORD-11   →  TC-109  →  HTTP 403 (19ms)  [RBAC VERIFIED]" },
-      { cls: "sim-dim", text: "[output] contractual traceability matrix saved → audit_v2.json" }
+      { cls: "sim-ok", text: "  REQ-AUTH-04  →  TC-104  →  HTTP 200 (42ms)  [SIGNED EVIDENCE]" },
+      { cls: "sim-ok", text: "  REQ-ORD-11   →  TC-109  →  HTTP 403 (19ms)  [RBAC VERIFIED]" }
     ]
   }
 };
@@ -91,45 +85,45 @@ const PI_MODES = {
     label: "telemetry",
     lines: [
       { cls: "sim-accent", text: "daemon: raspberry-pi-tool (Rust axum/tokio)" },
-      { cls: "sim-ok", text: "  CPU: 11.4% (4-core ARM64)   TEMP: 44.2°C   RAM: 14.2 MB" },
-      { cls: "sim-dim", text: "  UPTIME: 29d 14h 08m         NET: 1.8 Mbps E2E encrypted" }
+      { cls: "sim-ok", text: "  CPU: 11.4% (ARM64)   TEMP: 44.2°C   RAM: 14.2 MB" },
+      { cls: "sim-dim", text: "  UPTIME: 29d 14h      NET: 1.8 Mbps E2E encrypted" }
     ]
   },
   relay: {
     label: "e2e relay",
     lines: [
       { cls: "sim-accent", text: "relay: Go gorilla/websocket (Zero-Knowledge Broker)" },
-      { cls: "sim-ok", text: "  KEY EXCHANGE: X25519 local phone ↔ Pi (cloud holds 0 keys)" },
-      { cls: "sim-dim", text: "  LATENCY: 22ms RTT           MULTI-TENANT: isolated tunnel" }
+      { cls: "sim-ok", text: "  KEYS: local X25519 iPhone ↔ Pi (cloud holds zero keys)" },
+      { cls: "sim-dim", text: "  LATENCY: 22ms RTT    ISOLATION: multi-tenant encrypted tunnel" }
     ]
   },
   systemd: {
     label: "systemd",
     lines: [
       { cls: "sim-accent", text: "$ ./install.sh && systemctl --user status raspberry-agent" },
-      { cls: "sim-ok", text: "  ● raspberry-agent.service — active (running · auto-boot)" },
-      { cls: "sim-dim", text: "  Pairing key generated once; survives terminal close & reboot" }
+      { cls: "sim-ok", text: "  ● raspberry-agent.service — active (auto-restart on boot)" },
+      { cls: "sim-dim", text: "  Single pairing key provisioned; survives terminal disconnect" }
     ]
   },
   rdp: {
     label: "rdp stream",
     lines: [
-      { cls: "sim-accent", text: "client: Expo SDK 57 + Swift iOS Remote Desktop" },
-      { cls: "sim-ok", text: "  VIDEO: 60fps delta frames   INPUT: pointer + keyboard active" },
+      { cls: "sim-accent", text: "client: Expo SDK 57 + Swift Remote Desktop" },
+      { cls: "sim-ok", text: "  STREAM: 60fps delta frames   INPUT: pointer + keyboard live" },
       { cls: "sim-dim", text: "  ALLOW-LISTED ACTIONS: reboot, service-restart, tail-logs" }
     ]
   }
 };
 
 const ODYSSEUS_MODULES = [
-  { id: "fiber", pkg: "cmd/server", tag: "Fiber v2", ar: "خادم HTTP عالي الأداء بـ Go 1.26 وFiber v2 يدير التوجيه والملفات والواجهات المدمجة.", en: "High-throughput Go 1.26 Fiber v2 server handling routing, middleware, and embedded web UI." },
-  { id: "agent", pkg: "internal/agent", tag: "Autonomous", ar: "محرك الوكيل المستقل لتخطيط المهام وتنفيذ الأدوات المتسلسلة مع ضبط السياق.", en: "Autonomous agent loop planning multi-step tasks and orchestrating tool invocations." },
-  { id: "mcp", pkg: "internal/mcp", tag: "Protocol", ar: "تكامل كامل مع Model Context Protocol (MCP) لربط مصادر وأدوات خارجية بمعيار موحد.", en: "Native Model Context Protocol (MCP) integration connecting standardized external tools." },
-  { id: "ollama", pkg: "internal/ollama", tag: "Local LLM", ar: "اتصال مباشر بنماذج Ollama المحلية لتشغيل استدلال الذكاء الاصطناعي بخصوصية تامة.", en: "Direct local inference integration with Ollama models for private, self-hosted AI." },
-  { id: "chroma", pkg: "internal/chroma", tag: "Vector DB", ar: "تخزين وبحث دلالي متجهي عبر ChromaDB لاسترجاع المعرفة والذاكرة طويلة المدى.", en: "Semantic vector memory backed by ChromaDB for grounded long-term recall." },
-  { id: "auth", pkg: "internal/totp", tag: "JWT + 2FA", ar: "طبقة أمان JWT v5 وتشفير x/crypto وتحقق ثنائي TOTP مدمج لحماية مساحة العمل.", en: "Hardened JWT v5 authentication, x/crypto hashing, and built-in TOTP two-factor security." },
-  { id: "db", pkg: "internal/db", tag: "Pure SQLite", ar: "قاعدة بيانات SQLite نقية بـ Go (modernc.org/sqlite) بدون الحاجة لـ CGo.", en: "Zero-CGo pure-Go SQLite persistence (`modernc.org/sqlite`) for single-binary deploys." },
-  { id: "workspace", pkg: "internal/scheduler", tag: "Mail·Tasks", ar: "وحدات التقويم والبريد والملاحظات والمهام والجدولة التلقائية في منصة واحدة.", en: "Unified calendar, email, notes, tasks, and background scheduler modules." }
+  { id: "fiber", pkg: "cmd/server", tag: "Fiber v2", ar: "خادم HTTP فائق السرعة بـ Go 1.26 وFiber v2 يدير التوجيه والملفات والواجهة المدمجة.", en: "High-throughput Go 1.26 Fiber v2 server handling routing, middleware, and embedded UI." },
+  { id: "agent", pkg: "internal/agent", tag: "Autonomous", ar: "محرك الوكيل المستقل لتخطيط المهام وتنفيذ الأدوات المتسلسلة مع حفظ السياق.", en: "Autonomous agent loop planning multi-step tasks and orchestrating tool invocations." },
+  { id: "mcp", pkg: "internal/mcp", tag: "Protocol", ar: "تكامل كامل مع Model Context Protocol (MCP) لربط مصادر وأدوات خارجية بمعيار موحد.", en: "Native Model Context Protocol (MCP) integration connecting standardized tools." },
+  { id: "ollama", pkg: "internal/ollama", tag: "Local LLM", ar: "استدلال محلي عبر Ollama لتشغيل النماذج اللغوية بخصوصية كاملة دون إرسال البيانات.", en: "Direct local inference with Ollama for private self-hosted AI execution." },
+  { id: "chroma", pkg: "internal/chroma", tag: "Vector DB", ar: "بحث دلالي متجهي عبر ChromaDB لاسترجاع المعرفة والذاكرة طويلة المدى.", en: "Semantic vector memory backed by ChromaDB for grounded long-term recall." },
+  { id: "auth", pkg: "internal/totp", tag: "JWT + 2FA", ar: "مصادقة JWT v5 وتشفير x/crypto وتحقق ثنائي TOTP مدمج لحماية مساحة العمل.", en: "Hardened JWT v5 auth, x/crypto hashing, and built-in TOTP two-factor security." },
+  { id: "db", pkg: "internal/db", tag: "Pure SQLite", ar: "قاعدة بيانات SQLite نقية بـ Go (modernc.org/sqlite) بدون اعتماد CGo.", en: "Zero-CGo pure-Go SQLite persistence for single-binary deployments." },
+  { id: "workspace", pkg: "internal/scheduler", tag: "Mail·Tasks", ar: "التقويم والبريد والملاحظات والمهام والجدولة التلقائية في منصة واحدة.", en: "Unified calendar, email, notes, tasks, and background scheduler modules." }
 ];
 
 const MOBRECON_OUTPUTS = {
@@ -142,14 +136,13 @@ const MOBRECON_OUTPUTS = {
   apk: [
     { cls: "sim-accent", text: "$ go run . target-app.apk --full" },
     { cls: "sim-ok", text: "  [axml]   decoded AndroidManifest.xml (3 exported activities)" },
-    { cls: "sim-ok", text: "  [apis]   extracted 14 REST endpoints & 2 hardcoded staging URLs" },
+    { cls: "sim-ok", text: "  [apis]   extracted 14 REST endpoints & 2 staging URLs" },
     { cls: "sim-dim", text: "  [frida]  SSL pinning hook attached cleanly on USB device" }
   ],
   ipa: [
     { cls: "sim-accent", text: "$ go run . target-ios.ipa" },
-    { cls: "sim-ok", text: "  [ipa]    parsed Info.plist & entitlements (App Groups detected)" },
-    { cls: "sim-ok", text: "  [checks] ATS exceptions & URL schemes audited → report.md" },
-    { cls: "sim-dim", text: "  [done]   completed static scan in 0.48s" }
+    { cls: "sim-ok", text: "  [ipa]    parsed Info.plist & App Group entitlements" },
+    { cls: "sim-ok", text: "  [checks] ATS exceptions & URL schemes audited → report.md" }
   ]
 };
 
@@ -157,11 +150,12 @@ const state = {
   lang: "ar",
   theme: "dark",
   reelIdx: 0,
+  bench: "traceo",
   traceoStep: "gate",
   piMode: "telemetry",
-  anaaTab: "dhikr",
-  tasbeehCount: 7,
   odysseusMod: "agent",
+  anaaTab: "dhikr",
+  tasbeehCount: 11,
   labTab: "wordify",
   mobreconCmd: "doctor",
   domain: "all",
@@ -176,6 +170,8 @@ const state = {
   contactSubmitted: false
 };
 
+let observatory = null;
+
 const ICONS = {
   arrowEnd: `<svg class="btn__icon icon-directional" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>`,
   external: `<svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 4.5h4v4M15.5 4.5l-6.5 6.5M14.5 11.5v3a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3"/></svg>`,
@@ -188,13 +184,8 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const t = () => I18N[state.lang];
 
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+function escapeHtml(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 let toastTimer = null;
@@ -204,27 +195,23 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("is-visible");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2500);
+  toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2400);
 }
 
 async function copyText(text, msg) {
   try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
     }
     showToast(msg || t().toasts.copied);
-  } catch {
-    showToast(text);
-  }
+  } catch { showToast(text); }
+}
+
+function renderSimLines(lines) {
+  return lines.map((l) => `<div class="${l.cls}">${escapeHtml(l.text)}</div>`).join("");
 }
 
 /* ---- Theme & Language ---- */
@@ -238,6 +225,46 @@ function applyTheme(theme) {
     btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
     btn.setAttribute("aria-label", isDark ? t().themeToLight : t().themeToDark);
   }
+  observatory?.update();
+}
+
+function syncV4Copy() {
+  const isAr = state.lang === "ar";
+  const set = (id, ar, en) => { const el = $(`#${id}`); if (el) el.textContent = isAr ? ar : en; };
+  const handleEl = $("#brand-handle-el");
+  if (handleEl) handleEl.innerHTML = isAr ? `<span class="ltr-inline">@Abo5</span> · الرياض` : `@Abo5 · Riyadh, SA`;
+  set("nav-studio-link", "المختبر الحي", "Live Studio");
+  set("mob-studio-link", "المختبر الحي", "Live Studio");
+  set("foot-studio-link", "المختبر", "Studio");
+  set("cmd-trigger-label", "بحث سريع", "Quick Search");
+  set("v4-kicker", "عبدالله صالح · الرياض — متاح للمشاريع والاستشارات", "Abdullah Saleh · Riyadh — Available for engineering roles");
+  set("v4-h1-bold", "هندسة برمجية", "Software systems");
+  set("v4-h1-light", "بدقة المعمار.", "built to endure.");
+  set("v4-subline", "أبني أنظمة Rust وGo عالية الاعتمادية، منصات ذكاء اصطناعي قابلة للتدقيق، تطبيقات iOS عربية، ومكتبات مفتوحة المصدر.", "Engineering Rust & Go systems, deterministically grounded AI platforms, offline-first Arabic iOS apps, and published open-source packages.");
+  set("v4-scroll-cue", "اسحب للاستكشاف", "Scroll to explore");
+  set("m-stat-1", "مستودعاً على GitHub (55 عاماً مفتوح المصدر)", "GitHub repositories (55 public open-source)");
+  set("m-stat-2", "لغات إنتاجية: Go · Rust · TypeScript · Ruby · Python · Swift", "Production languages: Go · Rust · TypeScript · Ruby · Python · Swift");
+  set("m-stat-3", "مكتبات وحزم منشورة لمجتمعي Go وRubyGems", "Published packages across Go & RubyGems");
+  set("reel-eyebrow", "01 / العرض السينمائي للأعمال", "01 / DIRECTOR'S CUT SHOWREEL");
+  set("reel-heading", "الأعمال المحورية في أربعة مشاهد", "Four flagship systems in widescreen");
+  set("reel-lead", "تنقّل بين أبرز الأنظمة التي هندستها من الصفر، أو افتح التفاصيل المعمارية الكاملة لأي مشهد بنقرة واحدة.", "Step through four end-to-end engineering productions, or open the full technical breakdown for any scene.");
+  set("studio-eyebrow", "02 / المختبر الهندسي الحي", "02 / LIVE ENGINEERING STUDIO");
+  set("studio-heading", "جرّب الأنظمة بنفسك قبل قراءة الشيفرة", "Interact with real systems before reading a line of code");
+  set("studio-lead", "بوابة التحقق الحتمي، خدمة Rust لـ Raspberry Pi، خريطة وحدات Odysseus Go، تطبيق آناء بحلقة تسبيح حية، وتفقيط الأرقام العربية.", "Test Traceo's BO-07 grounding gate, Raspberry Pi Rust daemon telemetry, Odysseus Go packages, playable Anaa iOS, and live Arabic Tafqeet.");
+  set("anaa-sub", "تطبيق iOS أحادي اللون بلا إنترنت", "Strictly monochrome offline iOS companion");
+  set("anaa-t-dhikr", "الأذكار", "Dhikr");
+  set("anaa-t-prayer", "المواقيت", "Prayer");
+  set("anaa-t-widget", "الويدجت", "Widget");
+  set("pkgs-title", "حزم ومكتبات منشورة على Go وRubyGems", "Published Go & RubyGems Packages");
+  set("obs-eyebrow", "03 / مرصد المنظومة الهندسية", "03 / ENGINEERING OBSERVATORY");
+  set("obs-heading", "47 مستودعاً في خريطة مدارية حيّة", "47 public repositories mapped in live orbit");
+  set("obs-lead", "مرّر المؤشر فوق أي نقطة في المدار لاستكشاف المستودع، أو انقر عليها لفتح تفاصيله مباشرة — ويتزامن المرصد لحظياً مع الفهرس أدناه.", "Hover any orbital point to inspect a repository or click to open its full sheet—synced live with the domain filters below.");
+  set("about-eyebrow", "04 / المسار الهندسي", "04 / VERIFIED TRAJECTORY");
+  set("close-eyebrow", "05 / التواصل والعمل المشترك", "05 / COLLABORATE");
+  set("contact-heading", "لنصنع نظاماً يُذكر.", "Let's build something enduring.");
+  set("toggle-brief-label", "أرسل ملخص مشروعك", "Send a Project Brief");
+  const cmdInput = $("#cmd-input");
+  if (cmdInput) cmdInput.placeholder = isAr ? "ابحث عن مشروع أو إجراء (مثال: traceo، rust، ثيم)..." : "Jump to a repo or action (e.g. traceo, rust, theme)...";
 }
 
 function applyLanguage(lang, announce = false) {
@@ -248,21 +275,9 @@ function applyLanguage(lang, announce = false) {
 
   const dict = t();
   document.title = dict.pageTitle;
-  const metaDesc = $('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute("content", dict.pageDesc);
-
+  $('meta[name="description"]')?.setAttribute("content", dict.pageDesc);
   $$(".lang-switch__btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
   applyTheme(state.theme);
-
-  const cmdLabel = $("#cmd-trigger-label");
-  if (cmdLabel) cmdLabel.textContent = state.lang === "ar" ? "بحث سريع" : "Quick Search";
-  const cmdInput = $("#cmd-input");
-  if (cmdInput) {
-    cmdInput.placeholder =
-      state.lang === "ar"
-        ? "ابحث عن مشروع أو إجراء (مثال: traceo، rust، ثيم، بريد)..."
-        : "Jump to a repo or action (e.g. traceo, rust, theme, email)...";
-  }
 
   $$("[data-i18n]").forEach((el) => {
     let val = dict;
@@ -280,335 +295,178 @@ function applyLanguage(lang, announce = false) {
     if (typeof val === "string") el.setAttribute("aria-label", val);
   });
 
-  renderLanguageSpectrum();
-  renderReelBar();
-  updateReelStage(state.reelIdx, false);
-  renderExhibits();
+  syncV4Copy();
+  renderReelChapters();
+  updateReelScene(state.reelIdx, false);
+  renderBench();
+  renderAnaaScreen();
   renderPackages();
   renderMobreconOut();
   renderArchiveTabs();
   renderLanguageFilterOptions();
   renderArchiveList();
-  renderAboutPrinciples();
   renderTimeline();
   updateWordifyPreview();
+  updateObservatoryReadout(state.repos.find((r) => r.name === "traceo") || state.repos[0]);
 
   if (state.activeRepoName) renderDrawerContent(state.activeRepoName);
   if (announce) showToast(dict.toasts.langSwitched);
 }
 
-/* ---- 01. Cinema Showreel Hero ---- */
-function renderLanguageSpectrum() {
-  const bar = $("#lang-spectrum");
-  const legend = $("#lang-legend");
-  if (!bar || !legend) return;
-  bar.innerHTML = PROFILE.languageSpectrum
-    .map((s) => `<span class="lang-spectrum__seg" style="width:${s.pct}%;background-color:${s.color}"></span>`)
-    .join("");
-  legend.innerHTML = PROFILE.languageSpectrum
-    .slice(0, 5)
-    .map((s) => `<span class="lang-legend__item"><span class="lang-dot" style="background-color:${s.color}"></span><span class="ltr-inline">${escapeHtml(s.name)}</span></span>`)
-    .join("");
-}
-
-function renderReelBar() {
-  const bar = $("#reel-bar");
-  if (!bar) return;
-  bar.innerHTML = REEL_CHAPTERS.map((ch, idx) => {
-    const copy = ch[state.lang];
+/* ---- 02. 21:9 Director's Cut Showreel ---- */
+function renderReelChapters() {
+  const wrap = $("#reel-chapters");
+  if (!wrap) return;
+  wrap.innerHTML = REEL_SCENES.map((sc, i) => {
+    const c = sc[state.lang];
     return `
-      <button type="button" class="reel-chapter" data-reel="${idx}" aria-pressed="${state.reelIdx === idx}">
-        <span class="reel-chapter__num">${ch.num}</span>
-        <span class="reel-chapter__name">${escapeHtml(copy.name)}</span>
-        <span class="reel-chapter__sub">${escapeHtml(copy.sub)}</span>
+      <button type="button" class="reel-tab" data-reel-idx="${i}" aria-pressed="${state.reelIdx === i}">
+        <span class="reel-tab__track"><span class="reel-tab__fill"></span></span>
+        <span class="reel-tab__title">${escapeHtml(c.tab)}</span>
+        <span class="reel-tab__sub">${escapeHtml(c.sub)}</span>
       </button>
     `;
   }).join("");
 }
 
-function updateReelStage(idx, animate = true) {
-  state.reelIdx = idx;
-  const ch = REEL_CHAPTERS[idx];
-  const img = $("#hero-stage-img");
-  const eyebrow = $("#hero-eyebrow");
-  const code = $("#hero-reel-code");
-  if (eyebrow) eyebrow.textContent = ch[state.lang].eyebrow;
-  if (code) code.textContent = ch.code;
-  if (img && img.getAttribute("src") !== ch.img) {
-    if (animate) img.classList.add("is-swapping");
-    img.src = ch.img;
-    setTimeout(() => img.classList.remove("is-swapping"), 220);
+function updateReelScene(idx, animate = true) {
+  state.reelIdx = (idx + REEL_SCENES.length) % REEL_SCENES.length;
+  const sc = REEL_SCENES[state.reelIdx];
+  const copy = sc[state.lang];
+  const img = $("#reel-img");
+  if (img && img.getAttribute("src") !== sc.img) {
+    if (animate) img.classList.add("is-fading");
+    img.src = sc.img;
+    img.alt = copy.title;
+    setTimeout(() => img.classList.remove("is-fading"), 240);
   }
-  $$(".reel-chapter").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(Number(btn.dataset.reel) === idx));
-  });
+  $("#reel-timecode").textContent = sc.code;
+  $("#reel-title").textContent = copy.title;
+  $("#reel-desc").textContent = copy.desc;
+  $("#reel-inspect-btn").dataset.inspectRepo = sc.repo;
+  $("#reel-gh-link").href = sc.url;
+  $$(".reel-tab").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.reelIdx) === state.reelIdx)));
 }
 
-/* ---- 02. Four Playable Studio Exhibits ---- */
-function renderSimLines(lines) {
-  return lines.map((l) => `<div class="${l.cls}">${escapeHtml(l.text)}</div>`).join("");
-}
-
-function renderAnaaScreenHtml() {
+/* ---- 03. Unified Interactive Systems Bench ---- */
+function renderBench() {
+  const stage = $("#bench-stage");
+  const tagsEl = $("#bench-tags");
+  const inspectBtn = $("#bench-inspect-btn");
+  if (!stage) return;
   const isAr = state.lang === "ar";
+  $$(".bench-tab").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bench === state.bench)));
+
+  if (state.bench === "traceo") {
+    inspectBtn.dataset.inspectRepo = "traceo";
+    stage.innerHTML = `
+      <p style="font-size:0.9rem;margin-bottom:14px">${isAr ? "اضغط على المراحل لرؤية كيف تلتقط بوابة BO-07 الحتمية نقطة نهاية مختلقة قبل التنفيذ:" : "Step through Traceo's pipeline to watch the BO-07 grounding gate catch a fabricated endpoint before execution:"}</p>
+      <div class="sim-subtabs" style="margin-bottom:12px">
+        ${Object.entries(TRACEO_STEPS).map(([k, s]) => `<button type="button" class="sim-tab" data-traceo-step="${k}" aria-pressed="${state.traceoStep === k}">${escapeHtml(s[state.lang])}</button>`).join("")}
+      </div>
+      <div class="sim-output" id="traceo-sim-out" tabindex="0" role="region" aria-label="Traceo BO-07 output">${renderSimLines(TRACEO_STEPS[state.traceoStep].lines)}</div>
+    `;
+    tagsEl.innerHTML = ["Next.js", "FastAPI", "Python", "Go", "BO-07 Grounding", "Airgapped Docker"].map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+  } else if (state.bench === "pi") {
+    inspectBtn.dataset.inspectRepo = "raspberry-pi-monitor";
+    stage.innerHTML = `
+      <p style="font-size:0.9rem;margin-bottom:14px">${isAr ? "استعرض مخرجات خدمة Rust الخلفية ووسيط Go المشفّر طرف-إلى-طرف دون حساب سحابي:" : "Inspect live readouts across the Rust axum daemon, Go zero-knowledge relay, and iOS RDP stream:"}</p>
+      <div class="sim-subtabs" style="margin-bottom:12px">
+        ${Object.entries(PI_MODES).map(([k, m]) => `<button type="button" class="sim-tab ltr-inline" data-pi-mode="${k}" aria-pressed="${state.piMode === k}">${escapeHtml(m.label)}</button>`).join("")}
+      </div>
+      <div class="sim-output" id="pi-sim-out" tabindex="0" role="region" aria-label="Raspberry Pi telemetry">${renderSimLines(PI_MODES[state.piMode].lines)}</div>
+    `;
+    tagsEl.innerHTML = ["Rust (axum/tokio)", "Go WebSocket", "X25519 E2E", "Expo SDK 57", "Swift"].map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+  } else {
+    inspectBtn.dataset.inspectRepo = "odysseus-go";
+    const active = ODYSSEUS_MODULES.find((m) => m.id === state.odysseusMod) || ODYSSEUS_MODULES[0];
+    stage.innerHTML = `
+      <div class="module-grid" style="margin-bottom:12px">
+        ${ODYSSEUS_MODULES.map((m) => `<button type="button" class="mod-pill" data-odysseus-mod="${m.id}" aria-pressed="${state.odysseusMod === m.id}"><span class="mod-pill__pkg ltr-inline">${m.tag}</span><span class="mod-pill__tag mono ltr-inline">${m.pkg}</span></button>`).join("")}
+      </div>
+      <div class="sim-output" id="odysseus-mod-detail" tabindex="0" role="region" aria-label="Odysseus module detail" style="direction:${isAr ? "rtl" : "ltr"};text-align:start;font-family:var(--font-sans)">
+        <div class="mono ltr-inline" style="font-size:0.78rem;color:var(--brand-primary);margin-bottom:4px">${escapeHtml(active.pkg)} · ${escapeHtml(active.tag)}</div>
+        <div style="color:var(--text-secondary);font-size:0.88rem">${escapeHtml(active[state.lang])}</div>
+      </div>
+    `;
+    tagsEl.innerHTML = ["Go 1.26", "Fiber v2", "Ollama", "ChromaDB", "MCP", "Pure SQLite", "TOTP 2FA"].map((x) => `<span class="meta-tag ltr-inline">${x}</span>`).join("");
+  }
+}
+
+/* ---- Playable Monochrome Anaa iPhone with Animated SVG Ring ---- */
+function renderAnaaScreen() {
+  const screen = $("#anaa-screen");
+  if (!screen) return;
+  const isAr = state.lang === "ar";
+  $$("[data-anaa-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.anaaTab === state.anaaTab)));
+
   if (state.anaaTab === "prayer") {
-    return `
-      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#9ba1ae">
+    screen.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:#9ea4b2">
         <span>${isAr ? "الرياض" : "Riyadh"}</span>
         <span class="mono ltr-inline">OFFLINE</span>
       </div>
       <div>
-        <div style="font-size:1.35rem;font-weight:700;color:#f5f4f0">${isAr ? "المغرب" : "Maghrib"}</div>
-        <div class="mono" style="font-size:2rem;font-weight:600;color:#f5f4f0">05:14</div>
-        <div style="font-size:0.76rem;color:#9ba1ae;margin-top:4px">${isAr ? "العشاء 06:44 · الفجر 05:18" : "Isha 06:44 · Fajr 05:18"}</div>
+        <div style="font-size:1.3rem;font-weight:700;color:#f6f4ef">${isAr ? "المغرب" : "Maghrib"}</div>
+        <div class="mono" style="font-size:2.2rem;font-weight:600;color:#f6f4ef;line-height:1.1">05:14</div>
+        <div style="font-size:0.75rem;color:#9ea4b2;margin-top:6px">${isAr ? "العشاء 06:44 · الفجر 05:18" : "Isha 06:44 · Fajr 05:18"}</div>
       </div>
-      <div style="font-size:0.78rem;color:#a6acb8;border-top:1px solid #23262f;padding-top:10px">«آناءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ»</div>
+      <div style="font-size:0.78rem;color:#a8aeb9;border-top:1px solid #222630;padding-top:10px">«آناءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ»</div>
     `;
+    return;
   }
+
   if (state.anaaTab === "widget") {
-    return `
-      <div style="font-family:var(--font-mono);font-size:0.72rem;color:#e58352">AnaaWidgets · SwiftKit</div>
-      <div style="padding:12px;border-radius:14px;background:#14161b;border:1px solid #262933;display:flex;flex-direction:column;gap:6px">
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f5f4f0">
-          <span>${isAr ? "اختبارات آلية" : "Automated Tests"}</span>
-          <span class="mono" style="color:#4cc38a">129/129</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f5f4f0">
-          <span>JS ↔ Swift Contract</span>
-          <span class="mono" style="color:#4cc38a">PASS</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f5f4f0">
-          <span>WCAG &amp; Arabic Gate</span>
-          <span class="mono" style="color:#4cc38a">PASS</span>
-        </div>
+    screen.innerHTML = `
+      <div class="mono ltr-inline" style="font-size:0.72rem;color:#e28c5a">AnaaWidgets · SwiftKit</div>
+      <div style="padding:14px;border-radius:16px;background:#12141a;border:1px solid #232732;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f6f4ef"><span>${isAr ? "الاختبارات الآلية" : "Test Suite"}</span><span class="mono" style="color:#4cc38a">129/129</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f6f4ef"><span>JS ↔ Swift Contract</span><span class="mono" style="color:#4cc38a">PASS</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#f6f4ef"><span>WCAG &amp; Arabic Gate</span><span class="mono" style="color:#4cc38a">PASS</span></div>
       </div>
-      <div style="font-size:0.74rem;color:#9ba1ae">${isAr ? "لقطات App Group مشتركة بلا اتصال شبكي" : "Shared App Group snapshots · Zero network"}</div>
+      <div style="font-size:0.74rem;color:#9ea4b2">${isAr ? "لقطات App Group مشتركة بلا اتصال شبكي" : "Shared App Group snapshots · Zero network"}</div>
     `;
+    return;
   }
-  // Interactive Tasbeeh Dhikr Screen
+
   const phrase = state.tasbeehCount < 33 ? "سبحان الله" : state.tasbeehCount < 66 ? "الحمد لله" : "الله أكبر";
-  const stepInCycle = (state.tasbeehCount % 33) || (state.tasbeehCount > 0 ? 33 : 0);
-  return `
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:#9ba1ae">
+  const step = (state.tasbeehCount % 33) || (state.tasbeehCount > 0 ? 33 : 0);
+  const circumference = 2 * Math.PI * 62;
+  const offset = circumference * (1 - step / 33);
+
+  screen.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:#9ea4b2">
       <span>${isAr ? "الذِكر التفاعلي" : "Interactive Dhikr"}</span>
-      <button type="button" id="tasbeeh-reset" style="font-size:0.72rem;color:#e58352">${isAr ? "تصفير" : "Reset"}</button>
+      <button type="button" id="tasbeeh-reset" style="font-size:0.74rem;color:#e28c5a;font-weight:600">${isAr ? "تصفير" : "Reset"}</button>
     </div>
     <div style="text-align:center">
-      <div style="font-size:1.1rem;font-weight:700;color:#f5f4f0;margin-bottom:10px">${phrase}</div>
-      <button type="button" class="tasbeeh-btn" id="tasbeeh-tap">
-        <span class="sr-only">${isAr ? "زيادة عداد الذكر " : "Increment dhikr count "}</span>
-        <span class="tasbeeh-num">${stepInCycle}</span>
-        <span class="mono" style="font-size:0.7rem;color:#9ba1ae">/ 33</span>
-      </button>
+      <div style="font-size:1.1rem;font-weight:700;color:#f6f4ef;margin-bottom:10px">${phrase}</div>
+      <div class="tasbeeh-wrap">
+        <svg class="tasbeeh-svg" viewBox="0 0 136 136" aria-hidden="true">
+          <circle class="tasbeeh-ring-bg" cx="68" cy="68" r="62"></circle>
+          <circle class="tasbeeh-ring-fg" cx="68" cy="68" r="62" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+        </svg>
+        <button type="button" class="tasbeeh-btn" id="tasbeeh-tap">
+          <span class="sr-only">${isAr ? "زيادة عداد الذكر " : "Increment dhikr "}</span>
+          <span class="tasbeeh-num">${step}</span>
+          <span class="mono ltr-inline" style="font-size:0.7rem;color:#9ea4b2">/ 33</span>
+        </button>
+      </div>
     </div>
-    <div style="text-align:center;font-size:0.72rem;color:#8e94a2">${isAr ? "انقر الدائرة للتسبيح — تجربة من تطبيق آناء" : "Tap ring to count — interactive Anaa specimen"}</div>
+    <div style="text-align:center;font-size:0.72rem;color:#9ea4b2">${isAr ? "انقر للتسبيح — حلقة تقدم حية من تطبيق آناء" : "Tap ring to count — live Anaa specimen"}</div>
   `;
 }
 
-function renderExhibits() {
-  const stack = $("#exhibits-stack");
-  if (!stack) return;
-  const dict = t();
-  const isAr = state.lang === "ar";
-  const [traceo, pi, anaa, odysseus] = FLAGSHIPS;
-  const activeMod = ODYSSEUS_MODULES.find((m) => m.id === state.odysseusMod) || ODYSSEUS_MODULES[0];
-
-  stack.innerHTML = `
-    <!-- EXHIBIT 01: TRACEO + INTERACTIVE BO-07 GROUNDING GATE -->
-    <article class="exhibit">
-      <div class="exhibit__stage">
-        <div class="cinema-frame">
-          <picture>
-            <source type="image/webp" srcset="assets/cinema-traceo-sm.webp 720w, assets/cinema-traceo.webp 1280w" sizes="(max-width: 979px) 100vw, 52vw">
-            <img src="assets/cinema-traceo.jpg" alt="${escapeHtml(isAr ? "مكتب هندسي سينمائي بعدسات معايرة بصرية ومخططات لتمثيل التحقق الحتمي في Traceo" : "Cinema optical calibration instruments and blueprints representing Traceo deterministic verification")}" width="1280" height="720" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="sim-panel">
-          <div class="sim-tabs" role="group" aria-label="Traceo pipeline steps">
-            ${Object.entries(TRACEO_STEPS)
-              .map(
-                ([key, step]) =>
-                  `<button type="button" class="sim-tab" data-traceo-step="${key}" aria-pressed="${state.traceoStep === key}">${escapeHtml(step[state.lang])}</button>`
-              )
-              .join("")}
-          </div>
-          <div class="sim-output" id="traceo-sim-out" tabindex="0" role="region" aria-label="Traceo verification output">
-            ${renderSimLines(TRACEO_STEPS[state.traceoStep].lines)}
-          </div>
-        </div>
-      </div>
-
-      <div class="exhibit__info">
-        <div class="exhibit__meta">
-          <span class="exhibit__num">01</span><span>·</span><span>${escapeHtml(traceo[state.lang].category)}</span><span>·</span><span class="mono">2026</span>
-        </div>
-        <h3 class="exhibit__title">${escapeHtml(traceo.name)}</h3>
-        <p class="exhibit__desc">${escapeHtml(traceo[state.lang].tagline)}</p>
-        <div class="exhibit__tags">
-          ${traceo.stack.map((s) => `<span class="meta-tag ltr-inline">${escapeHtml(s)}</span>`).join("")}
-        </div>
-        <div class="exhibit__actions">
-          <button type="button" class="btn btn--primary" data-inspect-repo="traceo">
-            <span>${escapeHtml(dict.flagship.inspectBtn)}</span>${ICONS.arrowEnd}
-          </button>
-          <a class="btn btn--secondary" href="${escapeHtml(traceo.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(dict.flagship.repoBtn)}</span>${ICONS.external}
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- EXHIBIT 02: RASPBERRY PI MONITOR + LIVE DAEMON CONSOLE -->
-    <article class="exhibit exhibit--flip">
-      <div class="exhibit__stage">
-        <div class="cinema-frame">
-          <picture>
-            <source type="image/webp" srcset="assets/cinema-pi-sm.webp 720w, assets/cinema-pi.webp 1280w" sizes="(max-width: 979px) 100vw, 52vw">
-            <img src="assets/cinema-pi.jpg" alt="${escapeHtml(isAr ? "تصوير ماكرو سينمائي لجهاز حوسبة مصغّر بألمنيوم داكن وحواف ناعمة ومؤشر دافئ" : "Leica macro cinema photo of a matte-graphite curved edge-compute unit with warm amber indicator slit")}" width="1280" height="720" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="sim-panel">
-          <div class="sim-tabs" role="group" aria-label="Raspberry Pi daemon console">
-            ${Object.entries(PI_MODES)
-              .map(
-                ([key, m]) =>
-                  `<button type="button" class="sim-tab ltr-inline" data-pi-mode="${key}" aria-pressed="${state.piMode === key}">${escapeHtml(m.label)}</button>`
-              )
-              .join("")}
-          </div>
-          <div class="sim-output" id="pi-sim-out" tabindex="0" role="region" aria-label="Raspberry Pi daemon telemetry">
-            ${renderSimLines(PI_MODES[state.piMode].lines)}
-          </div>
-        </div>
-      </div>
-
-      <div class="exhibit__info">
-        <div class="exhibit__meta">
-          <span class="exhibit__num">02</span><span>·</span><span>${escapeHtml(pi[state.lang].category)}</span><span>·</span><span class="mono">2026</span>
-        </div>
-        <h3 class="exhibit__title">${escapeHtml(pi.name)}</h3>
-        <p class="exhibit__desc">${escapeHtml(pi[state.lang].tagline)}</p>
-        <div class="exhibit__tags">
-          ${pi.stack.map((s) => `<span class="meta-tag ltr-inline">${escapeHtml(s)}</span>`).join("")}
-        </div>
-        <div class="exhibit__actions">
-          <button type="button" class="btn btn--primary" data-inspect-repo="raspberry-pi-monitor">
-            <span>${escapeHtml(dict.flagship.inspectBtn)}</span>${ICONS.arrowEnd}
-          </button>
-          <a class="btn btn--secondary" href="${escapeHtml(pi.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(dict.flagship.repoBtn)}</span>${ICONS.external}
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- EXHIBIT 03: ANAA iOS + PLAYABLE MONOCHROME iPHONE PROTOTYPE -->
-    <article class="exhibit">
-      <div class="exhibit__stage">
-        <div class="anaa-stage">
-          <div class="iphone-shell" aria-label="${isAr ? "نموذج آيفون تفاعلي لتطبيق آناء" : "Playable Anaa monochrome iPhone prototype"}">
-            <div class="iphone-notch" aria-hidden="true"></div>
-            <div class="iphone-screen" id="anaa-screen">${renderAnaaScreenHtml()}</div>
-            <div class="iphone-nav" role="group" aria-label="Anaa screens">
-              <button type="button" data-anaa-tab="dhikr" aria-pressed="${state.anaaTab === "dhikr"}">${isAr ? "الأذكار" : "Dhikr"}</button>
-              <button type="button" data-anaa-tab="prayer" aria-pressed="${state.anaaTab === "prayer"}">${isAr ? "المواقيت" : "Prayer"}</button>
-              <button type="button" data-anaa-tab="widget" aria-pressed="${state.anaaTab === "widget"}">${isAr ? "الويدجت" : "Widget"}</button>
-            </div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:14px;justify-content:space-between">
-            <div class="cinema-frame" style="aspect-ratio:4/3">
-              <picture>
-                <source type="image/webp" srcset="assets/cinema-mobile-sm.webp 720w, assets/cinema-mobile.webp 1280w" sizes="(max-width: 979px) 100vw, 28vw">
-                <img src="assets/cinema-mobile.jpg" alt="${escapeHtml(isAr ? "هاتف ذكي أسود مطفي على حجر ترافرتين منحني بإضاءة معمارية ناعمة يمثل سكون تطبيق آناء" : "Matte obsidian smartphone on sculpted curved travertine stone representing Anaa minimalist iOS craft")}" width="1280" height="720" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <div class="mod-detail">
-              <span class="mono" style="font-size:0.74rem;color:var(--brand-primary)">ZERO NETWORK · ZERO ANALYTICS</span>
-              <span style="font-size:0.84rem;color:var(--text-secondary)">${isAr ? "129 اختباراً آلياً + اختبار عقدي يفك لقطات JS عبر هياكل Swift WidgetKit الأصلية." : "129 passing tests + cross-language JS↔Swift WidgetKit snapshot contract."}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="exhibit__info">
-        <div class="exhibit__meta">
-          <span class="exhibit__num">03</span><span>·</span><span>${escapeHtml(anaa[state.lang].category)}</span><span>·</span><span class="mono">2026</span>
-        </div>
-        <h3 class="exhibit__title">${escapeHtml(anaa.name)}</h3>
-        <p class="exhibit__desc">${escapeHtml(anaa[state.lang].tagline)}</p>
-        <div class="exhibit__tags">
-          ${anaa.stack.map((s) => `<span class="meta-tag ltr-inline">${escapeHtml(s)}</span>`).join("")}
-        </div>
-        <div class="exhibit__actions">
-          <button type="button" class="btn btn--primary" data-inspect-repo="Anaa-app">
-            <span>${escapeHtml(dict.flagship.inspectBtn)}</span>${ICONS.arrowEnd}
-          </button>
-          <a class="btn btn--secondary" href="${escapeHtml(anaa.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(dict.flagship.repoBtn)}</span>${ICONS.external}
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- EXHIBIT 04: ODYSSEUS GO INTERACTIVE MODULE MAP -->
-    <article class="exhibit exhibit--flip">
-      <div class="exhibit__stage">
-        <div class="sim-panel" style="padding:20px;gap:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted)">
-            <span class="mono ltr-inline">github.com/Abo5/odysseus-go</span>
-            <span class="meta-tag meta-tag--accent ltr-inline">21 GO PACKAGES</span>
-          </div>
-          <div class="module-grid" role="group" aria-label="Odysseus Go internal modules">
-            ${ODYSSEUS_MODULES.map(
-              (m) => `
-              <button type="button" class="mod-pill" data-odysseus-mod="${m.id}" aria-pressed="${state.odysseusMod === m.id}">
-                <span class="mod-pill__pkg ltr-inline">${escapeHtml(m.tag)}</span>
-                <span class="mod-pill__tag ltr-inline mono">${escapeHtml(m.pkg)}</span>
-              </button>
-            `
-            ).join("")}
-          </div>
-          <div class="mod-detail" id="odysseus-mod-detail" aria-live="polite">
-            <span class="mono ltr-inline" style="font-size:0.78rem;color:var(--brand-primary)">${escapeHtml(activeMod.pkg)} · ${escapeHtml(activeMod.tag)}</span>
-            <p style="font-size:0.88rem;color:var(--text-secondary)">${escapeHtml(activeMod[state.lang])}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exhibit__info">
-        <div class="exhibit__meta">
-          <span class="exhibit__num">04</span><span>·</span><span>${escapeHtml(odysseus[state.lang].category)}</span><span>·</span><span class="mono">2026</span>
-        </div>
-        <h3 class="exhibit__title">${escapeHtml(odysseus.name)}</h3>
-        <p class="exhibit__desc">${escapeHtml(odysseus[state.lang].tagline)}</p>
-        <div class="exhibit__tags">
-          ${odysseus.stack.map((s) => `<span class="meta-tag ltr-inline">${escapeHtml(s)}</span>`).join("")}
-        </div>
-        <div class="exhibit__actions">
-          <button type="button" class="btn btn--primary" data-inspect-repo="odysseus-go">
-            <span>${escapeHtml(dict.flagship.inspectBtn)}</span>${ICONS.arrowEnd}
-          </button>
-          <a class="btn btn--secondary" href="${escapeHtml(odysseus.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(dict.flagship.repoBtn)}</span>${ICONS.external}
-          </a>
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-/* ---- 03. Dual Developer Atelier & Packages ---- */
+/* ---- Wordify, Mobrecon & Packages ---- */
 function renderMobreconOut() {
   const el = $("#mobrecon-out");
-  if (!el) return;
-  el.innerHTML = renderSimLines(MOBRECON_OUTPUTS[state.mobreconCmd]);
+  if (el) el.innerHTML = renderSimLines(MOBRECON_OUTPUTS[state.mobreconCmd]);
   const desc = $("#mobrecon-desc");
   if (desc) {
     desc.textContent =
       state.lang === "ar"
-        ? "مكتوبة بالمكتبة القياسية لـ Go فقط لتحليل ملفات Android APK وiOS IPA وفك AXML وتشغيل Frida. اختر أمراً لمعاينة مخرجاته."
-        : "Pure Go standard-library mobile security toolkit parsing APK/IPA/AXML and orchestrating Frida. Select a command to inspect output.";
+        ? "أداة تحليل أمني لتطبيقات APK/IPA بلغة Go الصافية (صفر اعتماديات خارجية) مع أتمتة Frida."
+        : "Zero-dependency pure-Go mobile security toolkit parsing APK/IPA/AXML with Frida automation.";
   }
 }
 
@@ -617,18 +475,18 @@ function renderPackages() {
   if (!list) return;
   const dict = t();
   list.innerHTML = PACKAGES.map((pkg) => {
-    const color = LANG_COLORS[pkg.lang] || "#828896";
+    const color = LANG_COLORS[pkg.lang] || "#828897";
     return `
-      <article class="pkg-row">
+      <article class="pkg-item">
         <div>
           <div style="display:flex;align-items:center;gap:8px">
-            <a class="pkg-row__name ltr-inline" href="${escapeHtml(pkg.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pkg.name)}</a>
+            <a class="mono ltr-inline" style="font-weight:600;color:var(--text-primary)" href="${escapeHtml(pkg.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pkg.name)}</a>
             <span class="meta-tag ltr-inline"><span class="lang-dot" style="background-color:${color}"></span>${escapeHtml(pkg.lang)}</span>
           </div>
-          <p class="pkg-row__desc">${escapeHtml(pkg[state.lang])}</p>
+          <p style="font-size:0.84rem;margin-top:3px">${escapeHtml(pkg[state.lang])}</p>
         </div>
         <div class="pkg-install">
-          <code class="pkg-install__code" tabindex="0">${escapeHtml(pkg.install)}</code>
+          <code tabindex="0" title="${escapeHtml(pkg.install)}">${escapeHtml(pkg.install)}</code>
           <button type="button" class="btn btn--sm btn--ghost" data-copy="${escapeHtml(pkg.install)}" aria-label="${escapeHtml(dict.oss.copyCmd)}: ${escapeHtml(pkg.install)}">${ICONS.copy}</button>
         </div>
       </article>
@@ -650,35 +508,35 @@ function updateWordifyPreview() {
     errEl.textContent = "";
     errEl.classList.remove("is-visible");
     input.removeAttribute("aria-invalid");
-    if (copyBtn) {
-      copyBtn.disabled = false;
-      copyBtn.dataset.copyValue = res.text;
-    }
+    if (copyBtn) { copyBtn.disabled = false; copyBtn.dataset.copyValue = res.text; }
   } else {
     output.textContent = "—";
     errEl.textContent = t().oss[res.errorKey];
     errEl.classList.add("is-visible");
     input.setAttribute("aria-invalid", "true");
-    if (copyBtn) {
-      copyBtn.disabled = true;
-      copyBtn.dataset.copyValue = "";
-    }
+    if (copyBtn) { copyBtn.disabled = true; copyBtn.dataset.copyValue = ""; }
   }
 }
 
-/* ---- 04. Repository Archive ---- */
+/* ---- 04. Observatory + Hairline Repository Archive ---- */
+function updateObservatoryReadout(repo) {
+  if (!repo) return;
+  const n = $("#obs-repo-name");
+  const d = $("#obs-repo-desc");
+  const b = $("#obs-open-btn");
+  if (n) n.textContent = `${repo.name} · ${repo.lang} · ${repo.pushedAt.slice(0, 7)}`;
+  if (d) d.textContent = repo[state.lang] || repo.en;
+  if (b) b.dataset.inspectRepo = repo.name;
+}
+
 function getFilteredRepos() {
   const q = state.query.trim().toLowerCase();
   const filtered = state.repos.filter((repo) => {
     if (state.domain !== "all" && repo.domain !== state.domain) return false;
     if (state.languageFilter !== "all" && repo.lang !== state.languageFilter) return false;
     if (!q) return true;
-    return [repo.name, repo.lang, ...(repo.langs || []), repo.ar, repo.en, repo.domain]
-      .join(" ")
-      .toLowerCase()
-      .includes(q);
+    return [repo.name, repo.lang, ...(repo.langs || []), repo.ar, repo.en, repo.domain].join(" ").toLowerCase().includes(q);
   });
-
   filtered.sort((a, b) => {
     if (state.sort === "stars") return (b.stars - a.stars) || b.pushedAt.localeCompare(a.pushedAt);
     if (state.sort === "name") return a.name.localeCompare(b.name);
@@ -692,27 +550,21 @@ function renderArchiveTabs() {
   if (!tablist) return;
   const dict = t();
   const counts = {};
-  for (const dom of DOMAIN_ORDER) {
-    counts[dom] = dom === "all" ? state.repos.length : state.repos.filter((r) => r.domain === dom).length;
-  }
+  for (const dom of DOMAIN_ORDER) counts[dom] = dom === "all" ? state.repos.length : state.repos.filter((r) => r.domain === dom).length;
   tablist.innerHTML = DOMAIN_ORDER.map((dom) => {
-    const selected = state.domain === dom;
-    return `
-      <button type="button" role="tab" class="filter-tab" id="tab-${dom}" data-domain="${dom}" aria-selected="${selected}" tabindex="${selected ? "0" : "-1"}">
-        <span>${escapeHtml(dict.archive.tabs[dom])}</span>
-        <span class="filter-tab__count num-tabular">${counts[dom]}</span>
-      </button>
-    `;
+    const sel = state.domain === dom;
+    return `<button type="button" role="tab" class="filter-tab" id="tab-${dom}" data-domain="${dom}" aria-selected="${sel}" tabindex="${sel ? "0" : "-1"}"><span>${escapeHtml(dict.archive.tabs[dom])}</span><span class="filter-tab__count num-tabular">${counts[dom]}</span></button>`;
   }).join("");
+  const tag = $("#obs-active-tag");
+  if (tag) tag.textContent = `${dict.archive.tabs[state.domain]} (${counts[state.domain]})`;
+  observatory?.update();
 }
 
 function renderLanguageFilterOptions() {
   const select = $("#archive-lang");
   if (!select) return;
   const unique = Array.from(new Set(state.repos.map((r) => r.lang).filter(Boolean))).sort();
-  select.innerHTML =
-    `<option value="all">${escapeHtml(t().archive.langAll)}</option>` +
-    unique.map((l) => `<option value="${escapeHtml(l)}" ${l === state.languageFilter ? "selected" : ""}>${escapeHtml(l)}</option>`).join("");
+  select.innerHTML = `<option value="all">${escapeHtml(t().archive.langAll)}</option>` + unique.map((l) => `<option value="${escapeHtml(l)}" ${l === state.languageFilter ? "selected" : ""}>${escapeHtml(l)}</option>`).join("");
 }
 
 function renderArchiveList() {
@@ -724,16 +576,12 @@ function renderArchiveList() {
   const dict = t();
 
   if (alertSlot) {
-    alertSlot.innerHTML =
-      state.syncState === "error"
-        ? `<div class="alert-banner alert-banner--error" role="alert"><div style="flex:1">${escapeHtml(dict.archive.syncError)}</div><button type="button" class="btn btn--sm btn--secondary" id="retry-sync-btn">${escapeHtml(dict.archive.retryBtn)}</button></div>`
-        : "";
+    alertSlot.innerHTML = state.syncState === "error"
+      ? `<div class="alert-banner alert-banner--error" role="alert"><div style="flex:1">${escapeHtml(dict.archive.syncError)}</div><button type="button" class="btn btn--sm btn--secondary" id="retry-sync-btn">${escapeHtml(dict.archive.retryBtn)}</button></div>`
+      : "";
   }
-
   if (state.syncState === "loading") {
-    list.innerHTML = Array.from({ length: 6 })
-      .map(() => `<div class="repo-row" aria-hidden="true"><div class="skeleton" style="height:18px;width:60%"></div><div class="skeleton" style="height:18px;width:90%"></div></div>`)
-      .join("");
+    list.innerHTML = Array.from({ length: 6 }).map(() => `<div class="repo-row" aria-hidden="true"><div class="skeleton" style="height:18px;width:60%"></div><div class="skeleton" style="height:18px;width:90%"></div></div>`).join("");
     if (toggleBtn) toggleBtn.hidden = true;
     return;
   }
@@ -743,43 +591,30 @@ function renderArchiveList() {
   statusEl.textContent = `${dict.archive.showing} ${visible.length} ${dict.archive.of} ${filtered.length} ${dict.archive.reposUnit}`;
 
   if (filtered.length === 0) {
-    list.innerHTML = `
-      <div class="state-panel" role="status">
-        <h3>${escapeHtml(dict.archive.emptyTitle)}</h3>
-        <p style="font-size:var(--text-body-sm)">${escapeHtml(dict.archive.emptyDesc)}</p>
-        <button type="button" class="btn btn--secondary" id="reset-archive-btn">${escapeHtml(dict.archive.resetFilters)}</button>
-      </div>
-    `;
+    list.innerHTML = `<div class="state-panel" role="status"><h3>${escapeHtml(dict.archive.emptyTitle)}</h3><p style="font-size:var(--text-body-sm)">${escapeHtml(dict.archive.emptyDesc)}</p><button type="button" class="btn btn--secondary" id="reset-archive-btn">${escapeHtml(dict.archive.resetFilters)}</button></div>`;
     if (toggleBtn) toggleBtn.hidden = true;
     return;
   }
 
-  list.innerHTML = visible
-    .map((repo) => {
-      const color = LANG_COLORS[repo.lang] || "#828896";
-      const domLbl = dict.archive.tabs[repo.domain] || repo.domain;
-      return `
-        <div class="repo-row" role="button" tabindex="0" data-inspect-repo="${escapeHtml(repo.name)}">
-          <span class="repo-row__year num-tabular">${escapeHtml(repo.pushedAt.slice(0, 7))}</span>
-          <div>
-            <span class="repo-row__name ltr-inline">${escapeHtml(repo.name)}</span>
-            <span class="repo-row__cat">${escapeHtml(domLbl)}${repo.stars > 0 ? ` · ★ ${repo.stars}` : ""}</span>
-          </div>
-          <p class="repo-row__summary">${escapeHtml(repo[state.lang] || repo.en)}</p>
-          <span class="repo-row__lang ltr-inline"><span class="lang-dot" style="background-color:${color}"></span><span>${escapeHtml(repo.lang)}</span></span>
-          <span class="repo-row__action"><span>${escapeHtml(dict.archive.detailsAction)}</span>${ICONS.arrowEnd}</span>
-        </div>
-      `;
-    })
-    .join("");
+  list.innerHTML = visible.map((repo) => {
+    const color = LANG_COLORS[repo.lang] || "#828897";
+    const domLbl = dict.archive.tabs[repo.domain] || repo.domain;
+    return `
+      <div class="repo-row" role="button" tabindex="0" data-inspect-repo="${escapeHtml(repo.name)}">
+        <span class="repo-row__year num-tabular">${escapeHtml(repo.pushedAt.slice(0, 7))}</span>
+        <div><span class="repo-row__name ltr-inline">${escapeHtml(repo.name)}</span><span class="repo-row__cat">${escapeHtml(domLbl)}${repo.stars > 0 ? ` · ★ ${repo.stars}` : ""}</span></div>
+        <p class="repo-row__summary">${escapeHtml(repo[state.lang] || repo.en)}</p>
+        <span class="repo-row__lang ltr-inline"><span class="lang-dot" style="background-color:${color}"></span><span>${escapeHtml(repo.lang)}</span></span>
+        <span class="repo-row__action"><span>${escapeHtml(dict.archive.detailsAction)}</span>${ICONS.arrowEnd}</span>
+      </div>
+    `;
+  }).join("");
 
   if (toggleBtn) {
     if (filtered.length > COMPACT_LIMIT) {
       toggleBtn.hidden = false;
       toggleBtn.textContent = state.showAllRepos ? dict.archive.showLess : `${dict.archive.showMore} (${filtered.length})`;
-    } else {
-      toggleBtn.hidden = true;
-    }
+    } else toggleBtn.hidden = true;
   }
 }
 
@@ -792,12 +627,9 @@ async function syncLiveGithub() {
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 7000);
-    const resp = await fetch(`https://api.github.com/users/${PROFILE.username}/repos?per_page=100&sort=updated`, {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: ctrl.signal
-    });
+    const resp = await fetch(`https://api.github.com/users/${PROFILE.username}/repos?per_page=100&sort=updated`, { headers: { Accept: "application/vnd.github+json" }, signal: ctrl.signal });
     clearTimeout(timer);
-    if (!resp.ok) throw new Error("HTTP error");
+    if (!resp.ok) throw new Error("HTTP");
     const live = await resp.json();
     const map = new Map(live.map((r) => [r.name.toLowerCase(), r]));
     state.repos = state.repos.map((r) => {
@@ -806,60 +638,32 @@ async function syncLiveGithub() {
     });
     state.syncState = "success";
     showToast(t().toasts.syncSuccess);
-  } catch {
-    state.syncState = "error";
-  } finally {
+  } catch { state.syncState = "error"; }
+  finally {
     if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
     renderArchiveList();
   }
 }
 
-/* ---- 05. About & Timeline ---- */
-function renderAboutPrinciples() {
-  const el = $("#about-principles");
-  if (!el) return;
-  el.innerHTML = t().about.principles
-    .map(
-      (p) => `
-      <div class="principle-row">
-        <span class="mono" style="font-size:0.78rem;color:var(--brand-primary);font-weight:600">${p.k}</span>
-        <div>
-          <h3 style="font-size:0.96rem;margin-bottom:3px">${escapeHtml(p.title)}</h3>
-          <p style="font-size:var(--text-body-sm);color:var(--text-muted)">${escapeHtml(p.desc)}</p>
-        </div>
-      </div>
-    `
-    )
-    .join("");
-}
-
 function renderTimeline() {
   const el = $("#timeline");
   if (!el) return;
-  el.innerHTML = TIMELINE.map(
-    (item) => `
-    <article class="timeline-item">
-      <span class="timeline-item__period num-tabular">${escapeHtml(item.period)}</span>
-      <h3 style="font-size:1rem">${escapeHtml(item[state.lang].title)}</h3>
+  el.innerHTML = TIMELINE.map((item) => `
+    <article class="timeline-node">
+      <span class="mono num-tabular" style="font-size:0.78rem;color:var(--brand-primary);font-weight:600">${escapeHtml(item.period)}</span>
+      <h3 style="font-size:1.05rem">${escapeHtml(item[state.lang].title)}</h3>
       <p style="font-size:var(--text-body-sm)">${escapeHtml(item[state.lang].desc)}</p>
     </article>
-  `
-  ).join("");
+  `).join("");
 }
 
-/* ---- Drawers & Command Palette (⌘K) ---- */
-function getFocusables(root) {
-  return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', root);
-}
-
+/* ---- Drawers & Command Palette ---- */
 function trapFocus(container, e) {
   if (e.key !== "Tab") return;
-  const list = getFocusables(container);
+  const list = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', container);
   if (!list.length) return;
-  const first = list[0];
-  const last = list[list.length - 1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); list[list.length - 1].focus(); }
+  else if (!e.shiftKey && document.activeElement === list[list.length - 1]) { e.preventDefault(); list[0].focus(); }
 }
 
 function renderDrawerContent(repoName) {
@@ -884,12 +688,8 @@ function renderDrawerContent(repoName) {
   $("#drawer-subtitle").textContent = `${domLbl} · github.com/Abo5/${repo ? repo.name : flagship.repo}`;
   $("#drawer-github-link").href = url;
   $("#drawer-github-link").innerHTML = `<span>${escapeHtml(dict.drawer.openGithub)}</span> ${ICONS.external}`;
-
   $("#drawer-body").innerHTML = `
-    <div>
-      <div class="drawer-section-title">${escapeHtml(dict.drawer.overview)}</div>
-      <p style="line-height:1.8">${escapeHtml(overview)}</p>
-    </div>
+    <div><div class="drawer-section-title">${escapeHtml(dict.drawer.overview)}</div><p style="line-height:1.8">${escapeHtml(overview)}</p></div>
     <div class="drawer-kv-grid">
       <div class="drawer-kv"><div class="drawer-kv__k">${escapeHtml(dict.drawer.language)}</div><div class="drawer-kv__v ltr-inline">${escapeHtml(primaryLang)}</div></div>
       <div class="drawer-kv"><div class="drawer-kv__k">${escapeHtml(dict.drawer.updated)}</div><div class="drawer-kv__v num-tabular">${escapeHtml(updated)}</div></div>
@@ -897,17 +697,8 @@ function renderDrawerContent(repoName) {
       <div class="drawer-kv"><div class="drawer-kv__k">${escapeHtml(dict.drawer.stars)}</div><div class="drawer-kv__v num-tabular">★ ${stars}</div></div>
     </div>
     ${highlights?.length ? `<div><div class="drawer-section-title">${escapeHtml(dict.drawer.highlights)}</div><ul class="drawer-bullets">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul></div>` : ""}
-    <div>
-      <div class="drawer-section-title">${escapeHtml(dict.drawer.architecture)}</div>
-      <div class="exhibit__tags">${langs.map((l) => `<span class="meta-tag ltr-inline">${escapeHtml(l)}</span>`).join("")}</div>
-    </div>
-    <div>
-      <div class="drawer-section-title">${escapeHtml(dict.drawer.cloneLabel)}</div>
-      <div class="clone-box">
-        <code tabindex="0">${escapeHtml(cloneCmd)}</code>
-        <button type="button" class="btn btn--sm btn--secondary" data-copy="${escapeHtml(cloneCmd)}">${ICONS.copy}<span>${escapeHtml(dict.drawer.copyClone)}</span></button>
-      </div>
-    </div>
+    <div><div class="drawer-section-title">${escapeHtml(dict.drawer.architecture)}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${langs.map((l) => `<span class="meta-tag ltr-inline">${escapeHtml(l)}</span>`).join("")}</div></div>
+    <div><div class="drawer-section-title">${escapeHtml(dict.drawer.cloneLabel)}</div><div class="clone-box"><code tabindex="0">${escapeHtml(cloneCmd)}</code><button type="button" class="btn btn--sm btn--secondary" data-copy="${escapeHtml(cloneCmd)}">${ICONS.copy}<span>${escapeHtml(dict.drawer.copyClone)}</span></button></div></div>
   `;
 }
 
@@ -943,89 +734,67 @@ function openMobileMenu(triggerEl) {
   $("#mobile-menu-close")?.focus();
 }
 
-function closeMobileMenu(restoreFocus = true) {
-  const drawer = $("#mobile-nav-drawer");
-  if (!drawer?.classList.contains("is-open")) return;
-  drawer.classList.remove("is-open");
-  drawer.setAttribute("aria-hidden", "true");
+function closeMobileMenu(restore = true) {
+  const d = $("#mobile-nav-drawer");
+  if (!d?.classList.contains("is-open")) return;
+  d.classList.remove("is-open");
+  d.setAttribute("aria-hidden", "true");
   $("#mobile-nav-backdrop").classList.remove("is-open");
   document.body.classList.remove("is-locked");
   $("#mobile-menu-open")?.setAttribute("aria-expanded", "false");
-  if (restoreFocus) state.lastFocusedEl?.focus?.();
+  if (restore) state.lastFocusedEl?.focus?.();
 }
 
-/* Command Palette */
 function renderCommandItems(query = "") {
   const list = $("#cmd-list");
   if (!list) return;
   const isAr = state.lang === "ar";
   const q = query.trim().toLowerCase();
-
   const actions = [
     { type: "action", id: "toggle-theme", title: isAr ? "تبديل الوضع الداكن / الفاتح" : "Toggle Dark / Light Theme", meta: "Theme" },
-    { type: "action", id: "toggle-lang", title: isAr ? "التبديل إلى اللغة الإنجليزية (EN)" : "Switch to Arabic (AR)", meta: "Language" },
-    { type: "action", id: "copy-email", title: isAr ? "نسخ البريد الإلكتروني المباشر" : "Copy Direct Email Address", meta: PROFILE.email },
-    { type: "nav", href: "#work", title: isAr ? "الانتقال إلى الأعمال المحورية التفاعلية" : "Jump to Interactive Exhibits", meta: "#work" },
-    { type: "nav", href: "#open-source", title: isAr ? "الانتقال إلى مختبر arabic-wordify-go" : "Jump to arabic-wordify-go Lab", meta: "#open-source" }
+    { type: "action", id: "toggle-lang", title: isAr ? "التبديل إلى الإنجليزية (EN)" : "Switch to Arabic (AR)", meta: "Language" },
+    { type: "action", id: "copy-email", title: isAr ? "نسخ البريد الإلكتروني المباشر" : "Copy Direct Email", meta: PROFILE.email },
+    { type: "nav", href: "#observatory", title: isAr ? "الانتقال إلى مرصد المستودعات الحي" : "Jump to Live Observatory", meta: "#observatory" }
   ];
-
-  const repoItems = state.repos.map((r) => ({
-    type: "repo",
-    repo: r.name,
-    title: r.name,
-    meta: `${r.lang} · ${r.pushedAt.slice(0, 7)}`,
-    search: `${r.name} ${r.lang} ${r.ar} ${r.en}`.toLowerCase()
-  }));
-
-  const matches = [
-    ...actions.filter((a) => !q || `${a.title} ${a.meta}`.toLowerCase().includes(q)),
-    ...repoItems.filter((r) => !q || r.search.includes(q)).slice(0, q ? 12 : 6)
-  ];
-
+  const repos = state.repos.map((r) => ({ type: "repo", repo: r.name, title: r.name, meta: `${r.lang} · ${r.pushedAt.slice(0, 7)}`, s: `${r.name} ${r.lang} ${r.ar} ${r.en}`.toLowerCase() }));
+  const matches = [...actions.filter((a) => !q || `${a.title} ${a.meta}`.toLowerCase().includes(q)), ...repos.filter((r) => !q || r.s.includes(q)).slice(0, q ? 12 : 6)];
   list.innerHTML = matches.length
-    ? matches
-        .map((m) => {
-          if (m.type === "repo") {
-            return `<button type="button" class="cmd-item" data-cmd-repo="${escapeHtml(m.repo)}"><span class="mono ltr-inline" style="font-weight:600">${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`;
-          }
-          if (m.type === "nav") {
-            return `<button type="button" class="cmd-item" data-cmd-nav="${escapeHtml(m.href)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`;
-          }
-          return `<button type="button" class="cmd-item" data-cmd-action="${escapeHtml(m.id)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`;
-        })
-        .join("")
-    : `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.88rem">${isAr ? "لا توجد نتائج مطابقة" : "No matching commands or repositories"}</div>`;
+    ? matches.map((m) =>
+        m.type === "repo"
+          ? `<button type="button" class="cmd-item" data-cmd-repo="${escapeHtml(m.repo)}"><span class="mono ltr-inline" style="font-weight:600">${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
+          : m.type === "nav"
+            ? `<button type="button" class="cmd-item" data-cmd-nav="${escapeHtml(m.href)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
+            : `<button type="button" class="cmd-item" data-cmd-action="${escapeHtml(m.id)}"><span>${escapeHtml(m.title)}</span><span class="cmd-item__meta ltr-inline">${escapeHtml(m.meta)}</span></button>`
+      ).join("")
+    : `<div style="padding:20px;text-align:center;color:var(--text-muted)">${isAr ? "لا توجد نتائج" : "No matches"}</div>`;
 }
 
 function openCmdPalette(triggerEl) {
   state.lastFocusedEl = triggerEl || document.activeElement;
-  const modal = $("#cmd-modal");
-  const input = $("#cmd-input");
-  modal.classList.add("is-open");
-  modal.setAttribute("aria-hidden", "false");
+  $("#cmd-modal").classList.add("is-open");
+  $("#cmd-modal").setAttribute("aria-hidden", "false");
   $("#cmd-backdrop").classList.add("is-open");
   document.body.classList.add("is-locked");
-  if (input) input.value = "";
+  $("#cmd-input").value = "";
   renderCommandItems("");
-  input?.focus();
+  $("#cmd-input").focus();
 }
 
-function closeCmdPalette(restoreFocus = true) {
-  const modal = $("#cmd-modal");
-  if (!modal?.classList.contains("is-open")) return;
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
+function closeCmdPalette(restore = true) {
+  const m = $("#cmd-modal");
+  if (!m?.classList.contains("is-open")) return;
+  m.classList.remove("is-open");
+  m.setAttribute("aria-hidden", "true");
   $("#cmd-backdrop").classList.remove("is-open");
   document.body.classList.remove("is-locked");
-  if (restoreFocus) state.lastFocusedEl?.focus?.();
+  if (restore) state.lastFocusedEl?.focus?.();
 }
 
 /* ---- Contact Form ---- */
 function buildBriefText() {
   const name = $("#contact-name").value.trim();
   const email = $("#contact-email").value.trim();
-  const typeSelect = $("#contact-type");
-  const typeText = typeSelect.options[typeSelect.selectedIndex]?.textContent || "";
+  const typeText = $("#contact-type").options[$("#contact-type").selectedIndex]?.textContent || "";
   const msg = $("#contact-message").value.trim();
   return state.lang === "ar"
     ? `مرحباً عبدالله،\n\nالاسم: ${name}\nالبريد الإلكتروني: ${email}\nنوع التعاون: ${typeText}\n\nتفاصيل المشروع:\n${msg}`
@@ -1042,90 +811,111 @@ function validateContactField(id) {
   if (id === "contact-name" && val.length < 2) msg = dict.errName;
   else if (id === "contact-email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) msg = dict.errEmail;
   else if (id === "contact-message" && val.length < 15) msg = dict.errMsg;
-
-  if (msg) {
-    el.setAttribute("aria-invalid", "true");
-    err.textContent = msg;
-    err.classList.add("is-visible");
-    return false;
-  }
-  el.removeAttribute("aria-invalid");
-  err.textContent = "";
-  err.classList.remove("is-visible");
-  return true;
+  if (msg) { el.setAttribute("aria-invalid", "true"); err.textContent = msg; err.classList.add("is-visible"); return false; }
+  el.removeAttribute("aria-invalid"); err.textContent = ""; err.classList.remove("is-visible"); return true;
 }
 
 function initContactForm() {
-  const form = $("#contact-form");
-  const submitBtn = $("#contact-submit");
-  const copyBtn = $("#contact-copy-brief");
-  const feedback = $("#contact-feedback");
-  const countEl = $("#contact-msg-count");
+  const form = $("#brief-drawer-box");
+  const toggleBtn = $("#toggle-brief-btn");
+  if (toggleBtn && form) {
+    toggleBtn.addEventListener("click", () => {
+      const open = form.hidden;
+      form.hidden = !open;
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      if (open) $("#contact-name")?.focus();
+    });
+  }
   if (!form) return;
   const fields = ["contact-name", "contact-email", "contact-message"];
-
   fields.forEach((id) => {
     const input = $(`#${id}`);
-    input?.addEventListener("blur", () => {
-      if (input.value.trim().length > 0 || state.contactSubmitted) validateContactField(id);
-    });
+    input?.addEventListener("blur", () => { if (input.value.trim().length > 0 || state.contactSubmitted) validateContactField(id); });
     input?.addEventListener("input", () => {
       if (input.getAttribute("aria-invalid") === "true") validateContactField(id);
-      if (id === "contact-message" && countEl) countEl.textContent = `${input.value.length} / 1000`;
+      if (id === "contact-message") $("#contact-msg-count").textContent = `${input.value.length} / 1000`;
     });
   });
-
-  copyBtn?.addEventListener("click", () => {
+  $("#contact-copy-brief")?.addEventListener("click", () => {
     state.contactSubmitted = true;
-    if (!fields.map(validateContactField).every(Boolean)) {
-      form.querySelector('[aria-invalid="true"]')?.focus();
-      return;
-    }
+    if (!fields.map(validateContactField).every(Boolean)) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
     copyText(buildBriefText());
   });
-
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    const submitBtn = $("#contact-submit");
     if (submitBtn.classList.contains("is-loading")) return;
     state.contactSubmitted = true;
-    if (!fields.map(validateContactField).every(Boolean)) {
-      form.querySelector('[aria-invalid="true"]')?.focus();
-      return;
-    }
-    submitBtn.classList.add("is-loading");
-    submitBtn.disabled = true;
+    if (!fields.map(validateContactField).every(Boolean)) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
+    submitBtn.classList.add("is-loading"); submitBtn.disabled = true;
     const subject = state.lang === "ar" ? `طلب تعاون هندسي — ${$("#contact-name").value.trim()}` : `Engineering Inquiry — ${$("#contact-name").value.trim()}`;
     const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBriefText())}`;
     setTimeout(() => {
-      submitBtn.classList.remove("is-loading");
-      submitBtn.disabled = false;
-      feedback.innerHTML = `<div class="alert-banner alert-banner--success" role="status"><div><strong>${escapeHtml(t().contact.successTitle)}</strong><p style="margin-top:4px">${escapeHtml(t().contact.successBody)}</p></div></div>`;
+      submitBtn.classList.remove("is-loading"); submitBtn.disabled = false;
+      $("#contact-feedback").innerHTML = `<div class="alert-banner alert-banner--success" role="status"><div><strong>${escapeHtml(t().contact.successTitle)}</strong><p style="margin-top:4px">${escapeHtml(t().contact.successBody)}</p></div></div>`;
       window.location.href = mailto;
-    }, 220);
+    }, 200);
   });
 }
 
-/* ---- Events ---- */
-function initEvents() {
-  $$(".lang-switch__btn").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true);
-    })
-  );
-  $("#theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+/* ---- Cinema Motion, Pointer Sheen & Scroll Progress ---- */
+function initCinemaPolish() {
+  const progress = $("#scroll-progress");
+  const header = $("#site-header");
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle("is-scrolled", y > 80);
+    if (progress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
+  // Tactile Pointer Specular Light on Studio Panels
+  $$("[data-sheen]").forEach((panel) => {
+    panel.addEventListener("mousemove", (e) => {
+      const r = panel.getBoundingClientRect();
+      panel.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      panel.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Silky Scroll-Choreographed Cinema Reveals
+  if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    document.documentElement.classList.add("js-motion");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -60px 0px", threshold: 0.05 }
+    );
+    $$(".reveal").forEach((el) => io.observe(el));
+  }
+}
+
+/* ---- Global Events ---- */
+function initEvents() {
+  $$(".lang-switch__btn").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true); }));
+  $("#theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
   $("#mobile-menu-open")?.addEventListener("click", (e) => openMobileMenu(e.currentTarget));
   $("#mobile-menu-close")?.addEventListener("click", () => closeMobileMenu(true));
   $("#mobile-nav-backdrop")?.addEventListener("click", () => closeMobileMenu(true));
   $$(".mobile-nav-drawer__link").forEach((l) => l.addEventListener("click", () => closeMobileMenu(false)));
-
   $("#drawer-close")?.addEventListener("click", closeDrawer);
   $("#drawer-backdrop")?.addEventListener("click", closeDrawer);
-
   $("#cmd-open")?.addEventListener("click", (e) => openCmdPalette(e.currentTarget));
   $("#cmd-close")?.addEventListener("click", () => closeCmdPalette(true));
   $("#cmd-backdrop")?.addEventListener("click", () => closeCmdPalette(true));
   $("#cmd-input")?.addEventListener("input", (e) => renderCommandItems(e.target.value));
+  $("#reel-prev")?.addEventListener("click", () => updateReelScene(state.reelIdx - 1, true));
+  $("#reel-next")?.addEventListener("click", () => updateReelScene(state.reelIdx + 1, true));
 
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -1134,91 +924,41 @@ function initEvents() {
       else openCmdPalette();
       return;
     }
-    if (e.key === "Escape") {
-      closeCmdPalette(true);
-      closeDrawer();
-      closeMobileMenu(true);
-      return;
-    }
+    if (e.key === "Escape") { closeCmdPalette(true); closeDrawer(); closeMobileMenu(true); return; }
     if ($("#cmd-modal")?.classList.contains("is-open")) trapFocus($("#cmd-modal"), e);
     else if ($("#detail-drawer")?.classList.contains("is-open")) trapFocus($("#detail-drawer"), e);
     else if ($("#mobile-nav-drawer")?.classList.contains("is-open")) trapFocus($("#mobile-nav-drawer"), e);
   });
 
-  // Delegated interactive handlers
   document.addEventListener("click", (e) => {
-    const reelBtn = e.target.closest("[data-reel]");
-    if (reelBtn) { updateReelStage(Number(reelBtn.dataset.reel), true); return; }
+    const reelBtn = e.target.closest("[data-reel-idx]");
+    if (reelBtn) { updateReelScene(Number(reelBtn.dataset.reelIdx), true); return; }
 
-    const traceoBtn = e.target.closest("[data-traceo-step]");
-    if (traceoBtn) {
-      state.traceoStep = traceoBtn.dataset.traceoStep;
-      $$("[data-traceo-step]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.traceoStep === state.traceoStep)));
-      const out = $("#traceo-sim-out");
-      if (out) out.innerHTML = renderSimLines(TRACEO_STEPS[state.traceoStep].lines);
-      return;
-    }
+    const benchBtn = e.target.closest("[data-bench]");
+    if (benchBtn) { state.bench = benchBtn.dataset.bench; renderBench(); return; }
+
+    const tStep = e.target.closest("[data-traceo-step]");
+    if (tStep) { state.traceoStep = tStep.dataset.traceoStep; renderBench(); return; }
 
     const piBtn = e.target.closest("[data-pi-mode]");
-    if (piBtn) {
-      state.piMode = piBtn.dataset.piMode;
-      $$("[data-pi-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.piMode === state.piMode)));
-      const out = $("#pi-sim-out");
-      if (out) out.innerHTML = renderSimLines(PI_MODES[state.piMode].lines);
-      return;
-    }
+    if (piBtn) { state.piMode = piBtn.dataset.piMode; renderBench(); return; }
+
+    const odBtn = e.target.closest("[data-odysseus-mod]");
+    if (odBtn) { state.odysseusMod = odBtn.dataset.odysseusMod; renderBench(); return; }
 
     const anaaBtn = e.target.closest("[data-anaa-tab]");
-    if (anaaBtn) {
-      state.anaaTab = anaaBtn.dataset.anaaTab;
-      $$("[data-anaa-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.anaaTab === state.anaaTab)));
-      const screen = $("#anaa-screen");
-      if (screen) screen.innerHTML = renderAnaaScreenHtml();
-      return;
-    }
+    if (anaaBtn) { state.anaaTab = anaaBtn.dataset.anaaTab; renderAnaaScreen(); return; }
 
-    if (e.target.closest("#tasbeeh-tap")) {
-      state.tasbeehCount = (state.tasbeehCount + 1) % 99;
-      const screen = $("#anaa-screen");
-      if (screen) screen.innerHTML = renderAnaaScreenHtml();
-      return;
-    }
-
-    if (e.target.closest("#tasbeeh-reset")) {
-      state.tasbeehCount = 0;
-      const screen = $("#anaa-screen");
-      if (screen) screen.innerHTML = renderAnaaScreenHtml();
-      return;
-    }
-
-    const modBtn = e.target.closest("[data-odysseus-mod]");
-    if (modBtn) {
-      state.odysseusMod = modBtn.dataset.odysseusMod;
-      $$("[data-odysseus-mod]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.odysseusMod === state.odysseusMod)));
-      const m = ODYSSEUS_MODULES.find((x) => x.id === state.odysseusMod);
-      const det = $("#odysseus-mod-detail");
-      if (m && det) {
-        det.innerHTML = `<span class="mono ltr-inline" style="font-size:0.78rem;color:var(--brand-primary)">${escapeHtml(m.pkg)} · ${escapeHtml(m.tag)}</span><p style="font-size:0.88rem;color:var(--text-secondary)">${escapeHtml(m[state.lang])}</p>`;
-      }
-      return;
-    }
+    if (e.target.closest("#tasbeeh-tap")) { state.tasbeehCount = (state.tasbeehCount + 1) % 99; renderAnaaScreen(); return; }
+    if (e.target.closest("#tasbeeh-reset")) { state.tasbeehCount = 0; renderAnaaScreen(); return; }
 
     const labBtn = e.target.closest("[data-lab]");
     if (labBtn) {
       state.labTab = labBtn.dataset.lab;
       $$("[data-lab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lab === state.labTab)));
-      const wP = $("#lab-panel-wordify");
-      const mP = $("#lab-panel-mobrecon");
-      const link = $("#lab-repo-link");
-      if (state.labTab === "wordify") {
-        wP.hidden = false; wP.style.display = "flex";
-        mP.hidden = true; mP.style.display = "none";
-        if (link) link.href = "https://github.com/Abo5/arabic-wordify-go";
-      } else {
-        wP.hidden = true; wP.style.display = "none";
-        mP.hidden = false; mP.style.display = "flex";
-        if (link) link.href = "https://github.com/Abo5/mobrecon-go";
-      }
+      const wP = $("#lab-panel-wordify"), mP = $("#lab-panel-mobrecon"), link = $("#lab-repo-link");
+      if (state.labTab === "wordify") { wP.hidden = false; wP.style.display = "flex"; mP.hidden = true; mP.style.display = "none"; link.href = "https://github.com/Abo5/arabic-wordify-go"; }
+      else { wP.hidden = true; wP.style.display = "none"; mP.hidden = false; mP.style.display = "flex"; link.href = "https://github.com/Abo5/mobrecon-go"; }
       return;
     }
 
@@ -1230,7 +970,6 @@ function initEvents() {
       return;
     }
 
-    // Command Palette Actions
     const cmdRepo = e.target.closest("[data-cmd-repo]");
     if (cmdRepo) { closeCmdPalette(false); openDrawer(cmdRepo.dataset.cmdRepo); return; }
     const cmdNav = e.target.closest("[data-cmd-nav]");
@@ -1252,9 +991,7 @@ function initEvents() {
 
     if (e.target.closest("#reset-archive-btn")) {
       state.domain = "all"; state.languageFilter = "all"; state.query = ""; state.sort = "newest";
-      const s = $("#archive-search"); if (s) s.value = "";
-      const c = $("#archive-search-clear"); if (c) c.hidden = true;
-      const so = $("#archive-sort"); if (so) so.value = "newest";
+      $("#archive-search").value = ""; $("#archive-search-clear").hidden = true; $("#archive-sort").value = "newest";
       renderArchiveTabs(); renderLanguageFilterOptions(); renderArchiveList();
       return;
     }
@@ -1267,26 +1004,21 @@ function initEvents() {
     if (row) { e.preventDefault(); openDrawer(row.dataset.inspectRepo, row); }
   });
 
-  const tabsContainer = $("#archive-tabs");
-  tabsContainer?.addEventListener("click", (e) => {
+  $("#archive-tabs")?.addEventListener("click", (e) => {
     const tab = e.target.closest(".filter-tab");
     if (!tab) return;
-    state.domain = tab.dataset.domain;
-    state.showAllRepos = false;
+    state.domain = tab.dataset.domain; state.showAllRepos = false;
     renderArchiveTabs(); renderArchiveList();
   });
 
-  const searchInput = $("#archive-search");
-  const clearBtn = $("#archive-search-clear");
+  const sIn = $("#archive-search"), cBtn = $("#archive-search-clear");
   let sTimer = null;
-  searchInput?.addEventListener("input", () => {
-    if (clearBtn) clearBtn.hidden = searchInput.value.length === 0;
+  sIn?.addEventListener("input", () => {
+    if (cBtn) cBtn.hidden = sIn.value.length === 0;
     clearTimeout(sTimer);
-    sTimer = setTimeout(() => { state.query = searchInput.value; state.showAllRepos = false; renderArchiveList(); }, 150);
+    sTimer = setTimeout(() => { state.query = sIn.value; state.showAllRepos = false; renderArchiveList(); }, 150);
   });
-  clearBtn?.addEventListener("click", () => {
-    searchInput.value = ""; clearBtn.hidden = true; state.query = ""; renderArchiveList(); searchInput.focus();
-  });
+  cBtn?.addEventListener("click", () => { sIn.value = ""; cBtn.hidden = true; state.query = ""; renderArchiveList(); sIn.focus(); });
 
   $("#archive-lang")?.addEventListener("change", (e) => { state.languageFilter = e.target.value; state.showAllRepos = false; renderArchiveList(); });
   $("#archive-sort")?.addEventListener("change", (e) => { state.sort = e.target.value; renderArchiveList(); });
@@ -1303,12 +1035,7 @@ function initEvents() {
   $("#wordify-copy")?.addEventListener("click", (e) => { if (e.currentTarget.dataset.copyValue) copyText(e.currentTarget.dataset.copyValue); });
 
   initContactForm();
-
-  // Scroll Elevation & Active Section Indicator
-  const header = $("#site-header");
-  const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 16);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  initCinemaPolish();
 }
 
 function init() {
@@ -1321,6 +1048,16 @@ function init() {
     if (sl === "ar" || sl === "en") savedLang = sl;
   } catch {}
   state.theme = savedTheme;
+
+  observatory = createObservatory({
+    canvas: $("#observatory-canvas"),
+    repos: state.repos,
+    langColors: LANG_COLORS,
+    getState: () => state,
+    onHoverRepo: (repo) => updateObservatoryReadout(repo),
+    onSelectRepo: (name) => openDrawer(name)
+  });
+
   applyLanguage(savedLang, false);
   initEvents();
 }
