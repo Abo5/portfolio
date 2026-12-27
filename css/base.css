@@ -1,132 +1,44 @@
 /* ==========================================================================
-   ABO5 CINEMA STACK (v6) — BASE & STICKY-SAFE SCROLL FOUNDATION
-   Note: Never use overflow: hidden on html/main/ancestors of sticky scenes!
+   ABO5 KINETIC MONOLITH (v7) — BASE, TYPOGRAPHY, RTL & ACCESSIBILITY
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  background-color: var(--bg-canvas);
+  background: var(--bg-void);
   color: var(--text-primary);
-}
-
-input[type="search"]::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-body {
   font-family: var(--font-sans);
-  font-size: var(--text-body-md);
-  line-height: var(--leading-body);
-  color: var(--text-primary);
-  background-color: var(--bg-canvas);
-  min-height: 100dvh;
-  overflow-x: clip; /* Preserves position: sticky natively! */
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scroll-behavior: auto;
 }
 
-#webgl-stage {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: var(--z-webgl);
-  pointer-events: none;
-  display: block;
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: transparent;
+  color: var(--text-primary);
+  overflow-x: clip;
 }
 
-.scroll-progress {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 2px;
-  z-index: 65;
-  background-color: var(--brand-primary);
-  transform: scaleX(0);
-  transform-origin: right center;
-  pointer-events: none;
+body.is-locked {
+  overflow: hidden;
 }
 
-html[dir="ltr"] .scroll-progress {
-  transform-origin: left center;
-}
-
-main,
-header {
-  position: relative;
-  z-index: var(--z-stack);
-}
-
-.skip-link {
-  position: fixed;
-  inset-block-start: -100px;
-  inset-inline-start: 16px;
-  z-index: 120;
-  background-color: var(--cta-bg);
-  color: var(--cta-text);
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 12px 20px;
-  border-radius: var(--radius-full);
-  text-decoration: none;
-  transition: inset-block-start var(--duration-fast) var(--ease-cinema);
-}
-
-.skip-link:focus {
-  inset-block-start: 16px;
-  outline: 2px solid var(--brand-primary);
-  outline-offset: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
-::selection {
-  background-color: var(--brand-primary);
-  color: #ffffff;
-}
-
-img,
-picture,
-svg {
+img, svg {
   display: block;
   max-width: 100%;
 }
 
-img {
-  height: auto;
-}
-
-button,
-input,
-select,
-textarea {
+button, input, textarea {
   font: inherit;
   color: inherit;
-}
-
-button {
-  cursor: pointer;
-  background: none;
-  border: none;
 }
 
 a {
@@ -134,26 +46,25 @@ a {
   text-decoration: none;
 }
 
-ul,
-ol {
-  list-style: none;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
-  text-wrap: balance;
+/* Arabic typography precision — zero letter-spacing distortion */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] p,
+[dir="rtl"] button,
+[dir="rtl"] a {
+  letter-spacing: 0;
 }
 
-p {
-  color: var(--text-secondary);
-  text-wrap: pretty;
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .mono {
@@ -161,9 +72,31 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-.ltr-inline {
-  direction: ltr;
-  unicode-bidi: isolate;
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+
+/* Skip Link & Screen Reader Helpers */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: top var(--dur-fast) var(--ease-cinema);
+}
+
+.skip-link:focus {
+  top: 16px;
 }
 
 .sr-only {
@@ -178,26 +111,60 @@ p {
   border: 0;
 }
 
-.container {
+/* Persistent 3D Kinetic Canvas & Top Scroll Progress */
+#kinetic-stage-3d {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+  height: 100%;
+  z-index: var(--z-bg);
+  pointer-events: none;
 }
 
-html[dir="rtl"] .icon-directional {
-  transform: scaleX(-1);
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: start center;
+  transform: scaleX(0);
+  z-index: 95;
+  pointer-events: none;
 }
 
-body.is-locked {
-  overflow: hidden;
+[dir="rtl"] .scroll-progress {
+  transform-origin: right center;
 }
 
+[dir="ltr"] .scroll-progress {
+  transform-origin: left center;
+}
+
+main {
+  position: relative;
+  z-index: var(--z-stage);
+}
+
+/* Reduced Motion — render every act statically in its fully assembled locked pose */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  .cinema-track {
+    height: auto !important;
+  }
+  .cinema-sticky {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-block: 72px !important;
+  }
+  .hero-seam,
+  .assembly-sheen,
+  .hero-scroll-cue {
+    display: none !important;
+  }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
