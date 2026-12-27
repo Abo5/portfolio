@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>عبدالله صالح (Abo5) — أصنع منتجات رقمية تُبقي أثراً</title>
-  <meta name="description" content="معرض أعمال عبدالله صالح (Abo5): تجربة سينمائية حركية تستعرض منتجات رقمية وتطبيقات هادئة ومصممة بعناية — من الرياض إلى العالم.">
+  <title>عبدالله صالح (Abo5) — يصنع تجارب تبقى</title>
+  <meta name="description" content="معرض أعمال عبدالله صالح (Abo5): تجربة سينمائية داكنة بملء الشاشة تستعرض منتجات رقمية وتطبيقات هادئة ومصممة بعناية.">
   <meta name="author" content="Abdullah Saleh (Abo5)">
-  <meta name="theme-color" content="#040208">
+  <meta name="theme-color" content="#020104">
   <link rel="canonical" href="https://abo5.github.io/portfolio/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abo5.github.io/portfolio/">
-  <meta property="og:title" content="عبدالله صالح (Abo5) — أصنع منتجات رقمية تُبقي أثراً">
-  <meta property="og:description" content="منتجات رقمية وتطبيقات هادئة ومصممة بعناية — تجربة عرض سينمائية حركية.">
-  <meta property="og:image" content="https://abo5.github.io/portfolio/assets/v8-hero.jpg">
+  <meta property="og:title" content="عبدالله صالح (Abo5) — يصنع تجارب تبقى">
+  <meta property="og:description" content="معرض سينمائي داكن بملء الشاشة لأعمال عبدالله صالح في المنتجات الرقمية والتطبيقات.">
+  <meta property="og:image" content="https://abo5.github.io/portfolio/assets/v9-opening.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@xxabo7d_s">
 
@@ -48,36 +48,33 @@
 <body id="top">
   <a class="skip-link" href="#main-content" id="skip-link">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Persistent 3D Kinetic Monolith & Volumetric Cinema Light Canvas -->
-  <canvas id="kinetic-stage-3d" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Whisper-Minimal Floating Cinema Header -->
-  <header class="cinema-header" id="cinema-header">
-    <div class="container cinema-header__inner">
-      <a class="brand-pill" href="#top">
-        <img class="brand-pill__glyph" src="assets/favicon.svg" alt="" width="28" height="28">
-        <span class="brand-pill__name" id="brand-name">عبدالله صالح</span>
-      </a>
+  <!-- Edge-to-Edge Editorial Cinema Top Bar (Zero SaaS Pill Bubbles) -->
+  <header class="cinema-bar" id="cinema-bar">
+    <a class="cinema-brand" href="#top">
+      <img class="cinema-brand__mark" src="assets/favicon.svg" alt="" width="26" height="26">
+      <span id="brand-name">عبدالله صالح</span>
+    </a>
 
-      <div class="controls-pill">
-        <a class="nav-whisper" href="#work-1" id="nav-works">الأعمال</a>
-        <a class="nav-whisper" href="#scene-closing" id="nav-contact">تواصل</a>
+    <nav class="cinema-nav" aria-label="التنقل الرئيسي">
+      <a class="cinema-link" href="#work-1" id="nav-works">الأعمال</a>
+      <a class="cinema-link" href="#scene-closing" id="nav-contact">تواصل</a>
 
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-switch__btn" data-lang="ar" aria-pressed="true">AR</button>
-          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-
-        <button type="button" class="btn btn--icon" id="theme-toggle" aria-label="التبديل إلى الوضع الفاتح">
-          <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.2v1.6M10 16.2v1.6M3.8 10H2.2M17.8 10h-1.6M4.9 4.9 6 6M14 14l1.1 1.1M15.1 4.9 14 6M6 14l-1.1 1.1"/></svg>
-        </button>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-toggle__btn" data-lang="ar" aria-pressed="true">AR</button>
+        <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
-    </div>
+
+      <button type="button" class="btn btn--icon" id="theme-toggle" aria-label="التبديل إلى الوضع الفاتح">
+        <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.2v1.6M10 16.2v1.6M3.8 10H2.2M17.8 10h-1.6M4.9 4.9 6 6M14 14l1.1 1.1M15.1 4.9 14 6M6 14l-1.1 1.1"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <!-- Discreet Optical Cinema Chapter Rail (Desktop Only) -->
-  <nav class="chapter-rail" aria-label="فصول المعرض">
+  <!-- Discreet Side Cinema Chapter Rail (Desktop Only) -->
+  <nav class="chapter-rail" aria-label="فصول العرض">
     <span class="chapter-counter mono ltr-inline" id="chapter-counter" aria-hidden="true">00 / 05</span>
     <a class="chapter-dot is-active" href="#top" data-scene-dot="0" aria-label="البداية"></a>
     <a class="chapter-dot" href="#work-1" data-scene-dot="1" aria-label="العمل الأول"></a>
@@ -89,138 +86,118 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         ACT 0 — OPENING FILM: SPLIT MONOLITH SNAPS SHUT + 4 SATELLITES LOCK
+         ACT 0 — OPENING THEATER: VELVET CURTAINS PART + 4 REEL PILLARS LOCK
          ==================================================================== -->
-    <section class="cinema-track cinema-track--hero" id="track-hero" aria-labelledby="hero-heading">
+    <section class="cinema-track cinema-track--opening" id="track-0" aria-labelledby="open-title-top">
       <div class="cinema-sticky">
-        <div class="act-rig" id="hero-rig">
-          <div class="container hero-grid">
-            <div class="hero-copy">
-              <p class="hero-whisper" id="h-whisper">عبدالله صالح · الرياض</p>
-              <h1 class="hero-title" id="hero-heading">
-                <span class="hero-title__line" id="hero-line-1">أصنع منتجات رقمية</span>
-                <span class="hero-title__line hero-title__soft" id="hero-line-2">تُبقي أثراً.</span>
-              </h1>
-              <p class="hero-desc" id="h-desc">
-                أحوّل الأفكار المتفرقة إلى تطبيقات ومنصات واحدة بسيطة، جميلة، وسهلة الاستخدام.
-              </p>
-              <div class="hero-actions">
-                <a class="btn btn--primary btn--lg" href="#work-1">
-                  <span id="h-cta-1">استعرض الأعمال</span>
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <a class="btn btn--secondary btn--lg" href="#scene-closing" id="h-cta-2">تواصل معي</a>
-              </div>
+        <div class="film-slate" id="slate-0">
+          <div class="open-stage">
+            <!-- Dark Architectural Hall Backdrop -->
+            <div class="open-backdrop" id="open-backdrop">
+              <picture>
+                <source type="image/webp" srcset="assets/v9-opening-md.webp 860w, assets/v9-opening.webp 1344w" sizes="100vw">
+                <img src="assets/v9-opening.jpg" alt="قاعة معمارية من الحجر الأسود الداكن يمر عبرها ضوء ليلي بنفسجي هادئ" width="1344" height="756" fetchpriority="high" decoding="async">
+              </picture>
             </div>
 
-            <!-- Kinetic Hero Assembly Stage -->
-            <div class="hero-assembly" aria-label="عرض تفاعلي للأعمال المختارة">
-              <!-- Central Split Glass & Titanium Monolith -->
-              <div class="hero-monolith">
-                <div class="hero-monolith__viewport">
-                  <div class="hero-half hero-half--left" id="hero-half-left">
-                    <picture>
-                      <source type="image/webp" srcset="assets/v8-hero-md.webp 840w, assets/v8-hero.webp 1344w" sizes="(min-width: 960px) 42vw, 84vw">
-                      <img src="assets/v8-hero.jpg" alt="مجسّم فني من الزجاج الداكن والتيتانيوم المصقول يندمج نصفيه مع حركة التمرير" width="1344" height="756" fetchpriority="high" decoding="async">
-                    </picture>
-                  </div>
-                  <div class="hero-half hero-half--right" id="hero-half-right" aria-hidden="true">
-                    <picture>
-                      <source type="image/webp" srcset="assets/v8-hero-md.webp 840w, assets/v8-hero.webp 1344w" sizes="(min-width: 960px) 42vw, 84vw">
-                      <img src="assets/v8-hero.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
-                    </picture>
-                  </div>
-                  <div class="hero-seam" id="hero-seam" aria-hidden="true"></div>
-                  <div class="assembly-sheen" id="hero-sheen" aria-hidden="true"></div>
-                </div>
-              </div>
+            <!-- Two Massive Velvet-Black Theater Curtain Doors -->
+            <div class="curtain-door curtain-door--left" id="curtain-left" aria-hidden="true"></div>
+            <div class="curtain-door curtain-door--right" id="curtain-right" aria-hidden="true"></div>
 
-              <!-- 4 Orbiting Satellite Works That Glide Inward & Lock Around the Monolith -->
-              <button type="button" class="hero-sat hero-sat--1" data-jump-act="1">
-                <img src="assets/v8-traceo-sm.webp" alt="" width="420" height="236" decoding="async">
-                <span class="hero-sat__tag" id="sat-lbl-1">تدقيق</span>
+            <!-- Monumental Split Typography Parting Top & Bottom -->
+            <div class="open-typography">
+              <h1 class="open-title-top" id="open-title-top">عبدالله صالح</h1>
+              <div class="open-slit-spacer" aria-hidden="true"></div>
+              <p class="open-title-bot" id="open-title-bot">يصنع تجارب تبقى.</p>
+            </div>
+
+            <!-- 4 Tall Reel Pillars Gliding Alternating Top/Bottom Into One Locked Wall -->
+            <div class="reel-assembly" id="reel-assembly">
+              <button type="button" class="reel-pillar" data-jump-act="1">
+                <img src="assets/v9-traceo-md.webp" alt="" width="860" height="484" decoding="async">
+                <span class="reel-pillar__meta">
+                  <span class="reel-pillar__num mono ltr-inline">01</span>
+                  <span class="reel-pillar__name" id="reel-1">تدقيق · Traceo</span>
+                </span>
               </button>
-              <button type="button" class="hero-sat hero-sat--2" data-jump-act="2">
-                <img src="assets/v8-hardware-sm.webp" alt="" width="420" height="236" decoding="async">
-                <span class="hero-sat__tag" id="sat-lbl-2">التحكّم</span>
+              <button type="button" class="reel-pillar" data-jump-act="2">
+                <img src="assets/v9-hardware-md.webp" alt="" width="860" height="484" decoding="async">
+                <span class="reel-pillar__meta">
+                  <span class="reel-pillar__num mono ltr-inline">02</span>
+                  <span class="reel-pillar__name" id="reel-2">التحكّم من جيبك</span>
+                </span>
               </button>
-              <button type="button" class="hero-sat hero-sat--3" data-jump-act="3">
-                <img src="assets/v8-anaa-sm.webp" alt="" width="420" height="236" decoding="async">
-                <span class="hero-sat__tag" id="sat-lbl-3">آناء</span>
+              <button type="button" class="reel-pillar" data-jump-act="3">
+                <img src="assets/v9-anaa-md.webp" alt="" width="860" height="484" decoding="async">
+                <span class="reel-pillar__meta">
+                  <span class="reel-pillar__num mono ltr-inline">03</span>
+                  <span class="reel-pillar__name" id="reel-3">آناء · سكينة يومية</span>
+                </span>
               </button>
-              <button type="button" class="hero-sat hero-sat--4" data-jump-act="4">
-                <img src="assets/v8-odysseus-sm.webp" alt="" width="420" height="236" decoding="async">
-                <span class="hero-sat__tag" id="sat-lbl-4">أوديسيوس</span>
+              <button type="button" class="reel-pillar" data-jump-act="4">
+                <img src="assets/v9-odysseus-md.webp" alt="" width="860" height="484" decoding="async">
+                <span class="reel-pillar__meta">
+                  <span class="reel-pillar__num mono ltr-inline">04</span>
+                  <span class="reel-pillar__name" id="reel-4">أوديسيوس</span>
+                </span>
               </button>
+            </div>
+
+            <!-- Quiet Editorial Bottom Bar -->
+            <div class="open-bottom-bar" id="open-bottom-bar">
+              <p class="open-whisper" id="open-whisper">الرياض · منتجات رقمية وتطبيقات هادئة</p>
+              <span class="open-scroll-cue" id="open-scroll-cue" aria-hidden="true">اسحب للأسفل لفتح الستار ↓</span>
+              <a class="btn btn--plum" href="#work-1" id="open-cta">ابدأ العرض ↓</a>
             </div>
           </div>
-        </div>
-
-        <div class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true">
-          <span class="hero-scroll-cue__bar"></span>
-          <span id="h-scroll">اسحب للأسفل لترى القطع تتركّب معاً</span>
-          <span class="hero-scroll-cue__bar"></span>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         ACT 1 — TRACEO: 4-SLICE VERTICAL SHUTTER ASSEMBLY + CLAMPING BRACKETS
+         ACT 1 — TRACEO: 3 FULL-WIDTH HORIZONTAL CINEMA STRIPS LOCK INTO 100vw
          ==================================================================== -->
     <section class="cinema-track" id="track-1" aria-labelledby="w1-title">
       <div id="work-1" class="sr-only" tabindex="-1">العمل الأول: تدقيق Traceo</div>
       <div class="cinema-sticky">
-        <div class="act-rig" id="rig-1">
-          <div class="container act-grid">
-            <div class="act-copy" id="copy-1">
-              <div class="act-meta">
-                <span class="act-num mono ltr-inline">01</span>
-                <span class="act-kicker" id="w1-label">ذكاء اصطناعي للجودة</span>
-              </div>
-              <h2 class="act-title" id="w1-title">تدقيق · Traceo</h2>
-              <p class="act-story" id="w1-story">
-                منصة ذكية تجمع تفاصيل منتجك وتتحقق من جودته بدقة عالية قبل وصوله للناس — بلا أخطاء مفاجئة.
-              </p>
-              <div class="act-actions">
-                <button type="button" class="btn btn--secondary" data-open-story="traceo">
-                  <span class="story-cta-lbl">اقرأ القصة</span>
-                  <span aria-hidden="true">←</span>
-                </button>
-              </div>
-            </div>
+        <div class="film-slate" id="slate-1">
+          <div class="h-strip h-strip--0">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-traceo-md.webp 860w, assets/v9-traceo.webp 1344w" sizes="100vw">
+              <img src="assets/v9-traceo.webp" alt="شاشة سوداء فائقة النحافة فوق طاولة حجرية داكنة تحت إضاءة ليلية خافتة لمنصة تدقيق" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="h-strip h-strip--1" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-traceo-md.webp 860w, assets/v9-traceo.webp 1344w" sizes="100vw">
+              <img src="assets/v9-traceo.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="h-strip h-strip--2" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-traceo-md.webp 860w, assets/v9-traceo.webp 1344w" sizes="100vw">
+              <img src="assets/v9-traceo.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
 
-            <div class="traceo-stage">
-              <div class="traceo-frame">
-                <div class="traceo-slice traceo-slice--0">
-                  <picture>
-                    <source type="image/webp" srcset="assets/v8-traceo-md.webp 840w, assets/v8-traceo.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                    <img src="assets/v8-traceo.webp" alt="لوح زجاجي داكن لمنصة تدقيق Traceo يعرض خطوط تناغم ضوئية دقيقة" width="1344" height="756" loading="lazy" decoding="async">
-                  </picture>
-                </div>
-                <div class="traceo-slice traceo-slice--1" aria-hidden="true">
-                  <picture>
-                    <source type="image/webp" srcset="assets/v8-traceo-md.webp 840w, assets/v8-traceo.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                    <img src="assets/v8-traceo.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
-                  </picture>
-                </div>
-                <div class="traceo-slice traceo-slice--2" aria-hidden="true">
-                  <picture>
-                    <source type="image/webp" srcset="assets/v8-traceo-md.webp 840w, assets/v8-traceo.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                    <img src="assets/v8-traceo.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
-                  </picture>
-                </div>
-                <div class="traceo-slice traceo-slice--3" aria-hidden="true">
-                  <picture>
-                    <source type="image/webp" srcset="assets/v8-traceo-md.webp 840w, assets/v8-traceo.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                    <img src="assets/v8-traceo.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
-                  </picture>
-                </div>
-                <div class="assembly-sheen" id="traceo-sheen" aria-hidden="true"></div>
-                <span class="vf-bracket vf-bracket--tl" aria-hidden="true"></span>
-                <span class="vf-bracket vf-bracket--tr" aria-hidden="true"></span>
-                <span class="vf-bracket vf-bracket--bl" aria-hidden="true"></span>
-                <span class="vf-bracket vf-bracket--br" aria-hidden="true"></span>
+          <div class="film-grade" aria-hidden="true"></div>
+
+          <div class="cinema-credits" id="credits-1">
+            <div class="cinema-credits__main">
+              <div class="credit-kicker">
+                <span class="credit-num mono ltr-inline">01</span>
+                <span id="w1-label">ذكاء اصطناعي للجودة</span>
               </div>
+              <h2 class="credit-title" id="w1-title">تدقيق · Traceo</h2>
+              <p class="credit-story" id="w1-story">
+                منصة ذكية تتأكد من أن منتجاتك الرقمية تعمل بدقة وموثوقية تامة قبل وصولها للناس — بلا أخطاء مفاجئة.
+              </p>
+            </div>
+            <div class="cinema-credits__action">
+              <button type="button" class="btn btn--line" data-open-story="traceo">
+                <span class="story-cta-lbl">اقرأ القصة</span>
+                <span aria-hidden="true">←</span>
+              </button>
             </div>
           </div>
         </div>
@@ -228,45 +205,57 @@
     </section>
 
     <!-- ====================================================================
-         ACT 2 — HARDWARE: 3D EXPLODED 3-LAYER STACK COMPRESSES & LOCKS SHUT
+         ACT 2 — HARDWARE: 4-CORNER VAULT QUADRANTS LOCK INTO FULL 100vw
          ==================================================================== -->
     <section class="cinema-track" id="track-2" aria-labelledby="w2-title">
       <div id="work-2" class="sr-only" tabindex="-1">العمل الثاني: التحكم من جيبك</div>
       <div class="cinema-sticky">
-        <div class="act-rig" id="rig-2">
-          <div class="container act-grid act-grid--reverse">
-            <div class="hw-stage">
-              <div class="hw-layer hw-layer--base" id="hw-layer-base" aria-hidden="true"></div>
-              <div class="hw-layer hw-layer--mid" id="hw-layer-mid">
-                <picture>
-                  <source type="image/webp" srcset="assets/v8-hardware-md.webp 840w, assets/v8-hardware.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                  <img src="assets/v8-hardware.webp" alt="جهاز مدمج من الألمنيوم الداكن المصقول بجانب هاتف آيفون في إضاءة استوديو بنفسجية عميقة" width="1344" height="756" loading="lazy" decoding="async">
-                </picture>
-                <div class="assembly-sheen" id="hw-sheen" aria-hidden="true"></div>
-              </div>
-              <div class="hw-layer hw-layer--top" id="hw-layer-top" aria-hidden="true">
-                <span class="hw-beacon">
-                  <span class="hw-beacon__dot"></span>
-                  <span id="hw-pill-lbl">متصل · خصوصية كاملة</span>
-                </span>
-              </div>
-            </div>
+        <div class="film-slate" id="slate-2">
+          <div class="vault-axis" aria-hidden="true"></div>
 
-            <div class="act-copy" id="copy-2">
-              <div class="act-meta">
-                <span class="act-num mono ltr-inline">02</span>
-                <span class="act-kicker" id="w2-label">تحكّم ذكي عن بُعد</span>
+          <div class="quad-piece quad-piece--tl">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-hardware-md.webp 860w, assets/v9-hardware.webp 1344w" sizes="100vw">
+              <img src="assets/v9-hardware.webp" alt="مكعب ألمنيوم أسود مطفي بجانب هاتف آيفون أسود فوق حجر داكن بإضاءة بنفسجية ليلية خافتة" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="quad-piece quad-piece--tr" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-hardware-md.webp 860w, assets/v9-hardware.webp 1344w" sizes="100vw">
+              <img src="assets/v9-hardware.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="quad-piece quad-piece--bl" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-hardware-md.webp 860w, assets/v9-hardware.webp 1344w" sizes="100vw">
+              <img src="assets/v9-hardware.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="quad-piece quad-piece--br" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-hardware-md.webp 860w, assets/v9-hardware.webp 1344w" sizes="100vw">
+              <img src="assets/v9-hardware.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+
+          <div class="film-grade" aria-hidden="true"></div>
+
+          <div class="cinema-credits" id="credits-2">
+            <div class="cinema-credits__main">
+              <div class="credit-kicker">
+                <span class="credit-num mono ltr-inline">02</span>
+                <span id="w2-label">تحكّم ذكي عن بُعد</span>
               </div>
-              <h2 class="act-title" id="w2-title">التحكّم من جيبك</h2>
-              <p class="act-story" id="w2-story">
+              <h2 class="credit-title" id="w2-title">التحكّم من جيبك</h2>
+              <p class="credit-story" id="w2-story">
                 تطبيق آيفون يتيح لك متابعة أجهزتك الشخصية والتحكّم بها عن بُعد بخصوصية تامة ومن أي مكان.
               </p>
-              <div class="act-actions">
-                <button type="button" class="btn btn--secondary" data-open-story="pi">
-                  <span class="story-cta-lbl">اقرأ القصة</span>
-                  <span aria-hidden="true">←</span>
-                </button>
-              </div>
+            </div>
+            <div class="cinema-credits__action">
+              <button type="button" class="btn btn--line" data-open-story="pi">
+                <span class="story-cta-lbl">اقرأ القصة</span>
+                <span aria-hidden="true">←</span>
+              </button>
             </div>
           </div>
         </div>
@@ -274,47 +263,39 @@
     </section>
 
     <!-- ====================================================================
-         ACT 3 — ANAA: CINEMA IRIS APERTURE + TWIN WINGS + COUNTER HALO RINGS
+         ACT 3 — ANAA: SCULPTURAL ARCHED PORTAL OPENS TO FULL 100vw
          ==================================================================== -->
     <section class="cinema-track" id="track-3" aria-labelledby="w3-title">
       <div id="work-3" class="sr-only" tabindex="-1">العمل الثالث: آناء</div>
       <div class="cinema-sticky">
-        <div class="act-rig" id="rig-3">
-          <div class="container act-grid">
-            <div class="act-copy" id="copy-3">
-              <div class="act-meta">
-                <span class="act-num mono ltr-inline">03</span>
-                <span class="act-kicker" id="w3-label">تطبيق يومي للآيفون</span>
+        <div class="film-slate" id="slate-3">
+          <div class="portal-frame" id="portal-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-anaa-md.webp 860w, assets/v9-anaa.webp 1344w" sizes="100vw">
+              <img src="assets/v9-anaa.webp" alt="هاتف آيفون أسود يستند بهدوء إلى قوس معماري داكن مع هلال رفيع لتطبيق آناء" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+
+          <div class="portal-shutter portal-shutter--left" id="portal-shutter-l" aria-hidden="true"></div>
+          <div class="portal-shutter portal-shutter--right" id="portal-shutter-r" aria-hidden="true"></div>
+          <div class="film-grade" aria-hidden="true"></div>
+
+          <div class="cinema-credits" id="credits-3">
+            <div class="cinema-credits__main">
+              <div class="credit-kicker">
+                <span class="credit-num mono ltr-inline">03</span>
+                <span id="w3-label">تطبيق يومي للآيفون</span>
               </div>
-              <h2 class="act-title" id="w3-title">آناء · سكينة يومية</h2>
-              <p class="act-story" id="w3-story">
+              <h2 class="credit-title" id="w3-title">آناء · سكينة يومية</h2>
+              <p class="credit-story" id="w3-story">
                 تطبيق أذكار ومواقيت صلاة مصمم بلونين فقط ليكون هادئاً وبسيطاً ويعمل معك في كل وقت بلا إنترنت.
               </p>
-              <div class="act-actions">
-                <button type="button" class="btn btn--secondary" data-open-story="anaa">
-                  <span class="story-cta-lbl">اقرأ القصة</span>
-                  <span aria-hidden="true">←</span>
-                </button>
-              </div>
             </div>
-
-            <div class="anaa-stage">
-              <span class="anaa-wing anaa-wing--left" id="anaa-wing-l" aria-hidden="true"></span>
-              <span class="anaa-wing anaa-wing--right" id="anaa-wing-r" aria-hidden="true"></span>
-
-              <svg class="anaa-ring" id="anaa-ring-outer" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-                <circle cx="120" cy="120" r="112" stroke="currentColor" stroke-width="0.9" stroke-dasharray="48 16 14 16" opacity="0.48"/>
-              </svg>
-              <svg class="anaa-ring anaa-ring--inner" id="anaa-ring-inner" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-                <circle cx="120" cy="120" r="108" stroke="currentColor" stroke-width="0.8" stroke-dasharray="24 22" opacity="0.36"/>
-              </svg>
-
-              <div class="anaa-iris" id="anaa-iris">
-                <picture>
-                  <source type="image/webp" srcset="assets/v8-anaa-md.webp 840w, assets/v8-anaa.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                  <img src="assets/v8-anaa.webp" alt="هاتف آيفون بلون التيتانيوم الداكن يعرض هلالاً ضوئياً هادئاً لتطبيق آناء" width="1344" height="756" loading="lazy" decoding="async">
-                </picture>
-              </div>
+            <div class="cinema-credits__action">
+              <button type="button" class="btn btn--line" data-open-story="anaa">
+                <span class="story-cta-lbl">اقرأ القصة</span>
+                <span aria-hidden="true">←</span>
+              </button>
             </div>
           </div>
         </div>
@@ -322,47 +303,61 @@
     </section>
 
     <!-- ====================================================================
-         ACT 4 — ODYSSEUS: SPLIT CRYSTAL & CONVERGING HORIZON BEAMS
+         ACT 4 — ODYSSEUS: 5 VERTICAL ARCHITECTURAL WAVE PANELS ALIGN
          ==================================================================== -->
     <section class="cinema-track" id="track-4" aria-labelledby="w4-title">
       <div id="work-4" class="sr-only" tabindex="-1">العمل الرابع: أوديسيوس</div>
       <div class="cinema-sticky">
-        <div class="act-rig" id="rig-4">
-          <div class="container act-grid act-grid--reverse">
-            <div class="ody-stage" id="ody-stage">
-              <div class="ody-piece ody-piece--top" id="ody-top">
-                <picture>
-                  <source type="image/webp" srcset="assets/v8-odysseus-md.webp 840w, assets/v8-odysseus.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                  <img src="assets/v8-odysseus.webp" alt="منشور كريستالي بنفسجي داكن يطفو فوق خط أفق ضوئي بنفسجي يمثل مساحة أوديسيوس الخاصة" width="1344" height="756" loading="lazy" decoding="async">
-                </picture>
-              </div>
-              <div class="ody-piece ody-piece--bottom" id="ody-bottom" aria-hidden="true">
-                <picture>
-                  <source type="image/webp" srcset="assets/v8-odysseus-md.webp 840w, assets/v8-odysseus.webp 1344w" sizes="(min-width: 960px) 56vw, 92vw">
-                  <img src="assets/v8-odysseus.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
-                </picture>
-              </div>
-              <div class="ody-horizon-wrap" aria-hidden="true">
-                <span class="ody-beam ody-beam--left" id="ody-beam-l"></span>
-                <span class="ody-beam ody-beam--right" id="ody-beam-r"></span>
-              </div>
-            </div>
+        <div class="film-slate" id="slate-4">
+          <div class="v-panel v-panel--0">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-odysseus-md.webp 860w, assets/v9-odysseus.webp 1344w" sizes="100vw">
+              <img src="assets/v9-odysseus.webp" alt="مكتب حجري داكن هادئ يطل على أفق ليلي صامت يعكس مساحة أوديسيوس الخاصة" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="v-panel v-panel--1" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-odysseus-md.webp 860w, assets/v9-odysseus.webp 1344w" sizes="100vw">
+              <img src="assets/v9-odysseus.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="v-panel v-panel--2" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-odysseus-md.webp 860w, assets/v9-odysseus.webp 1344w" sizes="100vw">
+              <img src="assets/v9-odysseus.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="v-panel v-panel--3" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-odysseus-md.webp 860w, assets/v9-odysseus.webp 1344w" sizes="100vw">
+              <img src="assets/v9-odysseus.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="v-panel v-panel--4" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="assets/v9-odysseus-md.webp 860w, assets/v9-odysseus.webp 1344w" sizes="100vw">
+              <img src="assets/v9-odysseus.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
 
-            <div class="act-copy" id="copy-4">
-              <div class="act-meta">
-                <span class="act-num mono ltr-inline">04</span>
-                <span class="act-kicker" id="w4-label">مساعد شخصي خاص</span>
+          <div class="film-grade" aria-hidden="true"></div>
+
+          <div class="cinema-credits" id="credits-4">
+            <div class="cinema-credits__main">
+              <div class="credit-kicker">
+                <span class="credit-num mono ltr-inline">04</span>
+                <span id="w4-label">مساعد شخصي خاص</span>
               </div>
-              <h2 class="act-title" id="w4-title">أوديسيوس · مساحتك الخاصة</h2>
-              <p class="act-story" id="w4-story">
+              <h2 class="credit-title" id="w4-title">أوديسيوس · مساحتك الخاصة</h2>
+              <p class="credit-story" id="w4-story">
                 مساحة عمل ذكية تجمع مهامك وملاحظاتك ومواعيدك مع مساعد شخصي يحفظ خصوصيتك بالكامل.
               </p>
-              <div class="act-actions">
-                <button type="button" class="btn btn--secondary" data-open-story="odysseus">
-                  <span class="story-cta-lbl">اقرأ القصة</span>
-                  <span aria-hidden="true">←</span>
-                </button>
-              </div>
+            </div>
+            <div class="cinema-credits__action">
+              <button type="button" class="btn btn--line" data-open-story="odysseus">
+                <span class="story-cta-lbl">اقرأ القصة</span>
+                <span aria-hidden="true">←</span>
+              </button>
             </div>
           </div>
         </div>
@@ -370,88 +365,93 @@
     </section>
 
     <!-- ====================================================================
-         ACT 5 — GRAND FINALE: 4-FRAME FILMSTRIP CONVERGENCE + DIRECT CONTACT
+         ACT 5 — GRAND FINALE: FULL-WIDTH SWISS-NOCTURNE INDEX & CONTACT
          ==================================================================== -->
-    <section class="finale-section" id="track-finale" aria-labelledby="closing-heading">
+    <section class="finale-band" id="track-5" aria-labelledby="closing-heading">
       <div id="scene-closing" class="sr-only" tabindex="-1">تواصل مباشر</div>
-      <div class="container">
-        <!-- 4 Assembled Works Descend Together Into One Director's Filmstrip -->
-        <div class="finale-filmstrip" aria-label="ملخص الأعمال المختارة">
-          <button type="button" class="finale-tile" data-open-story="traceo">
-            <img src="assets/v8-traceo-sm.webp" alt="" width="420" height="236" loading="lazy" decoding="async">
-            <span class="finale-tile__caption" id="ft-1">01 · تدقيق</span>
+      <div class="finale-inner">
+        <!-- 4 Descending Index Pillars Locking Level Side-by-Side -->
+        <div class="finale-pillars" aria-label="فهرس الأعمال المختارة">
+          <button type="button" class="finale-pillar" data-open-story="traceo">
+            <img src="assets/v9-traceo-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <span class="finale-pillar__cap" id="fp-1">01 · تدقيق</span>
           </button>
-          <button type="button" class="finale-tile" data-open-story="pi">
-            <img src="assets/v8-hardware-sm.webp" alt="" width="420" height="236" loading="lazy" decoding="async">
-            <span class="finale-tile__caption" id="ft-2">02 · التحكّم من جيبك</span>
+          <button type="button" class="finale-pillar" data-open-story="pi">
+            <img src="assets/v9-hardware-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <span class="finale-pillar__cap" id="fp-2">02 · التحكّم من جيبك</span>
           </button>
-          <button type="button" class="finale-tile" data-open-story="anaa">
-            <img src="assets/v8-anaa-sm.webp" alt="" width="420" height="236" loading="lazy" decoding="async">
-            <span class="finale-tile__caption" id="ft-3">03 · آناء</span>
+          <button type="button" class="finale-pillar" data-open-story="anaa">
+            <img src="assets/v9-anaa-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <span class="finale-pillar__cap" id="fp-3">03 · آناء</span>
           </button>
-          <button type="button" class="finale-tile" data-open-story="odysseus">
-            <img src="assets/v8-odysseus-sm.webp" alt="" width="420" height="236" loading="lazy" decoding="async">
-            <span class="finale-tile__caption" id="ft-4">04 · أوديسيوس</span>
+          <button type="button" class="finale-pillar" data-open-story="odysseus">
+            <img src="assets/v9-odysseus-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <span class="finale-pillar__cap" id="fp-4">04 · أوديسيوس</span>
           </button>
         </div>
 
-        <div class="finale-card" id="finale-card">
-          <p class="finale-kicker" id="c-label">تواصل مباشر</p>
-          <h2 class="finale-heading" id="closing-heading">لنبني فكرتك القادمة.</h2>
-          <p class="finale-lead" id="c-lead">
-            إذا كانت لديك فكرة أو منتج تريد تحويله إلى تجربة حقيقية بسيطة ومتقنة — يسعدني الحديث معك.
-          </p>
-
-          <div class="closing-email-row">
-            <a class="btn btn--primary btn--lg closing-email-btn ltr-inline" href="mailto:alwadayi.abdullah@gmail.com">
-              alwadayi.abdullah@gmail.com
-            </a>
-            <button type="button" class="btn btn--secondary btn--lg" id="copy-email-btn" data-copy="alwadayi.abdullah@gmail.com">
-              نسخ البريد
-            </button>
-            <button type="button" class="btn btn--ghost btn--lg" id="toggle-msg-btn" aria-expanded="false" aria-controls="quick-msg-form">
-              أرسل رسالة
-            </button>
+        <!-- Asymmetric Full-Width Editorial Contact Sanctuary -->
+        <div class="finale-contact-grid">
+          <div>
+            <p class="finale-kicker" id="c-label">تواصل مباشر</p>
+            <h2 class="finale-heading" id="closing-heading">لنبني فكرتك القادمة.</h2>
+            <p class="finale-lead" id="c-lead">
+              إذا كانت لديك فكرة أو منتج تريد تحويله إلى تجربة حقيقية بسيطة ومتقنة — يسعدني الحديث معك.
+            </p>
           </div>
 
-          <form class="quick-msg-form" id="quick-msg-form" novalidate hidden>
-            <div class="form-grid">
-              <div class="field">
-                <label class="field__label" for="c-name" id="lbl-name">الاسم</label>
-                <input class="input" id="c-name" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم" required>
-                <span class="field__err" id="c-name-err" role="alert"></span>
-              </div>
-              <div class="field">
-                <label class="field__label" for="c-email" id="lbl-email">البريد الإلكتروني</label>
-                <input class="input ltr-inline" id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
-                <span class="field__err" id="c-email-err" role="alert"></span>
-              </div>
-            </div>
-            <div class="field">
-              <label class="field__label" for="c-msg" id="lbl-msg">رسالتك</label>
-              <textarea class="input" id="c-msg" name="message" placeholder="أخبرني باختصار عن فكرتك..." required></textarea>
-              <span class="field__err" id="c-msg-err" role="alert"></span>
-            </div>
-            <div id="msg-feedback" aria-live="polite"></div>
-            <div>
-              <button type="submit" class="btn btn--primary" id="msg-submit">
-                <span id="lbl-send">إرسال الرسالة</span>
+          <div class="finale-actions-col">
+            <div class="closing-email-row">
+              <a class="btn btn--plum closing-email-btn ltr-inline" href="mailto:alwadayi.abdullah@gmail.com">
+                alwadayi.abdullah@gmail.com
+              </a>
+              <button type="button" class="btn btn--ghost" id="copy-email-btn" data-copy="alwadayi.abdullah@gmail.com">
+                نسخ البريد
+              </button>
+              <button type="button" class="btn btn--ghost" id="toggle-msg-btn" aria-expanded="false" aria-controls="quick-msg-form">
+                أرسل رسالة
               </button>
             </div>
-          </form>
 
-          <div class="social-row">
-            <a class="social-link" href="https://github.com/Abo5" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="social-link" href="https://www.linkedin.com/in/abdullahaljameel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="social-link ltr-inline" href="https://x.com/xxabo7d_s" target="_blank" rel="noopener noreferrer">X (@xxabo7d_s)</a>
-            <a class="social-link" href="https://dribbble.com/A88" target="_blank" rel="noopener noreferrer">Dribbble</a>
-          </div>
+            <form class="quick-msg-form" id="quick-msg-form" novalidate hidden>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field__label" for="c-name" id="lbl-name">الاسم</label>
+                  <input class="input" id="c-name" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم" required>
+                  <span class="field__err" id="c-name-err" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="c-email" id="lbl-email">البريد الإلكتروني</label>
+                  <input class="input ltr-inline" id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+                  <span class="field__err" id="c-email-err" role="alert"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="c-msg" id="lbl-msg">رسالتك</label>
+                <textarea class="input" id="c-msg" name="message" placeholder="أخبرني باختصار عن فكرتك..." required></textarea>
+                <span class="field__err" id="c-msg-err" role="alert"></span>
+              </div>
+              <div id="msg-feedback" aria-live="polite"></div>
+              <div>
+                <button type="submit" class="btn btn--plum" id="msg-submit">
+                  <span id="lbl-send">إرسال الرسالة</span>
+                </button>
+              </div>
+            </form>
 
-          <div class="finale-archive-wrap">
-            <button type="button" class="btn btn--ghost" id="open-all-works">
-              <span id="lbl-all-works">استعراض كل الأعمال (47)</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+            <div class="social-row">
+              <a class="social-link" href="https://github.com/Abo5" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="social-link" href="https://www.linkedin.com/in/abdullahaljameel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="social-link ltr-inline" href="https://x.com/xxabo7d_s" target="_blank" rel="noopener noreferrer">X (@xxabo7d_s)</a>
+              <a class="social-link" href="https://dribbble.com/A88" target="_blank" rel="noopener noreferrer">Dribbble</a>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn--ghost" id="open-all-works">
+                <span id="lbl-all-works">استعراض الأرشيف الكامل (47)</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -477,7 +477,7 @@
     </div>
     <div class="story-sheet__body" id="sheet-body"></div>
     <div class="story-sheet__foot">
-      <a class="btn btn--primary" id="sheet-link" href="https://github.com/Abo5" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--plum" id="sheet-link" href="https://github.com/Abo5" target="_blank" rel="noopener noreferrer">
         <span id="sheet-link-lbl">مشاهدة المشروع على GitHub ↗</span>
       </a>
     </div>

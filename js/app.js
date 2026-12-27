@@ -1,17 +1,16 @@
 /* ==========================================================================
-   ABO5 KINETIC MONOLITH (v7) — APPLICATION CONTROLLER
-   Wires 3D Kinetic Stage, Reversible Scroll-Assembly Engine, Bilingual AR/EN,
-   Dark/Alabaster Light Themes, Story Sheet, 47-Work Archive & Direct Contact.
+   ABO5 NOCTURNE CINEMA (v9) — APPLICATION CONTROLLER
+   Wires Full-Bleed Reversible Assembly Engine, Bilingual AR/EN, Dark/Light,
+   Story Sheet, 47-Work Archive Drawer, and Direct Contact.
    ========================================================================== */
 
 import { PROFILE, REPOSITORIES } from "./data.js";
-import { createKineticStage3D } from "./kinetic-stage-3d.js";
-import { initKineticCinema } from "./kinetic-cinema.js";
+import { initNocturneCinema } from "./nocturne-cinema.js";
 
 const STORIES = {
   traceo: {
     url: "https://github.com/Abo5/traceo",
-    img: "assets/v8-traceo.webp",
+    img: "assets/v9-traceo.webp",
     ar: {
       kicker: "ذكاء اصطناعي للجودة",
       title: "تدقيق · Traceo",
@@ -35,7 +34,7 @@ const STORIES = {
   },
   pi: {
     url: "https://github.com/Abo5/raspberry-pi-monitor",
-    img: "assets/v8-hardware.webp",
+    img: "assets/v9-hardware.webp",
     ar: {
       kicker: "تحكّم ذكي عن بُعد",
       title: "التحكّم من جيبك",
@@ -59,7 +58,7 @@ const STORIES = {
   },
   anaa: {
     url: "https://github.com/Abo5/Anaa-app",
-    img: "assets/v8-anaa.webp",
+    img: "assets/v9-anaa.webp",
     ar: {
       kicker: "تطبيق يومي للآيفون",
       title: "آناء · سكينة يومية",
@@ -83,7 +82,7 @@ const STORIES = {
   },
   odysseus: {
     url: "https://github.com/Abo5/odysseus-go",
-    img: "assets/v8-odysseus.webp",
+    img: "assets/v9-odysseus.webp",
     ar: {
       kicker: "مساعد شخصي خاص",
       title: "أوديسيوس · مساحتك الخاصة",
@@ -109,30 +108,27 @@ const STORIES = {
 
 const COPY = {
   ar: {
-    title: "عبدالله صالح (Abo5) — أصنع منتجات رقمية تُبقي أثراً",
+    title: "عبدالله صالح (Abo5) — يصنع تجارب تبقى",
     skip: "انتقل إلى المحتوى الرئيسي",
     brand: "عبدالله صالح",
     navWorks: "الأعمال",
     navContact: "تواصل",
     themeToLight: "التبديل إلى الوضع الفاتح",
     themeToDark: "التبديل إلى الوضع الداكن",
-    hWhisper: "عبدالله صالح · الرياض",
-    hLine1: "أصنع منتجات رقمية",
-    hLine2: "تُبقي أثراً.",
-    hDesc: "أحوّل الأفكار المتفرقة إلى تطبيقات ومنصات واحدة بسيطة، جميلة، وسهلة الاستخدام.",
-    hCta1: "استعرض الأعمال",
-    hCta2: "تواصل معي",
-    hScroll: "اسحب للأسفل لترى القطع تتركّب معاً",
-    sats: ["تدقيق", "التحكّم", "آناء", "أوديسيوس"],
-    hwPill: "متصل · خصوصية كاملة",
+    openTop: "عبدالله صالح",
+    openBot: "يصنع تجارب تبقى.",
+    openWhisper: "الرياض · منتجات رقمية وتطبيقات هادئة",
+    openScroll: "اسحب للأسفل لفتح الستار ↓",
+    openCta: "ابدأ العرض ↓",
+    reels: ["تدقيق · Traceo", "التحكّم من جيبك", "آناء · سكينة يومية", "أوديسيوس"],
     storyCta: "اقرأ القصة",
     w: [
-      { label: "ذكاء اصطناعي للجودة", title: "تدقيق · Traceo", story: "منصة ذكية تجمع تفاصيل منتجك وتتحقق من جودته بدقة عالية قبل وصوله للناس — بلا أخطاء مفاجئة." },
+      { label: "ذكاء اصطناعي للجودة", title: "تدقيق · Traceo", story: "منصة ذكية تتأكد من أن منتجاتك الرقمية تعمل بدقة وموثوقية تامة قبل وصولها للناس — بلا أخطاء مفاجئة." },
       { label: "تحكّم ذكي عن بُعد", title: "التحكّم من جيبك", story: "تطبيق آيفون يتيح لك متابعة أجهزتك الشخصية والتحكّم بها عن بُعد بخصوصية تامة ومن أي مكان." },
       { label: "تطبيق يومي للآيفون", title: "آناء · سكينة يومية", story: "تطبيق أذكار ومواقيت صلاة مصمم بلونين فقط ليكون هادئاً وبسيطاً ويعمل معك في كل وقت بلا إنترنت." },
       { label: "مساعد شخصي خاص", title: "أوديسيوس · مساحتك الخاصة", story: "مساحة عمل ذكية تجمع مهامك وملاحظاتك ومواعيدك مع مساعد شخصي يحفظ خصوصيتك بالكامل." }
     ],
-    filmstrip: ["01 · تدقيق", "02 · التحكّم من جيبك", "03 · آناء", "04 · أوديسيوس"],
+    pillars: ["01 · تدقيق", "02 · التحكّم من جيبك", "03 · آناء", "04 · أوديسيوس"],
     cLabel: "تواصل مباشر",
     cHeading: "لنبني فكرتك القادمة.",
     cLead: "إذا كانت لديك فكرة أو منتج تريد تحويله إلى تجربة حقيقية بسيطة ومتقنة — يسعدني الحديث معك.",
@@ -144,7 +140,7 @@ const COPY = {
     lblMsg: "رسالتك",
     phMsg: "أخبرني باختصار عن فكرتك...",
     lblSend: "إرسال الرسالة",
-    allWorks: "استعراض كل الأعمال (47)",
+    allWorks: "استعراض الأرشيف الكامل (47)",
     footCopy: "عبدالله صالح · الرياض",
     footTop: "العودة للبداية ↑",
     sheetLink: "مشاهدة المشروع على GitHub ↗",
@@ -160,30 +156,27 @@ const COPY = {
     sentOk: "تم تجهيز رسالتك وفتح تطبيق البريد — يمكنك أيضاً نسخ البريد مباشرة."
   },
   en: {
-    title: "Abdullah Saleh (Abo5) — Crafting Digital Products That Last",
+    title: "Abdullah Saleh (Abo5) — Crafting Experiences That Last",
     skip: "Skip to main content",
     brand: "Abdullah Saleh",
     navWorks: "Selected Work",
     navContact: "Contact",
     themeToLight: "Switch to Light Mode",
     themeToDark: "Switch to Dark Mode",
-    hWhisper: "Abdullah Saleh · Riyadh",
-    hLine1: "Crafting digital products",
-    hLine2: "that last.",
-    hDesc: "Bringing scattered ideas together into calm, unified, and effortless apps and platforms built for real people.",
-    hCta1: "Explore Work",
-    hCta2: "Get in Touch",
-    hScroll: "Scroll down to watch the pieces assemble",
-    sats: ["Traceo", "Control", "Anaa", "Odysseus"],
-    hwPill: "Connected · End-to-End Private",
+    openTop: "Abdullah Saleh",
+    openBot: "Crafting experiences that last.",
+    openWhisper: "Riyadh · Calm digital products & apps",
+    openScroll: "Scroll down to part the curtains ↓",
+    openCta: "Enter Showcase ↓",
+    reels: ["Traceo", "Control From Your Pocket", "Anaa · Daily Stillness", "Odysseus"],
     storyCta: "Read the story",
     w: [
-      { label: "Intelligent Quality", title: "Traceo", story: "An intelligent platform that brings product details together and verifies reliability before reaching people." },
+      { label: "Intelligent Quality", title: "Traceo", story: "An intelligent platform that ensures digital products work reliably before reaching people—calmly and accurately." },
       { label: "Private Remote Control", title: "Control From Your Pocket", story: "A private iPhone companion that lets you check on and control your personal devices from anywhere." },
       { label: "Daily iPhone Companion", title: "Anaa · Daily Stillness", story: "A monochrome prayer and adhkar app crafted in two quiet tones—working everywhere without internet." },
       { label: "Private Personal Workspace", title: "Odysseus", story: "A smart workspace uniting your tasks, notes, and schedule with a personal assistant that respects your privacy." }
     ],
-    filmstrip: ["01 · Traceo", "02 · Pocket Control", "03 · Anaa", "04 · Odysseus"],
+    pillars: ["01 · Traceo", "02 · Pocket Control", "03 · Anaa", "04 · Odysseus"],
     cLabel: "Direct Contact",
     cHeading: "Let's build your next idea.",
     cLead: "Have an idea or product you want to turn into a simple, memorable experience? I'd love to hear from you.",
@@ -195,7 +188,7 @@ const COPY = {
     lblMsg: "Message",
     phMsg: "Tell me briefly about your idea...",
     lblSend: "Send Message",
-    allWorks: "Browse All Works (47)",
+    allWorks: "Browse Complete Archive (47)",
     footCopy: "Abdullah Saleh · Riyadh",
     footTop: "Back to top ↑",
     sheetLink: "View Project on GitHub ↗",
@@ -218,7 +211,6 @@ const ICONS = {
 };
 
 const state = { lang: "ar", theme: "dark", activeSheet: null, lastFocus: null };
-let stage3d = null;
 let cinema = null;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -258,7 +250,6 @@ function applyTheme(theme) {
     btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
     btn.setAttribute("aria-label", isDark ? c().themeToLight : c().themeToDark);
   }
-  stage3d?.setTheme(state.theme === "light");
 }
 
 function applyLanguage(lang, announce = false) {
@@ -269,7 +260,7 @@ function applyLanguage(lang, announce = false) {
 
   const d = c();
   document.title = d.title;
-  $$(".lang-switch__btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  $$(".lang-toggle__btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
   applyTheme(state.theme);
 
   const set = (id, txt) => { const el = $(`#${id}`); if (el) el.textContent = txt; };
@@ -277,16 +268,13 @@ function applyLanguage(lang, announce = false) {
   set("brand-name", d.brand);
   set("nav-works", d.navWorks);
   set("nav-contact", d.navContact);
-  set("h-whisper", d.hWhisper);
-  set("hero-line-1", d.hLine1);
-  set("hero-line-2", d.hLine2);
-  set("h-desc", d.hDesc);
-  set("h-cta-1", d.hCta1);
-  set("h-cta-2", d.hCta2);
-  set("h-scroll", d.hScroll);
-  set("hw-pill-lbl", d.hwPill);
-  d.sats.forEach((lbl, i) => set(`sat-lbl-${i + 1}`, lbl));
-  d.filmstrip.forEach((lbl, i) => set(`ft-${i + 1}`, lbl));
+  set("open-title-top", d.openTop);
+  set("open-title-bot", d.openBot);
+  set("open-whisper", d.openWhisper);
+  set("open-scroll-cue", d.openScroll);
+  set("open-cta", d.openCta);
+  d.reels.forEach((lbl, i) => set(`reel-${i + 1}`, lbl));
+  d.pillars.forEach((lbl, i) => set(`fp-${i + 1}`, lbl));
   $$(".story-cta-lbl").forEach((el) => { el.textContent = d.storyCta; });
 
   d.w.forEach((item, i) => {
@@ -318,7 +306,6 @@ function applyLanguage(lang, announce = false) {
   if (announce) showToast(d.langToast);
 }
 
-/* ---- Clean Human Story Sheet & Optional 47-Work Archive Drawer ---- */
 function openSheet(triggerEl) {
   state.lastFocus = triggerEl || document.activeElement;
   $("#story-sheet").classList.add("is-open");
@@ -349,7 +336,7 @@ function renderStorySheet(id) {
   $("#sheet-link").href = st.url;
   $("#sheet-link-lbl").textContent = c().sheetLink;
   $("#sheet-body").innerHTML = `
-    <div style="border-radius:18px;overflow:hidden;border:1px solid var(--border-default);background:#030304">
+    <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border-default);background:#020104">
       <img src="${esc(st.img)}" alt="${esc(copy.title)}" width="1344" height="756" style="width:100%;height:auto">
     </div>
     <p style="font-size:1.02rem;line-height:1.85;color:var(--text-primary);margin:0">${esc(copy.summary)}</p>
@@ -451,13 +438,12 @@ function init() {
   } catch {}
   state.theme = savedTheme;
 
-  stage3d = createKineticStage3D($("#kinetic-stage-3d"));
-  cinema = initKineticCinema({ onScrollNorm: (n) => stage3d?.setScroll(n) });
+  cinema = initNocturneCinema();
 
   applyLanguage(savedLang, false);
   initQuickMessage();
 
-  $$(".lang-switch__btn").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true); }));
+  $$(".lang-toggle__btn").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true); }));
   $("#theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
   $("#sheet-close")?.addEventListener("click", closeSheet);
   $("#drawer-backdrop")?.addEventListener("click", closeSheet);
