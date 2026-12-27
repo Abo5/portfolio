@@ -8,8 +8,8 @@ export const PROFILE = {
   username: "Abo5",
   email: "alwadayi.abdullah@gmail.com",
   github: "https://github.com/Abo5",
-  linkedin: "https://www.linkedin.com/in/abdullah-saleh-424bb9307/",
-  x: "https://x.com/xxAbo7d_s",
+  linkedin: "https://www.linkedin.com/in/abdullahaljameel/",
+  x: "https://x.com/xxabo7d_s",
   dribbble: "https://dribbble.com/A88",
   totals: {
     allRepos: 134,
