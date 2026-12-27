@@ -11,7 +11,7 @@ import { initKineticCinema } from "./kinetic-cinema.js";
 const STORIES = {
   traceo: {
     url: "https://github.com/Abo5/traceo",
-    img: "assets/v7-traceo.webp",
+    img: "assets/v8-traceo.webp",
     ar: {
       kicker: "ذكاء اصطناعي للجودة",
       title: "تدقيق · Traceo",
@@ -35,7 +35,7 @@ const STORIES = {
   },
   pi: {
     url: "https://github.com/Abo5/raspberry-pi-monitor",
-    img: "assets/v7-hardware.webp",
+    img: "assets/v8-hardware.webp",
     ar: {
       kicker: "تحكّم ذكي عن بُعد",
       title: "التحكّم من جيبك",
@@ -59,7 +59,7 @@ const STORIES = {
   },
   anaa: {
     url: "https://github.com/Abo5/Anaa-app",
-    img: "assets/v7-anaa.webp",
+    img: "assets/v8-anaa.webp",
     ar: {
       kicker: "تطبيق يومي للآيفون",
       title: "آناء · سكينة يومية",
@@ -83,7 +83,7 @@ const STORIES = {
   },
   odysseus: {
     url: "https://github.com/Abo5/odysseus-go",
-    img: "assets/v7-odysseus.webp",
+    img: "assets/v8-odysseus.webp",
     ar: {
       kicker: "مساعد شخصي خاص",
       title: "أوديسيوس · مساحتك الخاصة",

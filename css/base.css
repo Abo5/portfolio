@@ -126,8 +126,9 @@ a {
   top: 0;
   inset-inline-start: 0;
   width: 100%;
-  height: 2px;
-  background: var(--accent);
+  height: 2.5px;
+  background: linear-gradient(90deg, #5B21B6, #A855F7, #D8B4FE);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.72);
   transform-origin: start center;
   transform: scaleX(0);
   z-index: 95;

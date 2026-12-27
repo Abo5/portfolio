@@ -1,56 +1,53 @@
 /* ==========================================================================
-   ABO5 KINETIC MONOLITH (v7) — 3D ARCHITECTURAL SCULPTURE & STUDIO LIGHT
-   Lightweight HiDPI 3D procedural sculpture & volumetric studio light canvas.
-   - 6 precision beveled 3D shards start exploded at scroll = 0
-   - Assemble & lock into a tight monolithic core as you scroll down
-   - Travel smoothly down an S-curve across all Acts with shifting key-light
-   - 100% deterministic reverse when scrolling back up (0ms TBT, auto-idle)
+   ABO5 ULTRAVIOLET MONOLITH (v8) — 3D ARCHITECTURAL SCULPTURE & VIOLET LIGHT
+   Deep royal purple & obsidian velvet studio spotlight + 6 cut-amethyst 3D
+   shards & 3 gyroscopic rings that explode, lock together, travel down an
+   S-curve, and reverse 100% deterministically on scroll up (0ms TBT).
    ========================================================================== */
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const lerp = (a, b, t) => a + (b - a) * t;
-const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
 const easeInOutQuart = (t) => {
   const x = clamp01(t);
   return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
 };
 
-// 6 sculptural 3D architectural shard templates arranged around origin
+// 6 sculptural 3D architectural amethyst-obsidian shards arranged around origin
 const SHARDS = [
-  { ax: 0, ay: -1, az: 0.25, rx: 0.4, ry: 0.2, dir: [-1.15, -0.88, -0.45], size: 46 },
-  { ax: 0.9, ay: -0.45, az: -0.2, rx: -0.3, ry: 0.5, dir: [1.22, -0.68, 0.35], size: 40 },
-  { ax: 0.85, ay: 0.52, az: 0.3, rx: 0.25, ry: -0.4, dir: [1.18, 0.78, -0.30], size: 44 },
-  { ax: 0, ay: 1, az: -0.25, rx: -0.45, ry: 0.15, dir: [0.22, 1.15, 0.40], size: 42 },
-  { ax: -0.88, ay: 0.48, az: -0.2, rx: 0.35, ry: 0.35, dir: [-1.22, 0.72, 0.38], size: 44 },
-  { ax: -0.86, ay: -0.5, az: 0.22, rx: -0.2, ry: -0.45, dir: [-1.18, -0.62, -0.35], size: 38 }
+  { ax: 0, ay: -1, az: 0.25, rx: 0.4, ry: 0.2, dir: [-1.18, -0.90, -0.45], size: 50 },
+  { ax: 0.9, ay: -0.45, az: -0.2, rx: -0.3, ry: 0.5, dir: [1.24, -0.70, 0.35], size: 44 },
+  { ax: 0.85, ay: 0.52, az: 0.3, rx: 0.25, ry: -0.4, dir: [1.20, 0.80, -0.30], size: 48 },
+  { ax: 0, ay: 1, az: -0.25, rx: -0.45, ry: 0.15, dir: [0.22, 1.18, 0.40], size: 46 },
+  { ax: -0.88, ay: 0.48, az: -0.2, rx: 0.35, ry: 0.35, dir: [-1.24, 0.74, 0.38], size: 48 },
+  { ax: -0.86, ay: -0.5, az: 0.22, rx: -0.2, ry: -0.45, dir: [-1.20, -0.64, -0.35], size: 42 }
 ];
 
-// Deterministic warm cinema dust motes (whisper-subtle depth cue)
-const MOTES = Array.from({ length: 26 }, (_, i) => ({
+// Deterministic luminous amethyst dust motes (camera-dolly depth parallax)
+const MOTES = Array.from({ length: 30 }, (_, i) => ({
   x: ((i * 73.13 + 17) % 100) / 100,
   y: ((i * 41.79 + 31) % 100) / 100,
   depth: 0.35 + ((i * 19) % 10) * 0.09,
-  r: 0.7 + ((i * 11) % 5) * 0.32,
+  r: 0.8 + ((i * 11) % 5) * 0.35,
   phase: i * 1.13
 }));
 
-// Act studio lighting moods (RGB warm champagne -> cool silver -> bronze -> ivory -> gold)
+// Bold Royal Purple & Deep Ultraviolet Cinema Moods across the 6 Acts
 const DARK_MOODS = [
-  [216, 195, 165], // Act 0 Hero — Champagne Titanium
-  [188, 204, 224], // Act 1 Traceo — Precision Silver
-  [212, 168, 128], // Act 2 Hardware — Warm Machined Bronze
-  [224, 218, 204], // Act 3 Anaa — Serene Moonlight Ivory
-  [226, 194, 144], // Act 4 Odysseus — Horizon Gold
-  [216, 195, 165]  // Act 5 Finale — Champagne Pearl
+  [147, 51, 234],  // Act 0 Hero — Imperial Royal Violet
+  [124, 58, 237],  // Act 1 Traceo — Electric Deep Indigo-Violet
+  [139, 92, 246],  // Act 2 Hardware — Machined Ultraviolet
+  [168, 85, 247],  // Act 3 Anaa — Luminous Royal Amethyst
+  [126, 34, 206],  // Act 4 Odysseus — Deep Imperial Plum-Purple
+  [147, 51, 234]   // Act 5 Finale — Crown Violet
 ];
 
 const LIGHT_MOODS = [
-  [139, 107, 67],
-  [92, 110, 134],
-  [146, 98, 56],
-  [114, 104, 88],
-  [152, 112, 54],
-  [139, 107, 67]
+  [109, 40, 217],
+  [91, 33, 182],
+  [124, 58, 237],
+  [107, 33, 168],
+  [88, 28, 135],
+  [109, 40, 217]
 ];
 
 function sampleMood(palette, norm) {
@@ -67,18 +64,15 @@ function sampleMood(palette, norm) {
 }
 
 function rotate3D(x, y, z, rx, ry, rz) {
-  // X rotation
   const cx = Math.cos(rx), sx = Math.sin(rx);
-  let y1 = y * cx - z * sx;
-  let z1 = y * sx + z * cx;
-  // Y rotation
+  const y1 = y * cx - z * sx;
+  const z1 = y * sx + z * cx;
   const cy = Math.cos(ry), sy = Math.sin(ry);
-  let x2 = x * cy + z1 * sy;
-  let z2 = -x * sy + z1 * cy;
-  // Z rotation
+  const x2 = x * cy + z1 * sy;
+  const z2 = -x * sy + z1 * cy;
   const cz = Math.cos(rz), sz = Math.sin(rz);
-  let x3 = x2 * cz - y1 * sz;
-  let y3 = x2 * sz + y1 * cz;
+  const x3 = x2 * cz - y1 * sz;
+  const y3 = x2 * sz + y1 * cz;
   return [x3, y3, z2];
 }
 
@@ -126,24 +120,23 @@ export function createKineticStage3D(canvas) {
     ctx.stroke();
   }
 
-  function drawShard(cx, cy, shard, assemble, globalRx, globalRy, accentRGB) {
+  function drawShard(cx, cy, shard, assemble, globalRx, globalRy) {
     const fov = 720;
     const explodeDist = (1 - assemble) * Math.min(width, height) * 0.34;
-    const baseRadius = Math.min(width, height) * 0.085;
+    const baseRadius = Math.min(width, height) * 0.088;
     const ox = shard.ax * baseRadius + shard.dir[0] * explodeDist;
     const oy = shard.ay * baseRadius + shard.dir[1] * explodeDist;
     const oz = shard.az * baseRadius + shard.dir[2] * explodeDist;
 
-    const s = shard.size * (0.72 + assemble * 0.28) * Math.min(1.15, width / 1280);
+    const s = shard.size * (0.74 + assemble * 0.26) * Math.min(1.18, width / 1280);
     const lrx = globalRx + shard.rx * (1 - assemble) * 2.2;
     const lry = globalRy + shard.ry * (1 - assemble) * 2.2;
 
-    // 4-vertex beveled architectural diamond plate
     const localPts = [
-      [0, -s * 0.72, 0],
-      [s * 0.56, 0, s * 0.14],
-      [0, s * 0.72, 0],
-      [-s * 0.56, 0, -s * 0.14]
+      [0, -s * 0.74, 0],
+      [s * 0.56, 0, s * 0.16],
+      [0, s * 0.74, 0],
+      [-s * 0.56, 0, -s * 0.16]
     ];
 
     const screenPts = localPts.map(([lx, ly, lz]) => {
@@ -154,53 +147,64 @@ export function createKineticStage3D(canvas) {
     });
 
     const avgZ = (screenPts[0][2] + screenPts[1][2] + screenPts[2][2] + screenPts[3][2]) * 0.25;
-    return { pts: screenPts, z: avgZ, accentRGB };
+    return { pts: screenPts, z: avgZ };
   }
 
   function draw(now) {
     const t = reduced ? 0 : (now - startTs) * 0.001;
     const [r, g, b] = sampleMood(isLight ? LIGHT_MOODS : DARK_MOODS, curScroll);
 
-    // 1. Pitch-black theater canvas or museum alabaster
-    ctx.fillStyle = isLight ? "#F4F1EB" : "#030304";
+    // 1. Velvet Pitch-Black Void or Pale Amethyst Porcelain
+    ctx.fillStyle = isLight ? "#F6F3FC" : "#040208";
     ctx.fillRect(0, 0, width, height);
 
-    // 2. Sculptural center path — starts dead-center in Hero, sweeps gracefully down S-curve across acts
+    // 2. Sculptural center path — dead-center at top, sweeps boldly down S-curve across acts
     const isDesktop = width >= 900;
     const sCurveX = isDesktop
-      ? Math.sin(curScroll * Math.PI * 3.0) * width * 0.24
+      ? Math.sin(curScroll * Math.PI * 3.0) * width * 0.25
       : Math.sin(curScroll * Math.PI * 2.5) * width * 0.12;
-    const cx = width * 0.5 + sCurveX + (mouseX - 0.5) * 26;
-    const cy = height * (0.48 + Math.sin(curScroll * Math.PI * 2.0) * 0.05) + (mouseY - 0.5) * 20;
+    const cx = width * 0.5 + sCurveX + (mouseX - 0.5) * 28;
+    const cy = height * (0.48 + Math.sin(curScroll * Math.PI * 2.0) * 0.05) + (mouseY - 0.5) * 22;
 
-    // 3. Soft directional volumetric cinema studio spotlight (no cheap neon, museum chiaroscuro)
-    const spotR = Math.max(width, height) * 0.62;
+    // 3. Powerful Deep Royal Purple Cinema Key Spotlight + Counter Deep-Plum Aura
+    const spotR = Math.max(width, height) * 0.66;
     const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, spotR);
     if (isLight) {
-      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.11)`);
-      grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.035)`);
-      grad.addColorStop(1, "rgba(244, 241, 235, 0)");
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.14)`);
+      grad.addColorStop(0.42, `rgba(${r}, ${g}, ${b}, 0.05)`);
+      grad.addColorStop(1, "rgba(246, 243, 252, 0)");
     } else {
-      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.125)`);
-      grad.addColorStop(0.38, `rgba(${r}, ${g}, ${b}, 0.042)`);
-      grad.addColorStop(0.75, "rgba(12, 13, 18, 0.015)");
-      grad.addColorStop(1, "rgba(3, 3, 4, 0)");
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.26)`);
+      grad.addColorStop(0.32, `rgba(76, 29, 149, 0.14)`);
+      grad.addColorStop(0.68, `rgba(38, 12, 82, 0.055)`);
+      grad.addColorStop(1, "rgba(4, 2, 8, 0)");
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // 4. Assembly progress of the persistent 3D protagonist sculpture:
-    //    Exploded at top (0.0) -> Fully assembled & locked by 0.14 -> Opens gracefully at Finale (0.90..1.0)
+    // Secondary deep-purple theatrical corner rim light (opposite side of S-curve)
+    if (!isLight) {
+      const oppX = width - cx;
+      const oppY = height * 0.84;
+      const rim = ctx.createRadialGradient(oppX, oppY, 0, oppX, oppY, spotR * 0.58);
+      rim.addColorStop(0, "rgba(88, 28, 135, 0.16)");
+      rim.addColorStop(0.55, "rgba(46, 16, 101, 0.05)");
+      rim.addColorStop(1, "rgba(4, 2, 8, 0)");
+      ctx.fillStyle = rim;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    // 4. Exploded -> Assembled -> Finale Open progress
     const heroLock = easeInOutQuart(clamp01(curScroll / 0.13));
     const finaleOpen = easeInOutQuart(clamp01((curScroll - 0.87) / 0.13));
     const assemble = reduced ? 1 : clamp01(heroLock * (1 - finaleOpen * 0.45));
 
-    const rotY = curScroll * Math.PI * 3.4 + t * 0.14 + (mouseX - 0.5) * 0.4;
-    const rotX = 0.28 + Math.sin(curScroll * Math.PI * 2.2) * 0.42 + (mouseY - 0.5) * 0.3;
+    const rotY = curScroll * Math.PI * 3.4 + t * 0.14 + (mouseX - 0.5) * 0.42;
+    const rotX = 0.28 + Math.sin(curScroll * Math.PI * 2.2) * 0.42 + (mouseY - 0.5) * 0.32;
 
-    // 5. Three precision gyroscopic titanium rings that tilt into alignment as you scroll
-    const ringBase = Math.min(width, height) * (isDesktop ? 0.23 : 0.28);
-    const ringAlpha = isLight ? 0.13 : 0.14;
+    // 5. Three Precision Amethyst Gyroscopic Rings
+    const ringBase = Math.min(width, height) * (isDesktop ? 0.24 : 0.29);
+    const ringAlpha = isLight ? 0.18 : 0.26;
     const ringTilt = (1 - assemble) * 0.95;
 
     projectRing(
@@ -208,28 +212,28 @@ export function createKineticStage3D(canvas) {
       ringBase * (1.28 - assemble * 0.24),
       rotX + ringTilt, rotY * 0.7, 0.2,
       72,
-      `rgba(${r}, ${g}, ${b}, ${(ringAlpha * 1.1).toFixed(3)})`,
-      1
+      `rgba(192, 132, 252, ${(ringAlpha * 1.05).toFixed(3)})`,
+      1.15
     );
     projectRing(
       cx, cy,
       ringBase * (0.92 + (1 - assemble) * 0.18),
       -rotX * 0.8 - ringTilt * 0.7, rotY * 1.05 + 0.8, 0.6,
       64,
-      `rgba(${r}, ${g}, ${b}, ${(ringAlpha * 0.78).toFixed(3)})`,
-      0.85
+      `rgba(${r}, ${g}, ${b}, ${(ringAlpha * 0.92).toFixed(3)})`,
+      0.95
     );
     projectRing(
       cx, cy,
       ringBase * (0.64 + finaleOpen * 0.25),
       rotX * 0.4, -rotY * 0.9, 1.1,
       56,
-      `rgba(${r}, ${g}, ${b}, ${(ringAlpha * 0.58).toFixed(3)})`,
-      0.75
+      `rgba(216, 180, 254, ${(ringAlpha * 0.62).toFixed(3)})`,
+      0.8
     );
 
-    // 6. Six 3D interlocking titanium shards (painter's sorted by Z depth)
-    const rendered = SHARDS.map((sh) => drawShard(cx, cy, sh, assemble, rotX, rotY, [r, g, b]));
+    // 6. Six Cut-Amethyst & Obsidian 3D Shards (Painter-sorted by Z)
+    const rendered = SHARDS.map((sh) => drawShard(cx, cy, sh, assemble, rotX, rotY));
     rendered.sort((a, b) => b.z - a.z);
 
     for (const item of rendered) {
@@ -242,25 +246,29 @@ export function createKineticStage3D(canvas) {
       ctx.closePath();
 
       const depthShade = clamp01(0.5 - item.z / 520);
-      const fillAlpha = isLight ? 0.045 + depthShade * 0.06 : 0.04 + depthShade * 0.075;
-      const strokeAlpha = isLight ? 0.16 + depthShade * 0.16 : 0.14 + depthShade * 0.22;
+      const fillAlpha = isLight ? 0.06 + depthShade * 0.09 : 0.09 + depthShade * 0.14;
+      const strokeAlpha = isLight ? 0.22 + depthShade * 0.22 : 0.26 + depthShade * 0.34;
 
       ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${fillAlpha.toFixed(3)})`;
       ctx.fill();
-      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${strokeAlpha.toFixed(3)})`;
-      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = isLight
+        ? `rgba(${r}, ${g}, ${b}, ${strokeAlpha.toFixed(3)})`
+        : `rgba(216, 180, 254, ${strokeAlpha.toFixed(3)})`;
+      ctx.lineWidth = 1.05;
       ctx.stroke();
     }
 
-    // 7. Whisper-subtle depth dust motes moving inversely to scroll (camera dolly illusion)
-    const moteAlphaBase = isLight ? 0.18 : 0.22;
+    // 7. Luminous Amethyst Dust Motes (inverse camera-dolly parallax)
+    const moteAlphaBase = isLight ? 0.22 : 0.36;
     for (const m of MOTES) {
-      const mx = ((m.x * width + (mouseX - 0.5) * 32 * m.depth) % width + width) % width;
-      const rawY = m.y * height - curScroll * height * 1.6 * m.depth + Math.sin(t * 0.4 + m.phase) * 8;
+      const mx = ((m.x * width + (mouseX - 0.5) * 34 * m.depth) % width + width) % width;
+      const rawY = m.y * height - curScroll * height * 1.65 * m.depth + Math.sin(t * 0.42 + m.phase) * 8;
       const my = ((rawY % height) + height) % height;
       ctx.beginPath();
       ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(moteAlphaBase * m.depth).toFixed(3)})`;
+      ctx.fillStyle = isLight
+        ? `rgba(${r}, ${g}, ${b}, ${(moteAlphaBase * m.depth).toFixed(3)})`
+        : `rgba(216, 180, 254, ${(moteAlphaBase * m.depth).toFixed(3)})`;
       ctx.fill();
     }
   }
@@ -278,7 +286,6 @@ export function createKineticStage3D(canvas) {
     draw(now);
 
     const moving = Math.abs(dScroll) > 0.0002 || Math.abs(dMx) > 0.001 || Math.abs(dMy) > 0.001;
-    // Gently breathe for 1.8s after interaction, then throttle cleanly to preserve battery & Lighthouse TBT
     if (!reduced && !document.hidden && (moving || now - lastActiveTs < 1800)) {
       rafId = requestAnimationFrame(tick);
     }
