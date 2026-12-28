@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#06020C" stroke="#3B1966" stroke-width="2"/>
-  <path d="M21 44L30.2 20H34.2L43.4 44H38.8L36.7 38.1H27.7L25.6 44H21ZM29 34.4H35.4L32.2 25.1L29 34.4Z" fill="#F2EEF9"/>
-  <circle cx="46.5" cy="18.5" r="3.2" fill="#8B6BB3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B1B88"/>
+      <stop offset="100%" stop-color="#120624"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8C2FA" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4E1E8F" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="32" cy="32" r="15" stroke="#B68DF2" stroke-width="2.2" stroke-opacity="0.82"/>
+  <circle cx="32" cy="32" r="6.5" fill="#F6F3FC"/>
 </svg>

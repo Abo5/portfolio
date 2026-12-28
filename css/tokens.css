@@ -1,119 +1,141 @@
 /* ==========================================================================
-   ABO5 NOCTURNE CINEMA (v9) — ULTRA-DARK PLUM & PITCH-BLACK TOKENS
-   Zero bright neon · Velvet pitch-black (#020104) · Deep Midnight Aubergine
+   ABO5 SPATIAL 3D STUDIO (v10) — DESIGN SYSTEM TOKENS
+   Apple Deep Purple + Pitch Obsidian · IBM Plex Sans Arabic + Space Grotesk
+   WCAG 2.2 AA Verified Contrast across Dark & Light Themes
    ========================================================================== */
 
 :root {
-  /* Core Surfaces — Deepest Pitch Black & Shadowy Midnight Plum */
-  --bg-void: #020104;
-  --bg-plum-abyss: #07020E;
-  --bg-surface: #0D0518;
-  --bg-elevated: #120720;
-  --bg-panel: #0A0413;
-  --bg-input: rgba(158, 131, 194, 0.05);
+  /* Fonts */
+  --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-en: "Space Grotesk", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Ink & Contrast (WCAG 2.2 AA / AAA Verified) */
-  --text-primary: #F2EEF9;     /* 18.4:1 on #020104 */
-  --text-secondary: #B1A4C5;   /* 8.3:1 on #020104 */
-  --text-muted: #9284AA;       /* 5.7:1 on #020104 */
-  --text-inverse: #F2EEF9;
+  /* Spacing Scale (4px / 8px rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
 
-  /* Ultra-Dark Nocturnal Aubergine & Muted Smoked-Amethyst Accents */
-  --plum-darkest: #19092D;
-  --plum-action: #2A114A;      /* Primary button: deep heavy dark purple — 12.1:1 with #F2EEF9 */
-  --plum-action-hover: #3B1966;/* Hover: richer midnight plum — 9.3:1 with #F2EEF9 */
-  --plum-deep-line: #341757;
-  --accent: #A084C4;           /* Muted smoky amethyst — 6.4:1 on #020104, zero neon */
-  --accent-soft: rgba(59, 25, 102, 0.34);
-  --accent-line: rgba(140, 108, 184, 0.32);
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
 
-  /* Subtle Architectural Hairlines */
-  --border-subtle: rgba(160, 132, 196, 0.12);
-  --border-default: rgba(160, 132, 196, 0.22);
-  --border-strong: rgba(160, 132, 196, 0.44);
+  /* Motion */
+  --dur-instant: 80ms;
+  --dur-fast: 150ms;
+  --dur-normal: 240ms;
+  --dur-slow: 360ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Semantic Status */
-  --status-success: #79C49B;
-  --status-error: #E58C97;
+  /* Layout */
+  --container-max: 1320px;
+  --gutter: clamp(20px, 4vw, 52px);
+  --header-h: 68px;
 
-  /* Deep Theater Shadows (Matte — Zero Neon Bloom) */
-  --shadow-slate: 0 36px 96px -20px rgba(0, 0, 0, 0.94);
-  --shadow-sheet: 0 28px 90px rgba(0, 0, 0, 0.88);
-
-  /* Typography */
-  --font-sans: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-
-  /* Monumental Editorial Cinema Scale */
-  --text-monument: clamp(2.85rem, 7.6vw, 6.8rem);
-  --text-monument-sub: clamp(1.9rem, 4.9vw, 4.35rem);
-  --text-act: clamp(2.05rem, 4.3vw, 3.8rem);
-  --text-finale: clamp(2.25rem, 4.8vw, 4.1rem);
-  --text-lead: clamp(1rem, 1.3vw, 1.15rem);
-  --text-sm: 0.86rem;
-  --text-xs: 0.74rem;
-
-  /* Spacing System */
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-6: 24px;
-  --sp-8: 32px;
-
-  /* Soft Architectural Radii */
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 28px;
-  --r-pill: 999px;
-
-  /* Motion Tokens */
-  --dur-fast: 160ms;
-  --dur-normal: 280ms;
-  --dur-slow: 440ms;
-  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Z-Index */
-  --z-stage: 10;
-  --z-grain: 50;
-  --z-rail: 55;
-  --z-header: 60;
+  /* Z-index layers */
+  --z-bg: -2;
+  --z-3d: 0;
+  --z-content: 10;
+  --z-rail: 35;
+  --z-header: 50;
   --z-backdrop: 80;
   --z-sheet: 90;
-  --z-toast: 100;
+  --z-toast: 110;
 
-  --gutter: clamp(20px, 4.5vw, 64px);
+  /* Dark Studio Theme (Default — Apple Deep Purple on Pitch Obsidian) */
+  color-scheme: dark;
+  --bg-void: #05020a;
+  --bg-surface: #0d061a;
+  --bg-elevated: #140928;
+  --bg-panel: rgba(14, 7, 27, 0.86);
+  --bg-header: rgba(8, 3, 16, 0.78);
+  --bg-header-scrolled: rgba(9, 4, 18, 0.92);
+
+  /* Brand — Rich Dark Royal Purple (Machined, Never Neon) */
+  --brand-primary: #3b156e;
+  --brand-primary-hi: #4e1e8f;
+  --brand-primary-hover: #57239e;
+  --brand-primary-active: #2e0f58;
+  --brand-subtle: rgba(78, 30, 143, 0.22);
+  --brand-accent: #b388eb; /* 6.8:1 contrast on #05020A */
+  --brand-accent-strong: #c8a8f5;
+
+  /* Text Hierarchy (WCAG AA/AAA verified) */
+  --text-primary: #f6f3fc;    /* 18.2:1 */
+  --text-secondary: #bcb0d4;  /* 9.4:1 */
+  --text-muted: #9888b8;      /* 5.7:1 */
+  --text-on-brand: #ffffff;   /* 10.4:1 on #3B156E */
+
+  /* Borders & Focus */
+  --border-subtle: rgba(196, 173, 238, 0.11);
+  --border-default: rgba(196, 173, 238, 0.2);
+  --border-strong: rgba(196, 173, 238, 0.34);
+  --border-brand: rgba(166, 124, 224, 0.42);
+  --focus-ring: #c4a0f7;
+
+  /* Semantic */
+  --semantic-success: #52c896;
+  --semantic-error: #f2748b;
+  --semantic-info: #a882e8;
+
+  /* Elevation & Studio Depth */
+  --shadow-btn: inset 0 1px 0 rgba(235, 222, 255, 0.24), 0 10px 26px -10px rgba(36, 10, 74, 0.85);
+  --shadow-btn-hover: inset 0 1px 0 rgba(242, 233, 255, 0.34), 0 14px 32px -10px rgba(62, 21, 118, 0.92);
+  --shadow-panel: 0 24px 64px -20px rgba(0, 0, 0, 0.78);
+  --shadow-device: 0 36px 80px -24px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(210, 190, 245, 0.08);
+  --ambient-glow-1: rgba(68, 22, 128, 0.28);
+  --ambient-glow-2: rgba(34, 10, 68, 0.36);
 }
 
-/* Light Mode — Nocturne Architectural Stone & Deep Aubergine Ink */
 [data-theme="light"] {
-  --bg-void: #F3F0F7;
-  --bg-plum-abyss: #EAE4F2;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #FFFFFF;
-  --bg-panel: #F8F6FB;
-  --bg-input: rgba(42, 17, 74, 0.05);
+  color-scheme: light;
+  --bg-void: #f6f4fa;
+  --bg-surface: #ece6f6;
+  --bg-elevated: #ffffff;
+  --bg-panel: rgba(255, 255, 255, 0.92);
+  --bg-header: rgba(246, 244, 250, 0.84);
+  --bg-header-scrolled: rgba(255, 255, 255, 0.95);
 
-  --text-primary: #11071C;     /* 17.8:1 on #F3F0F7 */
-  --text-secondary: #3D2E52;   /* 10.6:1 on #F3F0F7 */
-  --text-muted: #56466D;       /* 7.3:1 on #F3F0F7 */
-  --text-inverse: #F2EEF9;
+  --brand-primary: #3b156e;
+  --brand-primary-hi: #4e1e8f;
+  --brand-primary-hover: #4b1c8a;
+  --brand-primary-active: #2c0e54;
+  --brand-subtle: rgba(75, 28, 138, 0.1);
+  --brand-accent: #4a1a85;        /* 10.6:1 on #F6F4FA */
+  --brand-accent-strong: #371066;
 
-  --plum-darkest: #210C3A;
-  --plum-action: #2A114A;
-  --plum-action-hover: #3D1A69;
-  --plum-deep-line: #4C257C;
-  --accent: #462075;           /* 10.2:1 on #F3F0F7 */
-  --accent-soft: rgba(70, 32, 117, 0.10);
-  --accent-line: rgba(70, 32, 117, 0.36);
+  --text-primary: #140926;        /* 17.6:1 */
+  --text-secondary: #43335c;      /* 9.8:1 */
+  --text-muted: #5d4b78;          /* 6.8:1 */
+  --text-on-brand: #ffffff;
 
-  --border-subtle: rgba(42, 17, 74, 0.11);
-  --border-default: rgba(42, 17, 74, 0.20);
-  --border-strong: rgba(42, 17, 74, 0.45);
+  --border-subtle: rgba(45, 18, 86, 0.09);
+  --border-default: rgba(45, 18, 86, 0.17);
+  --border-strong: rgba(45, 18, 86, 0.3);
+  --border-brand: rgba(74, 26, 133, 0.34);
+  --focus-ring: #4e1e8f;
 
-  --status-success: #18643E;
-  --status-error: #A6263A;
+  --semantic-success: #187a52;
+  --semantic-error: #be2646;
+  --semantic-info: #4a1a85;
 
-  --shadow-slate: 0 32px 80px -22px rgba(17, 7, 28, 0.24);
-  --shadow-sheet: 0 24px 72px rgba(17, 7, 28, 0.24);
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px -10px rgba(59, 21, 110, 0.45);
+  --shadow-btn-hover: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 14px 30px -10px rgba(59, 21, 110, 0.55);
+  --shadow-panel: 0 20px 54px -20px rgba(24, 9, 48, 0.16);
+  --shadow-device: 0 32px 68px -22px rgba(22, 8, 44, 0.36), 0 0 0 1px rgba(45, 18, 86, 0.12);
+  --ambient-glow-1: rgba(96, 46, 168, 0.12);
+  --ambient-glow-2: rgba(130, 86, 198, 0.08);
 }

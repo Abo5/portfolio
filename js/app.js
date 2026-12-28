@@ -1,11 +1,13 @@
 /* ==========================================================================
-   ABO5 NOCTURNE CINEMA (v9) — APPLICATION CONTROLLER
-   Wires Full-Bleed Reversible Assembly Engine, Bilingual AR/EN, Dark/Light,
-   Story Sheet, 47-Work Archive Drawer, and Direct Contact.
+   ABO5 SPATIAL 3D STUDIO (v10) — APPLICATION CONTROLLER
+   Wires Live WebGL 3D Sculpture Engine + Reversible Hardware Scroll Engine +
+   Full Bilingual AR/EN (including live hardware screen UI) + Dark/Light +
+   Story Sheet + Searchable 47-Work Archive + Direct Contact Form.
    ========================================================================== */
 
 import { PROFILE, REPOSITORIES } from "./data.js";
-import { initNocturneCinema } from "./nocturne-cinema.js";
+import { createLusion3DStage } from "./lusion-3d.js";
+import { initSpatialScroll } from "./spatial-scroll.js";
 
 const STORIES = {
   traceo: {
@@ -38,11 +40,11 @@ const STORIES = {
     ar: {
       kicker: "تحكّم ذكي عن بُعد",
       title: "التحكّم من جيبك",
-      summary: "تجربة سلسة تربط هاتفك الآيفون بأجهزتك الشخصية لمتابعة حالتها والتحكم بها بضغطة زر وبخصوصية كاملة.",
+      summary: "تجربة سلسة تربط هاتفك الآيفون بأجهزتك الشخصية لمتابعة حالتها والتحكّم بها بضغطة زر وبخصوصية كاملة.",
       points: [
-        "تشفير كامل بين جهازك وهاتفك دون الحاجة لأي حساب سحابي وسيط.",
+        "اتصال مشفّر مباشر بين جهازك وهاتفك دون الحاجة لأي حساب سحابي وسيط.",
         "إعداد سريع بخطوة واحدة ومتابعة فورية لحالة الجهاز وأدائه.",
-        "واجهة هادئة وسريعة الاستجابة للتحكم السلس من أي مكان."
+        "واجهة هادئة وسريعة الاستجابة للتحكّم السلس من أي مكان."
       ]
     },
     en: {
@@ -108,32 +110,100 @@ const STORIES = {
 
 const COPY = {
   ar: {
-    title: "عبدالله صالح (Abo5) — يصنع تجارب تبقى",
+    title: "عبدالله صالح (Abo5) — يصنع منتجات رقمية تبقى",
     skip: "انتقل إلى المحتوى الرئيسي",
     brand: "عبدالله صالح",
     navWorks: "الأعمال",
     navContact: "تواصل",
     themeToLight: "التبديل إلى الوضع الفاتح",
     themeToDark: "التبديل إلى الوضع الداكن",
-    openTop: "عبدالله صالح",
-    openBot: "يصنع تجارب تبقى.",
-    openWhisper: "الرياض · منتجات رقمية وتطبيقات هادئة",
-    openScroll: "اسحب للأسفل لفتح الستار ↓",
-    openCta: "ابدأ العرض ↓",
-    reels: ["تدقيق · Traceo", "التحكّم من جيبك", "آناء · سكينة يومية", "أوديسيوس"],
+    closeLabel: "إغلاق",
+    heroKicker: "عبدالله صالح · الرياض",
+    heroTop: "أصنع منتجات رقمية",
+    heroAccent: "تبقى في الذاكرة.",
+    heroLead: "أحوّل الأفكار المعقّدة إلى تطبيقات ومنصات هادئة، دقيقة، وممتعة في الاستخدام اليومي — من الفكرة الأولى حتى الإطلاق.",
+    heroCta1: "استكشف الأعمال",
+    heroCta2: "تواصل معي",
+    heroScroll: "اسحب للأسفل لمشاهدة تركيب الأجهزة ↓",
+    dock: [
+      { name: "تدقيق · Traceo", meta: "منصة جودة ذكية" },
+      { name: "التحكّم من جيبك", meta: "ربط آيفون خاص" },
+      { name: "تطبيق آناء", meta: "تطبيق يومي هادئ" },
+      { name: "أوديسيوس", meta: "مساحة عمل خاصة" }
+    ],
     storyCta: "اقرأ القصة",
     w: [
-      { label: "ذكاء اصطناعي للجودة", title: "تدقيق · Traceo", story: "منصة ذكية تتأكد من أن منتجاتك الرقمية تعمل بدقة وموثوقية تامة قبل وصولها للناس — بلا أخطاء مفاجئة." },
-      { label: "تحكّم ذكي عن بُعد", title: "التحكّم من جيبك", story: "تطبيق آيفون يتيح لك متابعة أجهزتك الشخصية والتحكّم بها عن بُعد بخصوصية تامة ومن أي مكان." },
-      { label: "تطبيق يومي للآيفون", title: "آناء · سكينة يومية", story: "تطبيق أذكار ومواقيت صلاة مصمم بلونين فقط ليكون هادئاً وبسيطاً ويعمل معك في كل وقت بلا إنترنت." },
-      { label: "مساعد شخصي خاص", title: "أوديسيوس · مساحتك الخاصة", story: "مساحة عمل ذكية تجمع مهامك وملاحظاتك ومواعيدك مع مساعد شخصي يحفظ خصوصيتك بالكامل." }
+      { label: "ذكاء اصطناعي للجودة", title: "تدقيق · Traceo", story: "منصة ذكية تتأكد من أن منتجاتك الرقمية تعمل بدقة وموثوقية تامة قبل وصولها للناس — تحوّل متطلبات العمل إلى فحوصات واضحة بلا تخمين." },
+      { label: "تحكّم ذكي عن بُعد", title: "التحكّم من جيبك", story: "تطبيق آيفون خاص يربطك مباشرة بأجهزتك الشخصية لمتابعة حالتها والتحكّم بها بضغطة زر — دون أي حساب سحابي أو طرف ثالث." },
+      { label: "تطبيق يومي للآيفون", title: "آناء · سكينة يومية", story: "رفيق أذكار ومواقيت صلاة مصمّم بلونين فقط ليزيل الضجيج البصري — يعمل معك في كل مكان بلا إنترنت وبلا إعلانات." },
+      { label: "مساعد شخصي خاص", title: "أوديسيوس · مساحتك الخاصة", story: "مساحة عمل شخصية واحدة تجمع مهامك وملاحظاتك ومواعيدك مع مساعد ذكي يتذكّر سياقك ويحفظ خصوصيتك بالكامل." }
     ],
-    pillars: ["01 · تدقيق", "02 · التحكّم من جيبك", "03 · آناء", "04 · أوديسيوس"],
+    // Live translated UI inside the realistic hardware screens
+    ui: {
+      "ui-mb-pill-1": "تحقق فوري من المتطلبات",
+      "ui-mb-pill-2": "خصوصية وبيئة معزولة",
+      "ui-mb-title": "تدقيق · Traceo",
+      "ui-mb-status": "جاهز للإطلاق",
+      "ui-mb-sum-title": "اكتمال مطابقة المتطلبات",
+      "ui-mb-sum-sub": "جميع الفحوصات الأساسية موثّقة بلا أخطاء",
+      "ui-mb-r1": "رحلة تسجيل الدخول والوصول",
+      "ui-mb-t1": "مطابق",
+      "ui-mb-r2": "التحقق من الطلبات والمدفوعات",
+      "ui-mb-t2": "مطابق",
+      "ui-mb-r3": "تصدير ملف الاعتماد النهائي",
+      "ui-mb-t3": "مكتمل",
+      "ui-hw-toast": "اتصال مباشر مشفّر — بلا سحابة",
+      "ui-hw-dev": "جهاز الاستوديو",
+      "ui-hw-live": "متصل",
+      "ui-hw-m1": "النشاط",
+      "ui-hw-m2": "الحرارة",
+      "ui-hw-ctrl": "تحكّم سريع",
+      "ui-hw-b1": "عرض الشاشة",
+      "ui-hw-b2": "حالة آمنة",
+      "ui-hw-lat": "استجابة فورية",
+      "ui-an-back-h": "أذكار المساء",
+      "ui-an-dhikr": "سُبحانَ اللهِ وَبِحَمدِه",
+      "ui-an-brand": "آناء",
+      "ui-an-city": "الرياض",
+      "ui-an-next-lbl": "الصلاة القادمة",
+      "ui-an-next-name": "المغرب",
+      "ui-an-next-rem": "متبقي 14 دقيقة",
+      "ui-an-p1": "الفجر",
+      "ui-an-p2": "الظهر",
+      "ui-an-p3": "العصر",
+      "ui-an-p4": "المغرب",
+      "ui-an-p5": "العشاء",
+      "ui-an-wk": "ويدجت الشاشة",
+      "ui-an-wv": "المغرب · 05:18",
+      "ui-an-ws": "يعمل بلا إنترنت",
+      "ui-od-search": "ابحث في ملاحظاتك أو اسأل المساعد...",
+      "ui-od-priv": "خاص بك",
+      "ui-od-n1": "اليوم",
+      "ui-od-n2": "الملاحظات",
+      "ui-od-n3": "المواعيد",
+      "ui-od-n4": "الذاكرة",
+      "ui-od-head": "خطة اليوم",
+      "ui-od-t1": "مراجعة إطلاق النسخة الجديدة",
+      "ui-od-t2": "تلخيص أفكار التصميم القادمة",
+      "ui-od-t3": "تحضير اجتماع الساعة الرابعة",
+      "ui-od-note": "ملاحظة محفوظة: تبسيط الواجهة يضاعف وضوح التجربة للمستخدم.",
+      "ui-od-ai-h": "المساعد الشخصي",
+      "ui-od-q": "ما أهم أولوياتي قبل المساء؟",
+      "ui-od-a": "تبقّى اجتماع الرابعة فقط، وكل الملاحظات المرتبطة جاهزة أمامك.",
+      "ui-od-foot": "اكتب سؤالك هنا..."
+    },
+    finale: [
+      { title: "تدقيق · Traceo", sub: "فحص وجودة المنتجات الرقمية بذكاء ودقة" },
+      { title: "التحكّم من جيبك", sub: "متابعة أجهزتك من الآيفون بخصوصية كاملة" },
+      { title: "آناء · سكينة يومية", sub: "أذكار ومواقيت صلاة بهدوء أحادي اللون" },
+      { title: "أوديسيوس", sub: "مساحة عمل ومساعد شخصي تحت سيطرتك" }
+    ],
     cLabel: "تواصل مباشر",
     cHeading: "لنبني فكرتك القادمة.",
     cLead: "إذا كانت لديك فكرة أو منتج تريد تحويله إلى تجربة حقيقية بسيطة ومتقنة — يسعدني الحديث معك.",
-    copyEmail: "نسخ البريد",
-    toggleMsg: "أرسل رسالة",
+    copyEmail: "نسخ البريد الإلكتروني",
+    toggleMsg: "أرسل رسالة سريعة",
+    chEmail: "البريد الإلكتروني",
     lblName: "الاسم",
     phName: "اسمك الكريم",
     lblEmail: "البريد الإلكتروني",
@@ -147,8 +217,9 @@ const COPY = {
     archiveKicker: "الأرشيف الكامل",
     archiveTitle: "جميع الأعمال المنشورة (47)",
     archiveSearch: "ابحث باسم العمل...",
+    archiveEmpty: "لا توجد أعمال مطابقة لهذا البحث.",
     archiveAllLink: "فتح الحساب الكامل على GitHub ↗",
-    copied: "تم النسخ",
+    copied: "تم النسخ إلى الحافظة",
     langToast: "تم التبديل إلى العربية",
     errName: "يرجى كتابة اسمك.",
     errEmail: "يرجى إدخال بريد إلكتروني صحيح.",
@@ -156,32 +227,99 @@ const COPY = {
     sentOk: "تم تجهيز رسالتك وفتح تطبيق البريد — يمكنك أيضاً نسخ البريد مباشرة."
   },
   en: {
-    title: "Abdullah Saleh (Abo5) — Crafting Experiences That Last",
+    title: "Abdullah Saleh (Abo5) — Crafting Digital Products That Last",
     skip: "Skip to main content",
     brand: "Abdullah Saleh",
     navWorks: "Selected Work",
     navContact: "Contact",
     themeToLight: "Switch to Light Mode",
     themeToDark: "Switch to Dark Mode",
-    openTop: "Abdullah Saleh",
-    openBot: "Crafting experiences that last.",
-    openWhisper: "Riyadh · Calm digital products & apps",
-    openScroll: "Scroll down to part the curtains ↓",
-    openCta: "Enter Showcase ↓",
-    reels: ["Traceo", "Control From Your Pocket", "Anaa · Daily Stillness", "Odysseus"],
+    closeLabel: "Close",
+    heroKicker: "Abdullah Saleh · Riyadh",
+    heroTop: "Crafting digital products",
+    heroAccent: "that stay with people.",
+    heroLead: "I turn complex ideas into calm, thoughtful apps and platforms people enjoy using every day—from first concept to launch.",
+    heroCta1: "Explore Work",
+    heroCta2: "Get in Touch",
+    heroScroll: "Scroll down to watch the hardware assemble ↓",
+    dock: [
+      { name: "Traceo", meta: "Intelligent QA platform" },
+      { name: "Pocket Control", meta: "Private iPhone pairing" },
+      { name: "Anaa · Stillness", meta: "Daily offline iOS app" },
+      { name: "Odysseus", meta: "Private workspace" }
+    ],
     storyCta: "Read the story",
     w: [
-      { label: "Intelligent Quality", title: "Traceo", story: "An intelligent platform that ensures digital products work reliably before reaching people—calmly and accurately." },
-      { label: "Private Remote Control", title: "Control From Your Pocket", story: "A private iPhone companion that lets you check on and control your personal devices from anywhere." },
-      { label: "Daily iPhone Companion", title: "Anaa · Daily Stillness", story: "A monochrome prayer and adhkar app crafted in two quiet tones—working everywhere without internet." },
-      { label: "Private Personal Workspace", title: "Odysseus", story: "A smart workspace uniting your tasks, notes, and schedule with a personal assistant that respects your privacy." }
+      { label: "Intelligent Quality", title: "Traceo", story: "An intelligent platform that ensures digital products work accurately before reaching people—turning specs into verified confidence." },
+      { label: "Private Remote Control", title: "Control From Your Pocket", story: "A private iPhone companion linking directly to your personal hardware for instant status and control—with zero cloud accounts." },
+      { label: "Daily iPhone Companion", title: "Anaa · Daily Stillness", story: "A monochrome prayer and adhkar companion designed in two quiet tones to remove visual noise—completely offline, zero ads." },
+      { label: "Private Personal Workspace", title: "Odysseus", story: "One quiet workspace unifying your tasks, notes, and schedule with a personal assistant that remembers context and stays yours." }
     ],
-    pillars: ["01 · Traceo", "02 · Pocket Control", "03 · Anaa", "04 · Odysseus"],
+    ui: {
+      "ui-mb-pill-1": "Instant spec verification",
+      "ui-mb-pill-2": "Private airgapped mode",
+      "ui-mb-title": "Traceo · Verification",
+      "ui-mb-status": "Release Ready",
+      "ui-mb-sum-title": "Requirements Verified",
+      "ui-mb-sum-sub": "Every critical flow checked with zero guesswork",
+      "ui-mb-r1": "Sign-in & access journey",
+      "ui-mb-t1": "Verified",
+      "ui-mb-r2": "Orders & checkout validation",
+      "ui-mb-t2": "Verified",
+      "ui-mb-r3": "Final sign-off report export",
+      "ui-mb-t3": "Complete",
+      "ui-hw-toast": "Direct encrypted link — no cloud",
+      "ui-hw-dev": "Studio Device",
+      "ui-hw-live": "Connected",
+      "ui-hw-m1": "Activity",
+      "ui-hw-m2": "Temp",
+      "ui-hw-ctrl": "Quick Actions",
+      "ui-hw-b1": "Open Screen",
+      "ui-hw-b2": "Safe Mode",
+      "ui-hw-lat": "Instant latency",
+      "ui-an-back-h": "Evening Adhkar",
+      "ui-an-dhikr": "SubhanAllah wa bihamdih",
+      "ui-an-brand": "Anaa",
+      "ui-an-city": "Riyadh",
+      "ui-an-next-lbl": "Next Prayer",
+      "ui-an-next-name": "Maghrib",
+      "ui-an-next-rem": "14 minutes remaining",
+      "ui-an-p1": "Fajr",
+      "ui-an-p2": "Dhuhr",
+      "ui-an-p3": "Asr",
+      "ui-an-p4": "Maghrib",
+      "ui-an-p5": "Isha",
+      "ui-an-wk": "Lock-Screen Widget",
+      "ui-an-wv": "Maghrib · 05:18",
+      "ui-an-ws": "100% Offline",
+      "ui-od-search": "Search notes or ask your assistant...",
+      "ui-od-priv": "Private",
+      "ui-od-n1": "Today",
+      "ui-od-n2": "Notes",
+      "ui-od-n3": "Schedule",
+      "ui-od-n4": "Memory",
+      "ui-od-head": "Today's Focus",
+      "ui-od-t1": "Review final release polish",
+      "ui-od-t2": "Summarize upcoming design notes",
+      "ui-od-t3": "Prepare 4:00 PM studio review",
+      "ui-od-note": "Saved note: Simplicity multiplies clarity on every screen.",
+      "ui-od-ai-h": "Personal Assistant",
+      "ui-od-q": "What's left before evening?",
+      "ui-od-a": "Only the 4:00 PM review remains, with all linked notes ready.",
+      "ui-od-foot": "Ask anything privately..."
+    },
+    finale: [
+      { title: "Traceo", sub: "Smart quality checks before every product release" },
+      { title: "Control From Your Pocket", sub: "Private remote control of your devices from iPhone" },
+      { title: "Anaa · Daily Stillness", sub: "Calm monochrome prayer & adhkar iPhone app" },
+      { title: "Odysseus", sub: "Unified workspace & private personal assistant" }
+    ],
     cLabel: "Direct Contact",
     cHeading: "Let's build your next idea.",
     cLead: "Have an idea or product you want to turn into a simple, memorable experience? I'd love to hear from you.",
     copyEmail: "Copy Email",
     toggleMsg: "Send a Message",
+    chEmail: "Email",
     lblName: "Name",
     phName: "Your name",
     lblEmail: "Email",
@@ -195,6 +333,7 @@ const COPY = {
     archiveKicker: "Complete Index",
     archiveTitle: "All Published Works (47)",
     archiveSearch: "Search works...",
+    archiveEmpty: "No matching works found.",
     archiveAllLink: "Open full GitHub profile ↗",
     copied: "Copied to clipboard",
     langToast: "Switched to English",
@@ -211,7 +350,8 @@ const ICONS = {
 };
 
 const state = { lang: "ar", theme: "dark", activeSheet: null, lastFocus: null };
-let cinema = null;
+let stage3d = null;
+let spatial = null;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -233,11 +373,18 @@ async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
     else {
       const ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
     }
     showToast(c().copied);
-  } catch { showToast(text); }
+  } catch {
+    showToast(text);
+  }
 }
 
 function applyTheme(theme) {
@@ -250,6 +397,7 @@ function applyTheme(theme) {
     btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
     btn.setAttribute("aria-label", isDark ? c().themeToLight : c().themeToDark);
   }
+  stage3d?.setTheme(state.theme === "light");
 }
 
 function applyLanguage(lang, announce = false) {
@@ -263,18 +411,30 @@ function applyLanguage(lang, announce = false) {
   $$(".lang-toggle__btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
   applyTheme(state.theme);
 
-  const set = (id, txt) => { const el = $(`#${id}`); if (el) el.textContent = txt; };
+  const set = (id, txt) => {
+    const el = $(`#${id}`);
+    if (el) el.textContent = txt;
+  };
+
   set("skip-link", d.skip);
   set("brand-name", d.brand);
   set("nav-works", d.navWorks);
   set("nav-contact", d.navContact);
-  set("open-title-top", d.openTop);
-  set("open-title-bot", d.openBot);
-  set("open-whisper", d.openWhisper);
-  set("open-scroll-cue", d.openScroll);
-  set("open-cta", d.openCta);
-  d.reels.forEach((lbl, i) => set(`reel-${i + 1}`, lbl));
-  d.pillars.forEach((lbl, i) => set(`fp-${i + 1}`, lbl));
+  $("#sheet-close")?.setAttribute("aria-label", d.closeLabel);
+
+  set("hero-kicker", d.heroKicker);
+  set("hero-title-top", d.heroTop);
+  set("hero-title-accent", d.heroAccent);
+  set("hero-lead", d.heroLead);
+  set("hero-cta-primary-lbl", d.heroCta1);
+  set("hero-cta-secondary", d.heroCta2);
+  set("hero-scroll-lbl", d.heroScroll);
+
+  d.dock.forEach((item, i) => {
+    set(`dock-name-${i + 1}`, item.name);
+    set(`dock-meta-${i + 1}`, item.meta);
+  });
+
   $$(".story-cta-lbl").forEach((el) => { el.textContent = d.storyCta; });
 
   d.w.forEach((item, i) => {
@@ -283,11 +443,19 @@ function applyLanguage(lang, announce = false) {
     set(`w${i + 1}-story`, item.story);
   });
 
+  Object.entries(d.ui).forEach(([id, txt]) => set(id, txt));
+
+  d.finale.forEach((item, i) => {
+    set(`fp-${i + 1}`, item.title);
+    set(`fp-sub-${i + 1}`, item.sub);
+  });
+
   set("c-label", d.cLabel);
   set("closing-heading", d.cHeading);
   set("c-lead", d.cLead);
   set("copy-email-btn", d.copyEmail);
   set("toggle-msg-btn", d.toggleMsg);
+  set("ch-email", d.chEmail);
   set("lbl-name", d.lblName);
   set("lbl-email", d.lblEmail);
   set("lbl-msg", d.lblMsg);
@@ -298,7 +466,8 @@ function applyLanguage(lang, announce = false) {
   set("foot-copy", d.footCopy);
   set("foot-top", d.footTop);
 
-  cinema?.refresh();
+  spatial?.refresh();
+  stage3d?.setTheme(state.theme === "light");
 
   if (state.activeSheet === "archive") renderArchiveSheet("");
   else if (state.activeSheet && STORIES[state.activeSheet]) renderStorySheet(state.activeSheet);
@@ -308,8 +477,10 @@ function applyLanguage(lang, announce = false) {
 
 function openSheet(triggerEl) {
   state.lastFocus = triggerEl || document.activeElement;
-  $("#story-sheet").classList.add("is-open");
-  $("#story-sheet").setAttribute("aria-hidden", "false");
+  const s = $("#story-sheet");
+  s.inert = false;
+  s.classList.add("is-open");
+  s.setAttribute("aria-hidden", "false");
   $("#drawer-backdrop").classList.add("is-open");
   document.body.classList.add("is-locked");
   $("#sheet-close")?.focus();
@@ -320,6 +491,7 @@ function closeSheet() {
   if (!s?.classList.contains("is-open")) return;
   s.classList.remove("is-open");
   s.setAttribute("aria-hidden", "true");
+  s.inert = true;
   $("#drawer-backdrop").classList.remove("is-open");
   document.body.classList.remove("is-locked");
   state.activeSheet = null;
@@ -336,10 +508,10 @@ function renderStorySheet(id) {
   $("#sheet-link").href = st.url;
   $("#sheet-link-lbl").textContent = c().sheetLink;
   $("#sheet-body").innerHTML = `
-    <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border-default);background:#020104">
+    <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border-default);background:#05020a">
       <img src="${esc(st.img)}" alt="${esc(copy.title)}" width="1344" height="756" style="width:100%;height:auto">
     </div>
-    <p style="font-size:1.02rem;line-height:1.85;color:var(--text-primary);margin:0">${esc(copy.summary)}</p>
+    <p style="font-size:1rem;line-height:1.82;color:var(--text-primary);margin:0">${esc(copy.summary)}</p>
     <ul class="story-bullets">
       ${copy.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}
     </ul>
@@ -364,10 +536,14 @@ function renderArchiveSheet(query = "") {
         <label class="sr-only" for="archive-sheet-search">${esc(d.archiveSearch)}</label>
         <input id="archive-sheet-search" class="input" type="search" placeholder="${esc(d.archiveSearch)}" value="${esc(query)}">
       </div>
-      <div id="archive-sheet-list"></div>
+      <div id="archive-sheet-list" class="archive-list"></div>
     `;
     listWrap = $("#archive-sheet-list");
     $("#archive-sheet-search")?.addEventListener("input", (e) => renderArchiveSheet(e.target.value));
+  }
+  if (!filtered.length) {
+    listWrap.innerHTML = `<div class="archive-empty">${esc(d.archiveEmpty)}</div>`;
+    return;
   }
   listWrap.innerHTML = filtered.map((r) => `
     <a class="archive-row" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
@@ -384,8 +560,13 @@ function trapFocus(container, e) {
   if (e.key !== "Tab") return;
   const list = $$('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled])', container);
   if (!list.length) return;
-  if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); list[list.length - 1].focus(); }
-  else if (!e.shiftKey && document.activeElement === list[list.length - 1]) { e.preventDefault(); list[0].focus(); }
+  if (e.shiftKey && document.activeElement === list[0]) {
+    e.preventDefault();
+    list[list.length - 1].focus();
+  } else if (!e.shiftKey && document.activeElement === list[list.length - 1]) {
+    e.preventDefault();
+    list[0].focus();
+  }
 }
 
 function initQuickMessage() {
@@ -399,9 +580,18 @@ function initQuickMessage() {
   });
 
   const check = (id, valid, msg) => {
-    const el = $(`#${id}`), err = $(`#${id}-err`);
-    if (!valid) { el.setAttribute("aria-invalid", "true"); err.textContent = msg; err.classList.add("is-visible"); return false; }
-    el.removeAttribute("aria-invalid"); err.textContent = ""; err.classList.remove("is-visible"); return true;
+    const el = $(`#${id}`);
+    const err = $(`#${id}-err`);
+    if (!valid) {
+      el.setAttribute("aria-invalid", "true");
+      err.textContent = msg;
+      err.classList.add("is-visible");
+      return false;
+    }
+    el.removeAttribute("aria-invalid");
+    err.textContent = "";
+    err.classList.remove("is-visible");
+    return true;
   };
 
   form?.addEventListener("submit", (e) => {
@@ -415,13 +605,18 @@ function initQuickMessage() {
       check("c-email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), d.errEmail),
       check("c-msg", msg.length >= 10, d.errMsg)
     ].every(Boolean);
-    if (!ok) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
+    if (!ok) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
 
     const btn = $("#msg-submit");
-    btn.classList.add("is-loading"); btn.disabled = true;
+    btn.classList.add("is-loading");
+    btn.disabled = true;
     const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`Hello from ${name}`)}&body=${encodeURIComponent(`${name} (${email})\n\n${msg}`)}`;
     setTimeout(() => {
-      btn.classList.remove("is-loading"); btn.disabled = false;
+      btn.classList.remove("is-loading");
+      btn.disabled = false;
       $("#msg-feedback").innerHTML = `<div class="alert-banner" role="status">${esc(d.sentOk)}</div>`;
       window.location.href = mailto;
     }, 180);
@@ -429,7 +624,8 @@ function initQuickMessage() {
 }
 
 function init() {
-  let savedTheme = "dark", savedLang = "ar";
+  let savedTheme = "dark";
+  let savedLang = "ar";
   try {
     const st = localStorage.getItem("abo5_theme");
     if (st === "light" || st === "dark") savedTheme = st;
@@ -438,27 +634,46 @@ function init() {
   } catch {}
   state.theme = savedTheme;
 
-  cinema = initNocturneCinema();
+  stage3d = createLusion3DStage($("#lusion-3d"));
+  spatial = initSpatialScroll({
+    onScrollNorm: (n) => stage3d?.setScroll(n)
+  });
 
   applyLanguage(savedLang, false);
   initQuickMessage();
 
-  $$(".lang-toggle__btn").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true); }));
-  $("#theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+  $$(".lang-toggle__btn").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (b.dataset.lang !== state.lang) applyLanguage(b.dataset.lang, true);
+    })
+  );
+  $("#theme-toggle")?.addEventListener("click", () =>
+    applyTheme(state.theme === "dark" ? "light" : "dark")
+  );
   $("#sheet-close")?.addEventListener("click", closeSheet);
   $("#drawer-backdrop")?.addEventListener("click", closeSheet);
 
   document.addEventListener("click", (e) => {
     const jumpBtn = e.target.closest("[data-jump-act]");
     if (jumpBtn) {
-      cinema?.scrollToAct(Number(jumpBtn.dataset.jumpAct));
+      spatial?.scrollToAct(Number(jumpBtn.dataset.jumpAct));
       return;
     }
     const storyBtn = e.target.closest("[data-open-story]");
-    if (storyBtn) { renderStorySheet(storyBtn.dataset.openStory); openSheet(storyBtn); return; }
-    if (e.target.closest("#open-all-works")) { renderArchiveSheet(""); openSheet(e.target.closest("#open-all-works")); return; }
+    if (storyBtn) {
+      renderStorySheet(storyBtn.dataset.openStory);
+      openSheet(storyBtn);
+      return;
+    }
+    if (e.target.closest("#open-all-works")) {
+      renderArchiveSheet("");
+      openSheet(e.target.closest("#open-all-works"));
+      return;
+    }
     const copyBtn = e.target.closest("[data-copy]");
-    if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
+    if (copyBtn) {
+      copyText(copyBtn.dataset.copy);
+    }
   });
 
   document.addEventListener("keydown", (e) => {
