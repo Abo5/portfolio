@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ABO5 SPATIAL 3D STUDIO (v10) — BASE STYLES & SPATIAL CANVAS FOUNDATION
+   ABO5 APPLE PRO NOIR (v11) — BASE STYLES & VOLUMETRIC STUDIO ATMOSPHERE
    ========================================================================== */
 
 *,
@@ -26,7 +26,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-ar);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--dur-normal) var(--ease-std), color var(--dur-normal) var(--ease-std);
@@ -45,36 +45,52 @@ body.is-locked {
   display: none !important;
 }
 
-/* Subtle architectural studio backdrop behind the live WebGL 3D canvas */
-.studio-backdrop {
+/* Theatrical diagonal volumetric studio spotlight atmosphere */
+.noir-atmosphere {
   position: fixed;
   inset: 0;
-  z-index: var(--z-bg);
+  z-index: 0;
   pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.noir-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: -15% -10%;
   background:
-    radial-gradient(65% 55% at 22% 18%, var(--ambient-glow-1) 0%, transparent 70%),
-    radial-gradient(55% 55% at 80% 78%, var(--ambient-glow-2) 0%, transparent 72%),
-    var(--bg-void);
+    linear-gradient(
+      124deg,
+      transparent 12%,
+      var(--beam-a) 28%,
+      transparent 44%,
+      var(--beam-b) 56%,
+      transparent 72%
+    ),
+    radial-gradient(48% 42% at var(--spot-x, 28%) var(--spot-y, 38%), var(--beam-a) 0%, transparent 72%);
+  opacity: 0.92;
+  transition: opacity var(--dur-slow) var(--ease-out);
 }
 
-/* Live interactive WebGL 3D sculpture stage */
-#lusion-3d {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  z-index: var(--z-3d);
-  pointer-events: none;
-  display: block;
+html[dir="ltr"] .noir-atmosphere::before {
+  background:
+    linear-gradient(
+      -124deg,
+      transparent 12%,
+      var(--beam-a) 28%,
+      transparent 44%,
+      var(--beam-b) 56%,
+      transparent 72%
+    ),
+    radial-gradient(48% 42% at var(--spot-x, 72%) var(--spot-y, 38%), var(--beam-a) 0%, transparent 72%);
 }
 
-/* Main content sits cleanly above the 3D spatial void */
 main {
   position: relative;
   z-index: var(--z-content);
 }
 
-/* Typography defaults — Arabic ligature protection */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   color: var(--text-primary);
@@ -114,7 +130,6 @@ svg {
   max-width: 100%;
 }
 
-/* Semantic helper utilities */
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -137,10 +152,9 @@ svg {
   border: 0;
 }
 
-/* Skip link */
 .skip-link {
   position: fixed;
-  top: 12px;
+  top: 14px;
   inset-inline-start: 16px;
   z-index: 200;
   padding: 10px 18px;
@@ -149,7 +163,7 @@ svg {
   color: var(--text-on-brand);
   font-weight: 600;
   font-size: 0.9rem;
-  transform: translateY(-160%);
+  transform: translateY(-180%);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -157,19 +171,17 @@ svg {
   transform: translateY(0);
 }
 
-/* Global accessible focus ring */
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
-/* Scroll progress hairline at top edge */
 .scroll-progress {
   position: fixed;
   top: 0;
   inset-inline: 0;
   height: 2px;
-  z-index: calc(var(--z-header) + 2);
+  z-index: calc(var(--z-header) + 5);
   background: linear-gradient(90deg, var(--brand-primary-hi), var(--brand-accent));
   transform: scaleX(0);
   transform-origin: left center;
@@ -180,7 +192,6 @@ html[dir="rtl"] .scroll-progress {
   transform-origin: right center;
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -188,7 +199,6 @@ html[dir="rtl"] .scroll-progress {
   padding-inline: var(--gutter);
 }
 
-/* Reduced motion: clean assembled state with zero scroll gymnastics */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

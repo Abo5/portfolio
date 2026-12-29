@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>عبدالله صالح (Abo5) — يصنع منتجات رقمية تبقى</title>
-  <meta name="description" content="معرض أعمال عبدالله صالح (Abo5) من الرياض — منتجات رقمية وتطبيقات هادئة معروضة بتجربة ثلاثية الأبعاد تفاعلية.">
-  <meta name="theme-color" content="#05020A">
+  <title>عبدالله صالح (Abo5) — منتجات رقمية بمعيار مختلف</title>
+  <meta name="description" content="معرض أعمال عبدالله صالح (Abo5) من الرياض — تطبيقات آيفون ومنصات رقمية ذكية مصممة بدقة وهدوء.">
+  <meta name="theme-color" content="#020105">
   <link rel="canonical" href="https://abo5.github.io/portfolio/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="image" href="assets/v11-hero.webp" fetchpriority="high">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="عبدالله صالح (Abo5) — يصنع منتجات رقمية تبقى">
-  <meta property="og:description" content="منتجات رقمية وتطبيقات هادئة من الرياض — عرض تفاعلي ثلاثي الأبعاد لأبرز الأعمال.">
+  <meta property="og:title" content="عبدالله صالح (Abo5) — منتجات رقمية بمعيار مختلف">
+  <meta property="og:description" content="معرض أعمال عبدالله صالح من الرياض — تطبيقات ومنصات رقمية مصممة بإتقان.">
   <meta property="og:url" content="https://abo5.github.io/portfolio/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@xxabo7d_s">
@@ -59,27 +60,32 @@
 <body id="top">
   <a id="skip-link" class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Atmospheric Deep-Purple Backdrop + Live WebGL 3D Interactive Sculpture -->
-  <div class="studio-backdrop" aria-hidden="true"></div>
-  <canvas id="lusion-3d" aria-hidden="true"></canvas>
-
-  <!-- Scroll Progress Hairline -->
+  <!-- Volumetric Royal-Violet Diagonal Studio Atmosphere -->
+  <div class="noir-atmosphere" aria-hidden="true"></div>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Studio Navigation Header -->
-  <header id="studio-header" class="studio-header">
-    <div class="container studio-header__inner">
+  <!-- Floating Apple Pro Translucent Capsule Navbar -->
+  <header id="capsule-header" class="capsule-header">
+    <div class="capsule-bar">
       <a class="brand-mark" href="#top">
-        <span class="brand-mark__emblem" aria-hidden="true"><span class="brand-mark__core"></span></span>
+        <span class="brand-mark__icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="6.5" stroke="#E9D5FF" stroke-width="1.6"/>
+            <circle cx="10" cy="10" r="2.5" fill="#FFFFFF"/>
+          </svg>
+        </span>
         <span id="brand-name">عبدالله صالح</span>
       </a>
 
-      <nav class="header-nav" aria-label="التنقل الرئيسي">
-        <a id="nav-works" class="header-link" href="#work-1">الأعمال</a>
-        <a id="nav-contact" class="header-link" href="#scene-closing">تواصل</a>
+      <nav class="capsule-nav" aria-label="التنقل الرئيسي">
+        <a id="nav-w1" class="capsule-link" href="#work-1" data-act-nav="1">تدقيق</a>
+        <a id="nav-w2" class="capsule-link" href="#work-2" data-act-nav="2">التحكّم</a>
+        <a id="nav-w3" class="capsule-link" href="#work-3" data-act-nav="3">آناء</a>
+        <a id="nav-w4" class="capsule-link" href="#work-4" data-act-nav="4">أوديسيوس</a>
+        <a id="nav-contact" class="capsule-link" href="#scene-closing" data-act-nav="5">تواصل</a>
       </nav>
 
-      <div class="header-controls">
+      <div class="capsule-actions">
         <div class="lang-toggle" role="group" aria-label="اللغة">
           <button type="button" class="lang-toggle__btn" data-lang="ar" aria-pressed="true">عربي</button>
           <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
@@ -90,103 +96,100 @@
             <path d="M10 2.2v1.6M10 16.2v1.6M3.8 10H2.2M17.8 10h-1.6M4.9 4.9 6 6M14 14l1.1 1.1M15.1 4.9 14 6M6 14l-1.1 1.1"/>
           </svg>
         </button>
+        <a id="nav-cta" class="capsule-cta" href="#scene-closing">تواصل معي</a>
       </div>
     </div>
   </header>
 
-  <!-- Side Chapter Navigation Rail -->
-  <nav class="chapter-rail" aria-label="فصول العرض">
-    <span id="chapter-counter" class="chapter-counter mono ltr-inline" aria-hidden="true">00 / 05</span>
-    <button type="button" class="chapter-dot is-active" data-scene-dot="0" data-jump-act="0" aria-label="البداية"></button>
-    <button type="button" class="chapter-dot" data-scene-dot="1" data-jump-act="1" aria-label="العمل الأول: تدقيق"></button>
-    <button type="button" class="chapter-dot" data-scene-dot="2" data-jump-act="2" aria-label="العمل الثاني: التحكّم من جيبك"></button>
-    <button type="button" class="chapter-dot" data-scene-dot="3" data-jump-act="3" aria-label="العمل الثالث: آناء"></button>
-    <button type="button" class="chapter-dot" data-scene-dot="4" data-jump-act="4" aria-label="العمل الرابع: أوديسيوس"></button>
-    <button type="button" class="chapter-dot" data-scene-dot="5" data-jump-act="5" aria-label="التواصل والأرشيف"></button>
-  </nav>
-
   <main id="main-content">
     <!-- ====================================================================
-         ACT 0 — LIVE INTERACTIVE 3D HERO STAGE
+         ACT 0 — APPLE PRO NOIR HERO STAGE
          ==================================================================== -->
-    <section id="track-0" class="spatial-track spatial-track--hero" aria-labelledby="hero-heading">
-      <div class="spatial-sticky">
-        <div id="rig-0" class="spatial-rig">
+    <section id="track-0" class="cinema-track cinema-track--hero" aria-labelledby="hero-heading">
+      <div class="cinema-sticky">
+        <div id="rig-0" class="stage-rig">
           <div class="container hero-grid">
-            <div id="hero-copy" class="hero-copy">
-              <div class="hero-status">
-                <span class="hero-status__dot" aria-hidden="true"></span>
-                <span id="hero-kicker">عبدالله صالح · الرياض</span>
-              </div>
+            <div id="copy-0" class="hero-copy">
               <h1 id="hero-heading" class="hero-title">
-                <span id="hero-title-top">أصنع منتجات رقمية</span>
-                <span id="hero-title-accent" class="hero-title__accent">تبقى في الذاكرة.</span>
+                <span id="hero-title-top">عبدالله صالح.</span>
+                <span id="hero-title-sub" class="hero-title__sub">منتجات رقمية بمعيار مختلف.</span>
               </h1>
               <p id="hero-lead" class="hero-lead">
-                أحوّل الأفكار المعقّدة إلى تطبيقات ومنصات هادئة، دقيقة، وممتعة في الاستخدام اليومي — من الفكرة الأولى حتى الإطلاق.
+                أصمّم وأبني تطبيقات ومنصات رقمية هادئة وموثوقة — بتجربة واضحة وتفاصيل محسوبة تدوم مع المستخدم.
               </p>
               <div class="hero-actions">
                 <button id="hero-cta-primary" type="button" class="btn btn--primary" data-jump-act="1">
                   <span id="hero-cta-primary-lbl">استكشف الأعمال</span>
-                  <svg class="btn__icon btn__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"/>
+                  <svg class="btn__icon btn__chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 5 7.5 10l5 5"/>
                   </svg>
                 </button>
-                <a id="hero-cta-secondary" class="btn btn--secondary" href="#scene-closing">تواصل معي</a>
+                <a id="hero-cta-secondary" class="text-cta" href="#scene-closing">
+                  <span id="hero-cta-secondary-lbl">تواصل معي</span>
+                  <span class="text-cta__arrow" aria-hidden="true">←</span>
+                </a>
               </div>
             </div>
-            <div class="hero-sculpture-window" aria-hidden="true"></div>
+
+            <div class="hardware-stage">
+              <div id="beam-0" class="stage-beam" aria-hidden="true"></div>
+              <div id="dev-0" class="stage-device">
+                <div class="stage-device__media">
+                  <img
+                    class="stage-device__img"
+                    src="assets/v11-hero.webp"
+                    srcset="assets/v11-hero-sm.webp 480w, assets/v11-hero-md.webp 840w, assets/v11-hero.webp 1344w"
+                    sizes="(max-width: 767px) 92vw, 54vw"
+                    alt="حاسوب محمول أسود وهاتف آيفون من التيتانيوم في إضاءة استوديو بنفسجية داكنة"
+                    width="1344"
+                    height="756"
+                    fetchpriority="high"
+                  >
+                  <div id="sheen-0" class="stage-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div id="floor-0" class="stage-floor" aria-hidden="true"></div>
+              <div id="ref-0" class="stage-reflection" aria-hidden="true">
+                <img class="stage-reflection__img" src="assets/v11-hero-md.webp" alt="" width="840" height="473">
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 4-Device Quick-Jump Dock -->
-        <div id="hero-dock" class="hero-dock" role="navigation" aria-label="اختصار الأعمال المختارة">
-          <button type="button" class="dock-item" data-jump-act="1">
-            <span class="dock-item__num mono ltr-inline">01</span>
-            <span class="dock-item__text">
-              <span id="dock-name-1" class="dock-item__name">تدقيق · Traceo</span>
-              <span id="dock-meta-1" class="dock-item__meta">منصة جودة ذكية</span>
-            </span>
-          </button>
-          <button type="button" class="dock-item" data-jump-act="2">
-            <span class="dock-item__num mono ltr-inline">02</span>
-            <span class="dock-item__text">
-              <span id="dock-name-2" class="dock-item__name">التحكّم من جيبك</span>
-              <span id="dock-meta-2" class="dock-item__meta">ربط آيفون خاص</span>
-            </span>
-          </button>
-          <button type="button" class="dock-item" data-jump-act="3">
-            <span class="dock-item__num mono ltr-inline">03</span>
-            <span class="dock-item__text">
-              <span id="dock-name-3" class="dock-item__name">تطبيق آناء</span>
-              <span id="dock-meta-3" class="dock-item__meta">تطبيق يومي هادئ</span>
-            </span>
-          </button>
-          <button type="button" class="dock-item" data-jump-act="4">
-            <span class="dock-item__num mono ltr-inline">04</span>
-            <span class="dock-item__text">
-              <span id="dock-name-4" class="dock-item__name">أوديسيوس</span>
-              <span id="dock-meta-4" class="dock-item__meta">مساحة عمل خاصة</span>
-            </span>
-          </button>
-        </div>
-
-        <div id="hero-scroll-cue" class="hero-scroll-cue" aria-hidden="true">
-          <span id="hero-scroll-lbl">اسحب للأسفل لمشاهدة تركيب الأجهزة ↓</span>
+        <!-- Minimalist Apple Pro Bottom Progress Bar & Signature -->
+        <div class="hero-floorbar">
+          <div class="container hero-floorbar__inner">
+            <div class="hero-ticks">
+              <span class="hero-counter mono ltr-inline">
+                <span id="hero-counter-cur">01</span>
+                <span class="hero-counter__dim"> / 04</span>
+              </span>
+              <div class="tick-group" role="navigation" aria-label="اختصار الأعمال">
+                <button type="button" class="tick-btn is-active" data-act-tick="1" data-jump-act="1" aria-label="العمل الأول: تدقيق"></button>
+                <button type="button" class="tick-btn" data-act-tick="2" data-jump-act="2" aria-label="العمل الثاني: التحكّم من جيبك"></button>
+                <button type="button" class="tick-btn" data-act-tick="3" data-jump-act="3" aria-label="العمل الثالث: آناء"></button>
+                <button type="button" class="tick-btn" data-act-tick="4" data-jump-act="4" aria-label="العمل الرابع: أوديسيوس"></button>
+              </div>
+            </div>
+            <div id="hero-signature" class="hero-signature">
+              الرياض &nbsp;·&nbsp; تطبيقات آيفون &nbsp;·&nbsp; منصات ذكية &nbsp;·&nbsp; أنظمة خاصة
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         ACT 1 — TRACEO: SPACE-BLACK MACBOOK PRO ASSEMBLY
+         ACT 1 — TRACEO (ASYMMETRIC APPLE PRO MACBOOK STAGE)
          ==================================================================== -->
-    <section id="track-1" class="spatial-track" aria-labelledby="w1-title">
-      <div id="work-1" class="spatial-sticky">
-        <div id="rig-1" class="spatial-rig">
+    <section id="track-1" class="cinema-track" aria-labelledby="w1-title">
+      <div id="work-1" class="cinema-sticky">
+        <div id="rig-1" class="stage-rig">
           <div class="container act-grid">
             <div id="copy-1" class="act-copy">
-              <div class="act-eyebrow">
-                <span class="act-eyebrow__num mono ltr-inline">01</span>
+              <div class="act-kicker">
+                <span class="mono ltr-inline">01</span>
+                <span class="act-kicker__line" aria-hidden="true"></span>
                 <span id="w1-label">ذكاء اصطناعي للجودة</span>
               </div>
               <h2 id="w1-title" class="act-title">تدقيق · Traceo</h2>
@@ -197,61 +200,37 @@
                 <button type="button" class="btn btn--primary btn--sm" data-open-story="traceo">
                   <span class="story-cta-lbl">اقرأ القصة</span>
                 </button>
-                <a class="btn btn--ghost btn--sm ltr-inline" href="https://github.com/Abo5/traceo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="text-cta ltr-inline" href="https://github.com/Abo5/traceo" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span class="text-cta__arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
 
-            <!-- Real Space-Black MacBook Pro Hardware Assembly -->
-            <div class="act-stage" aria-hidden="true">
-              <div class="mb-assembly">
-                <div id="mb-pill-1" class="mb-pill mb-pill--1">
-                  <span class="mb-pill__dot"></span>
-                  <span id="ui-mb-pill-1">تحقق فوري من المتطلبات</span>
+            <div class="hardware-stage">
+              <div id="beam-1" class="stage-beam" aria-hidden="true"></div>
+              <div id="dev-1" class="stage-device">
+                <div class="stage-device__media">
+                  <img
+                    class="stage-device__img"
+                    src="assets/v11-traceo.webp"
+                    srcset="assets/v11-traceo-sm.webp 480w, assets/v11-traceo-md.webp 840w, assets/v11-traceo.webp 1344w"
+                    sizes="(max-width: 767px) 92vw, 58vw"
+                    alt="حاسوب محمول أسود يعرض حلقة التحقق الضوئية لمنصة تدقيق Traceo"
+                    width="1344"
+                    height="756"
+                    decoding="async"
+                  >
+                  <div id="sheen-1" class="stage-sheen" aria-hidden="true"></div>
                 </div>
-
-                <div id="mb-lid" class="mb-lid">
-                  <div class="mb-notch"></div>
-                  <div class="mb-sheen-clip">
-                    <div id="mb-sheen" class="mb-sheen"></div>
-                  </div>
-                  <div id="mb-screen-ui" class="mb-screen-ui">
-                    <div class="ui-topbar">
-                      <div class="ui-dots"><span></span><span></span><span></span></div>
-                      <span id="ui-mb-title" class="ui-app-title">تدقيق · Traceo</span>
-                      <span id="ui-mb-status" class="ui-badge-ok">جاهز للإطلاق</span>
-                    </div>
-
-                    <div class="traceo-summary">
-                      <div class="traceo-ring"><div class="traceo-ring__in mono ltr-inline">98%</div></div>
-                      <div>
-                        <div id="ui-mb-sum-title" class="traceo-summary__title">اكتمال مطابقة المتطلبات</div>
-                        <div id="ui-mb-sum-sub" class="traceo-summary__sub">جميع الفحوصات الأساسية موثّقة بلا أخطاء</div>
-                      </div>
-                    </div>
-
-                    <div class="traceo-checks">
-                      <div class="traceo-row">
-                        <span class="traceo-row__left"><span class="traceo-check">✓</span><span id="ui-mb-r1">رحلة تسجيل الدخول والوصول</span></span>
-                        <span id="ui-mb-t1" class="traceo-row__tag">مطابق</span>
-                      </div>
-                      <div class="traceo-row">
-                        <span class="traceo-row__left"><span class="traceo-check">✓</span><span id="ui-mb-r2">التحقق من الطلبات والمدفوعات</span></span>
-                        <span id="ui-mb-t2" class="traceo-row__tag">مطابق</span>
-                      </div>
-                      <div class="traceo-row">
-                        <span class="traceo-row__left"><span class="traceo-check">✓</span><span id="ui-mb-r3">تصدير ملف الاعتماد النهائي</span></span>
-                        <span id="ui-mb-t3" class="traceo-row__tag">مكتمل</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="mb-base" class="mb-base"></div>
-
-                <div id="mb-pill-2" class="mb-pill mb-pill--2">
-                  <span class="mb-pill__dot"></span>
-                  <span id="ui-mb-pill-2">خصوصية وبيئة معزولة</span>
-                </div>
+              </div>
+              <div id="floor-1" class="stage-floor" aria-hidden="true"></div>
+              <div id="ref-1" class="stage-reflection" aria-hidden="true">
+                <img class="stage-reflection__img" src="assets/v11-traceo-md.webp" alt="" width="840" height="473" decoding="async">
+              </div>
+              <div class="stage-specs">
+                <span id="spec-1a" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s1a-lbl">فحص حتمي للمتطلبات</span></span>
+                <span id="spec-1b" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s1b-lbl">تشغيل خاص ومعزول</span></span>
               </div>
             </div>
           </div>
@@ -260,105 +239,57 @@
     </section>
 
     <!-- ====================================================================
-         ACT 2 — POCKET CONTROL: IPHONE 16 PRO + CNC CUBE + ENCRYPTED BRIDGE
+         ACT 2 — CONTROL FROM YOUR POCKET (MONOLITHIC CENTERED CINEMA STAGE)
          ==================================================================== -->
-    <section id="track-2" class="spatial-track" aria-labelledby="w2-title">
-      <div id="work-2" class="spatial-sticky">
-        <div id="rig-2" class="spatial-rig">
-          <div class="container act-grid act-grid--reverse">
+    <section id="track-2" class="cinema-track" aria-labelledby="w2-title">
+      <div id="work-2" class="cinema-sticky">
+        <div id="rig-2" class="stage-rig">
+          <div class="container act-center">
             <div id="copy-2" class="act-copy">
-              <div class="act-eyebrow">
-                <span class="act-eyebrow__num mono ltr-inline">02</span>
+              <div class="act-kicker">
+                <span class="mono ltr-inline">02</span>
+                <span class="act-kicker__line" aria-hidden="true"></span>
                 <span id="w2-label">تحكّم ذكي عن بُعد</span>
               </div>
               <h2 id="w2-title" class="act-title">التحكّم من جيبك</h2>
               <p id="w2-story" class="act-story">
-                تطبيق آيفون خاص يربطك مباشرة بأجهزتك الشخصية لمتابعة حالتها والتحكّم بها بضغطة زر — دون أي حساب سحابي أو طرف ثالث.
+                تجربة آيفون خاصة تربطك مباشرة بأجهزتك الشخصية لمتابعة حالتها والتحكّم بها بضغطة زر — بتشفير مباشر دون أي حساب سحابي.
               </p>
               <div class="act-actions">
                 <button type="button" class="btn btn--primary btn--sm" data-open-story="pi">
                   <span class="story-cta-lbl">اقرأ القصة</span>
                 </button>
-                <a class="btn btn--ghost btn--sm ltr-inline" href="https://github.com/Abo5/raspberry-pi-monitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="text-cta ltr-inline" href="https://github.com/Abo5/raspberry-pi-monitor" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span class="text-cta__arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
 
-            <!-- Real Titanium iPhone 16 Pro + Encrypted Signal Bridge + CNC Cube -->
-            <div class="act-stage" aria-hidden="true">
-              <div class="hw-assembly">
-                <div id="hw-toast-card" class="hw-toast-card">
-                  <span class="mb-pill__dot"></span>
-                  <span id="ui-hw-toast">اتصال مباشر مشفّر — بلا سحابة</span>
+            <div class="hardware-stage">
+              <div id="beam-2" class="stage-beam" aria-hidden="true"></div>
+              <div id="dev-2" class="stage-device">
+                <div class="stage-device__media">
+                  <img
+                    class="stage-device__img"
+                    src="assets/v11-pocket.webp"
+                    srcset="assets/v11-pocket-sm.webp 480w, assets/v11-pocket-md.webp 840w, assets/v11-pocket.webp 1344w"
+                    sizes="(max-width: 767px) 92vw, 62vw"
+                    alt="هاتف آيفون تيتانيوم متصل بشعاع ضوئي بنفسجي مباشر مع جهاز CNC مصغّر أسود"
+                    width="1344"
+                    height="756"
+                    decoding="async"
+                  >
+                  <div id="sheen-2" class="stage-sheen" aria-hidden="true"></div>
                 </div>
-
-                <div id="hw-phone" class="iphone">
-                  <div class="iphone__screen">
-                    <div class="iphone__island"></div>
-                    <div class="hw-phone-ui__head">
-                      <span id="ui-hw-dev" class="hw-phone-ui__name">جهاز الاستوديو</span>
-                      <span id="ui-hw-live" class="hw-phone-ui__status">متصل</span>
-                    </div>
-
-                    <div class="hw-metrics">
-                      <div class="hw-metric">
-                        <div id="ui-hw-m1" class="hw-metric__lbl">النشاط</div>
-                        <div class="hw-metric__val mono ltr-inline">24%</div>
-                        <div class="hw-bar"><span style="width:24%"></span></div>
-                      </div>
-                      <div class="hw-metric">
-                        <div id="ui-hw-m2" class="hw-metric__lbl">الحرارة</div>
-                        <div class="hw-metric__val mono ltr-inline">41°</div>
-                        <div class="hw-bar"><span style="width:44%"></span></div>
-                      </div>
-                    </div>
-
-                    <div class="hw-screen-preview">
-                      <span id="ui-hw-ctrl" class="hw-screen-preview__lbl">تحكّم سريع</span>
-                      <div class="hw-actions-row">
-                        <span id="ui-hw-b1" class="hw-chip">عرض الشاشة</span>
-                        <span id="ui-hw-b2" class="hw-chip hw-chip--muted">حالة آمنة</span>
-                      </div>
-                    </div>
-
-                    <div class="hw-latency-card">
-                      <div class="hw-latency-row">
-                        <span id="ui-hw-lat">استجابة فورية</span>
-                        <span class="hw-latency-val mono ltr-inline">14 ms</span>
-                      </div>
-                      <div class="hw-wave">
-                        <span style="height:40%"></span><span style="height:68%"></span><span style="height:52%"></span>
-                        <span style="height:86%"></span><span style="height:60%"></span><span style="height:94%"></span>
-                        <span style="height:72%"></span><span style="height:48%"></span><span style="height:78%"></span>
-                      </div>
-                    </div>
-
-                    <div class="iphone__home"></div>
-                  </div>
-                </div>
-
-                <div id="hw-bridge" class="hw-bridge">
-                  <div class="hw-bridge__badge">
-                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="9" width="12" height="8" rx="2"/>
-                      <path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <div id="hw-cube" class="hw-cube">
-                  <div class="hw-cube__fins">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="hw-cube__plate">
-                    <span class="hw-cube__label mono ltr-inline">PI · NODE</span>
-                    <span class="hw-cube__led"></span>
-                  </div>
-                  <div class="hw-cube__ports">
-                    <span class="hw-cube__port"></span>
-                    <span class="hw-cube__port hw-cube__port--sm"></span>
-                    <span class="hw-cube__port hw-cube__port--sm"></span>
-                  </div>
-                </div>
+              </div>
+              <div id="floor-2" class="stage-floor" aria-hidden="true"></div>
+              <div id="ref-2" class="stage-reflection" aria-hidden="true">
+                <img class="stage-reflection__img" src="assets/v11-pocket-md.webp" alt="" width="840" height="473" decoding="async">
+              </div>
+              <div class="stage-specs">
+                <span id="spec-2a" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s2a-lbl">اتصال مشفّر طرف لطرف</span></span>
+                <span id="spec-2b" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s2b-lbl">بلا حسابات سحابية</span></span>
               </div>
             </div>
           </div>
@@ -367,15 +298,16 @@
     </section>
 
     <!-- ====================================================================
-         ACT 3 — ANAA: TWIN TITANIUM IPHONES + IOS LOCK-SCREEN WIDGET
+         ACT 3 — ANAA (REVERSE ASYMMETRIC TWIN TITANIUM IPHONE STAGE)
          ==================================================================== -->
-    <section id="track-3" class="spatial-track" aria-labelledby="w3-title">
-      <div id="work-3" class="spatial-sticky">
-        <div id="rig-3" class="spatial-rig">
-          <div class="container act-grid">
+    <section id="track-3" class="cinema-track" aria-labelledby="w3-title">
+      <div id="work-3" class="cinema-sticky">
+        <div id="rig-3" class="stage-rig">
+          <div class="container act-grid act-grid--reverse">
             <div id="copy-3" class="act-copy">
-              <div class="act-eyebrow">
-                <span class="act-eyebrow__num mono ltr-inline">03</span>
+              <div class="act-kicker">
+                <span class="mono ltr-inline">03</span>
+                <span class="act-kicker__line" aria-hidden="true"></span>
                 <span id="w3-label">تطبيق يومي للآيفون</span>
               </div>
               <h2 id="w3-title" class="act-title">آناء · سكينة يومية</h2>
@@ -386,62 +318,37 @@
                 <button type="button" class="btn btn--primary btn--sm" data-open-story="anaa">
                   <span class="story-cta-lbl">اقرأ القصة</span>
                 </button>
-                <a class="btn btn--ghost btn--sm ltr-inline" href="https://github.com/Abo5/Anaa-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="text-cta ltr-inline" href="https://github.com/Abo5/Anaa-app" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span class="text-cta__arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
 
-            <!-- Twin Titanium iPhone 16 Pro Keynote Composition -->
-            <div class="act-stage" aria-hidden="true">
-              <div class="anaa-assembly">
-                <div id="anaa-phone-back" class="iphone anaa-phone-back">
-                  <div class="iphone__screen anaa-screen">
-                    <div class="iphone__island"></div>
-                    <div class="anaa-header">
-                      <span id="ui-an-back-h" class="anaa-brand">أذكار المساء</span>
-                      <span class="mono ltr-inline">100%</span>
-                    </div>
-                    <div class="anaa-dhikr-wrap">
-                      <div class="anaa-tasbeeh-ring">
-                        <span class="anaa-tasbeeh-count mono ltr-inline">33</span>
-                      </div>
-                      <p id="ui-an-dhikr" class="anaa-dhikr-text">سُبحانَ اللهِ وَبِحَمدِه</p>
-                    </div>
-                    <div class="iphone__home"></div>
-                  </div>
+            <div class="hardware-stage">
+              <div id="beam-3" class="stage-beam" aria-hidden="true"></div>
+              <div id="dev-3" class="stage-device">
+                <div class="stage-device__media">
+                  <img
+                    class="stage-device__img"
+                    src="assets/v11-anaa.webp"
+                    srcset="assets/v11-anaa-sm.webp 480w, assets/v11-anaa-md.webp 840w, assets/v11-anaa.webp 1344w"
+                    sizes="(max-width: 767px) 92vw, 58vw"
+                    alt="هاتفا آيفون تيتانيوم بتكوين أحادي اللون هادئ لتطبيق آناء"
+                    width="1344"
+                    height="756"
+                    decoding="async"
+                  >
+                  <div id="sheen-3" class="stage-sheen" aria-hidden="true"></div>
                 </div>
-
-                <div id="anaa-phone-main" class="iphone anaa-phone-main">
-                  <div class="iphone__screen anaa-screen">
-                    <div class="iphone__island"></div>
-                    <div class="anaa-header">
-                      <span id="ui-an-brand" class="anaa-brand">آناء</span>
-                      <span id="ui-an-city">الرياض</span>
-                    </div>
-
-                    <div class="anaa-hero-card">
-                      <div id="ui-an-next-lbl" class="anaa-next-lbl">الصلاة القادمة</div>
-                      <div id="ui-an-next-name" class="anaa-next-name">المغرب</div>
-                      <div class="anaa-next-time mono ltr-inline">05:18</div>
-                      <div id="ui-an-next-rem" class="anaa-next-rem">متبقي 14 دقيقة</div>
-                    </div>
-
-                    <div class="anaa-prayers">
-                      <div class="anaa-prayer"><span id="ui-an-p1">الفجر</span><span class="mono ltr-inline">05:12</span></div>
-                      <div class="anaa-prayer"><span id="ui-an-p2">الظهر</span><span class="mono ltr-inline">11:58</span></div>
-                      <div class="anaa-prayer"><span id="ui-an-p3">العصر</span><span class="mono ltr-inline">03:01</span></div>
-                      <div class="anaa-prayer is-now"><span id="ui-an-p4">المغرب</span><span class="mono ltr-inline">05:18</span></div>
-                      <div class="anaa-prayer"><span id="ui-an-p5">العشاء</span><span class="mono ltr-inline">06:48</span></div>
-                    </div>
-
-                    <div class="iphone__home"></div>
-                  </div>
-                </div>
-
-                <div id="anaa-widget" class="anaa-widget">
-                  <div id="ui-an-wk" class="anaa-widget__k">ويدجت الشاشة</div>
-                  <div id="ui-an-wv" class="anaa-widget__v">المغرب · 05:18</div>
-                  <div id="ui-an-ws" class="anaa-widget__sub">يعمل بلا إنترنت</div>
-                </div>
+              </div>
+              <div id="floor-3" class="stage-floor" aria-hidden="true"></div>
+              <div id="ref-3" class="stage-reflection" aria-hidden="true">
+                <img class="stage-reflection__img" src="assets/v11-anaa-md.webp" alt="" width="840" height="473" decoding="async">
+              </div>
+              <div class="stage-specs">
+                <span id="spec-3a" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s3a-lbl">تصميم أحادي اللون هادئ</span></span>
+                <span id="spec-3b" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s3b-lbl">يعمل بالكامل بلا إنترنت</span></span>
               </div>
             </div>
           </div>
@@ -450,15 +357,16 @@
     </section>
 
     <!-- ====================================================================
-         ACT 4 — ODYSSEUS: 4-MODULE STUDIO DESKTOP FRAME ASSEMBLY
+         ACT 4 — ODYSSEUS (PRO DISPLAY SPATIAL STUDIO STAGE)
          ==================================================================== -->
-    <section id="track-4" class="spatial-track" aria-labelledby="w4-title">
-      <div id="work-4" class="spatial-sticky">
-        <div id="rig-4" class="spatial-rig">
-          <div class="container act-grid act-grid--reverse">
+    <section id="track-4" class="cinema-track" aria-labelledby="w4-title">
+      <div id="work-4" class="cinema-sticky">
+        <div id="rig-4" class="stage-rig">
+          <div class="container act-grid">
             <div id="copy-4" class="act-copy">
-              <div class="act-eyebrow">
-                <span class="act-eyebrow__num mono ltr-inline">04</span>
+              <div class="act-kicker">
+                <span class="mono ltr-inline">04</span>
+                <span class="act-kicker__line" aria-hidden="true"></span>
                 <span id="w4-label">مساعد شخصي خاص</span>
               </div>
               <h2 id="w4-title" class="act-title">أوديسيوس · مساحتك الخاصة</h2>
@@ -469,40 +377,37 @@
                 <button type="button" class="btn btn--primary btn--sm" data-open-story="odysseus">
                   <span class="story-cta-lbl">اقرأ القصة</span>
                 </button>
-                <a class="btn btn--ghost btn--sm ltr-inline" href="https://github.com/Abo5/odysseus-go" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="text-cta ltr-inline" href="https://github.com/Abo5/odysseus-go" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span class="text-cta__arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
 
-            <!-- 4 Separate Modular UI Slabs Flying Into One Seamless Studio Window -->
-            <div class="act-stage" aria-hidden="true">
-              <div class="ody-frame">
-                <div id="ody-chrome" class="ody-module ody-chrome">
-                  <div class="ui-dots"><span></span><span></span><span></span></div>
-                  <span id="ui-od-search" class="ody-search-pill">ابحث في ملاحظاتك أو اسأل المساعد...</span>
-                  <span id="ui-od-priv" class="ui-badge-ok">خاص بك</span>
+            <div class="hardware-stage">
+              <div id="beam-4" class="stage-beam" aria-hidden="true"></div>
+              <div id="dev-4" class="stage-device">
+                <div class="stage-device__media">
+                  <img
+                    class="stage-device__img"
+                    src="assets/v11-odysseus.webp"
+                    srcset="assets/v11-odysseus-sm.webp 480w, assets/v11-odysseus-md.webp 840w, assets/v11-odysseus.webp 1344w"
+                    sizes="(max-width: 767px) 92vw, 58vw"
+                    alt="شاشة استوديو سوداء فائقة النحافة بطبقات زجاجية عائمة لمساحة عمل أوديسيوس"
+                    width="1344"
+                    height="756"
+                    decoding="async"
+                  >
+                  <div id="sheen-4" class="stage-sheen" aria-hidden="true"></div>
                 </div>
-
-                <div id="ody-side" class="ody-module ody-side">
-                  <div id="ui-od-n1" class="ody-nav-item is-active">اليوم</div>
-                  <div id="ui-od-n2" class="ody-nav-item">الملاحظات</div>
-                  <div id="ui-od-n3" class="ody-nav-item">المواعيد</div>
-                  <div id="ui-od-n4" class="ody-nav-item">الذاكرة</div>
-                </div>
-
-                <div id="ody-main" class="ody-module ody-main">
-                  <div id="ui-od-head" class="ody-main__head">خطة اليوم</div>
-                  <div class="ody-task"><span class="ody-task__dot is-done"></span><span id="ui-od-t1">مراجعة إطلاق النسخة الجديدة</span></div>
-                  <div class="ody-task"><span class="ody-task__dot is-done"></span><span id="ui-od-t2">تلخيص أفكار التصميم القادمة</span></div>
-                  <div class="ody-task"><span class="ody-task__dot"></span><span id="ui-od-t3">تحضير اجتماع الساعة الرابعة</span></div>
-                  <div id="ui-od-note" class="ody-note">ملاحظة محفوظة: تبسيط الواجهة يضاعف وضوح التجربة للمستخدم.</div>
-                </div>
-
-                <div id="ody-ai" class="ody-module ody-ai">
-                  <div id="ui-od-ai-h" class="ody-ai__head">المساعد الشخصي</div>
-                  <div id="ui-od-q" class="ody-bubble ody-bubble--user">ما أهم أولوياتي قبل المساء؟</div>
-                  <div id="ui-od-a" class="ody-bubble ody-bubble--reply">تبقّى اجتماع الرابعة فقط، وكل الملاحظات المرتبطة جاهزة أمامك.</div>
-                  <div id="ui-od-foot" class="ody-ai__foot">اكتب سؤالك هنا...</div>
-                </div>
+              </div>
+              <div id="floor-4" class="stage-floor" aria-hidden="true"></div>
+              <div id="ref-4" class="stage-reflection" aria-hidden="true">
+                <img class="stage-reflection__img" src="assets/v11-odysseus-md.webp" alt="" width="840" height="473" decoding="async">
+              </div>
+              <div class="stage-specs">
+                <span id="spec-4a" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s4a-lbl">مساحة عمل ومساعد موحّد</span></span>
+                <span id="spec-4b" class="stage-spec"><span class="stage-spec__dot" aria-hidden="true"></span><span id="s4b-lbl">بياناتك تحت سيطرتك</span></span>
               </div>
             </div>
           </div>
@@ -511,52 +416,61 @@
     </section>
 
     <!-- ====================================================================
-         ACT 5 — FINALE: DESCENDING 4-WORK STRIP + DIRECT CONTACT + 47 ARCHIVE
+         ACT 5 — FINALE: PHOTOREALISTIC 4-WORK STRIP + DIRECT CONTACT + 47 ARCHIVE
          ==================================================================== -->
     <section id="track-5" class="finale-section" aria-labelledby="closing-heading">
       <div id="scene-closing" class="container">
         <div class="finale-works">
           <button type="button" class="finale-work" data-open-story="traceo">
-            <span class="finale-work__top">
-              <span class="mono ltr-inline">01</span>
-              <span aria-hidden="true">↗</span>
+            <span class="finale-work__thumb">
+              <img src="assets/v11-traceo-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
             </span>
-            <span id="fp-1" class="finale-work__title">تدقيق · Traceo</span>
-            <span id="fp-sub-1" class="finale-work__sub">فحص وجودة المنتجات الرقمية بذكاء ودقة</span>
+            <span class="finale-work__body">
+              <span class="finale-work__meta"><span class="mono ltr-inline">01</span><span aria-hidden="true">↗</span></span>
+              <span id="fp-1" class="finale-work__title">تدقيق · Traceo</span>
+              <span id="fp-sub-1" class="finale-work__sub">فحص وجودة المنتجات الرقمية بذكاء ودقة</span>
+            </span>
           </button>
 
           <button type="button" class="finale-work" data-open-story="pi">
-            <span class="finale-work__top">
-              <span class="mono ltr-inline">02</span>
-              <span aria-hidden="true">↗</span>
+            <span class="finale-work__thumb">
+              <img src="assets/v11-pocket-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
             </span>
-            <span id="fp-2" class="finale-work__title">التحكّم من جيبك</span>
-            <span id="fp-sub-2" class="finale-work__sub">متابعة أجهزتك من الآيفون بخصوصية كاملة</span>
+            <span class="finale-work__body">
+              <span class="finale-work__meta"><span class="mono ltr-inline">02</span><span aria-hidden="true">↗</span></span>
+              <span id="fp-2" class="finale-work__title">التحكّم من جيبك</span>
+              <span id="fp-sub-2" class="finale-work__sub">متابعة أجهزتك من الآيفون بخصوصية كاملة</span>
+            </span>
           </button>
 
           <button type="button" class="finale-work" data-open-story="anaa">
-            <span class="finale-work__top">
-              <span class="mono ltr-inline">03</span>
-              <span aria-hidden="true">↗</span>
+            <span class="finale-work__thumb">
+              <img src="assets/v11-anaa-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
             </span>
-            <span id="fp-3" class="finale-work__title">آناء · سكينة يومية</span>
-            <span id="fp-sub-3" class="finale-work__sub">أذكار ومواقيت صلاة بهدوء أحادي اللون</span>
+            <span class="finale-work__body">
+              <span class="finale-work__meta"><span class="mono ltr-inline">03</span><span aria-hidden="true">↗</span></span>
+              <span id="fp-3" class="finale-work__title">آناء · سكينة يومية</span>
+              <span id="fp-sub-3" class="finale-work__sub">أذكار ومواقيت صلاة بهدوء أحادي اللون</span>
+            </span>
           </button>
 
           <button type="button" class="finale-work" data-open-story="odysseus">
-            <span class="finale-work__top">
-              <span class="mono ltr-inline">04</span>
-              <span aria-hidden="true">↗</span>
+            <span class="finale-work__thumb">
+              <img src="assets/v11-odysseus-sm.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
             </span>
-            <span id="fp-4" class="finale-work__title">أوديسيوس</span>
-            <span id="fp-sub-4" class="finale-work__sub">مساحة عمل ومساعد شخصي تحت سيطرتك</span>
+            <span class="finale-work__body">
+              <span class="finale-work__meta"><span class="mono ltr-inline">04</span><span aria-hidden="true">↗</span></span>
+              <span id="fp-4" class="finale-work__title">أوديسيوس</span>
+              <span id="fp-sub-4" class="finale-work__sub">مساحة عمل ومساعد شخصي تحت سيطرتك</span>
+            </span>
           </button>
         </div>
 
         <div class="contact-grid">
           <div class="contact-copy">
-            <div class="act-eyebrow">
-              <span class="act-eyebrow__num mono ltr-inline">05</span>
+            <div class="act-kicker">
+              <span class="mono ltr-inline">05</span>
+              <span class="act-kicker__line" aria-hidden="true"></span>
               <span id="c-label">تواصل مباشر</span>
             </div>
             <h2 id="closing-heading" class="contact-heading">لنبني فكرتك القادمة.</h2>
@@ -615,7 +529,7 @@
               <span class="channel-link__name">Dribbble</span>
               <span class="channel-link__handle mono ltr-inline">dribbble.com/A88 ↗</span>
             </a>
-            <div class="archive-trigger-wrap">
+            <div>
               <button id="open-all-works" type="button" class="btn btn--secondary" style="width:100%">
                 <span id="lbl-all-works">استعراض الأرشيف الكامل (47)</span>
               </button>
@@ -631,7 +545,7 @@
     </section>
   </main>
 
-  <!-- Side Sheet for Project Story & Full 47-Work Searchable Archive -->
+  <!-- Side Sheet for Project Story & 47-Work Searchable Archive -->
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="story-sheet" class="story-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true" inert>
     <div class="story-sheet__head">
@@ -653,7 +567,6 @@
     </div>
   </aside>
 
-  <!-- Live Status Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/app.js"></script>
